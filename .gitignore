@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Node / frontend
+node_modules/
+app/node_modules/
+app/dist/
+app/.vite/
+# Rust / Tauri
+app/src-tauri/target/
+app/src-tauri/gen/
+# Sidecar binaries — per-platform, fetched/built locally, NEVER committed
+app/src-tauri/bin/
+llama-server*
+# Models / local data (never commit)
+*.gguf
+*.bin
+data/
+.env
+app/.env
+# OS
+.DS_Store
+
+# Harness/experiment output — raw measurement data, rewritten per run.
+app/scratch/
+
+# Content packs are placed from their own repositories and never committed here. Place one with:
+#   npm run pack:place -- <path to the pack's packs/<id> directory>
+app/public/packs/
+
+# Throwaway release-candidate keys (scripts/release/gen-throwaway-keys.sh): generated locally, never committed
+.release-keys/

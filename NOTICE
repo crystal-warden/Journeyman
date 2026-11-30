@@ -1,0 +1,23 @@
+Journeyman
+Copyright 2026 Crystal Warden Supply Chain Labs LLC
+
+This product includes software developed by Crystal Warden Supply Chain Labs LLC
+(https://crystalwardenlabs.com).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file. If you
+redistribute this software, in source or binary form, including inside a larger
+or proprietary product, you must retain this NOTICE file, the LICENSE file, and
+any copyright or attribution notices present in the source. Apache-2.0 does not
+require any user-facing or advertising attribution.
+
+--- Third-party components (retain their own copyright and license) ---
+
+The Crystal Warden copyright above does NOT extend to the components below.
+Each is used under its own terms.
+
+  * PrismPath routing kernel (app/src/prismpath/, app/src-tauri/vendor/prismpath-rs/)
+    -- Apache-2.0, by Crystal Warden Supply Chain Labs LLC, with its own headers.
+  * Every library, program and model the app builds from, bundles or downloads is
+    listed with its licence text in app/src-tauri/THIRD_PARTY_NOTICES.txt.
+  * Content packs are separate works with their own licences and notices. This
+    repository contains none.

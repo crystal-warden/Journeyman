@@ -1,0 +1,11 @@
+{
+  // The standalone verifier's Node side (src/verifier/cli.ts and its test): the app's settings, with Node's
+  // types instead of Vite's, so the app's own code never sees Node globals.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.verifier.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["src/verifier/cli.ts", "src/verifier/verifier.test.ts", "src/features/now/packEvents.test.ts"],
+  "exclude": []
+}

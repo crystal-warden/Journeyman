@@ -1,0 +1,104 @@
+[
+  {
+    "record": {
+      "seq": 0,
+      "started": 1760000000000,
+      "ended": 1760000060000,
+      "chapterId": "rust-book@0.9.0-alpha/ch01-03",
+      "flowHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "events": [],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "canonical": "{\"seq\":0,\"started\":1760000000000,\"ended\":1760000060000,\"chapterId\":\"rust-book@0.9.0-alpha/ch01-03\",\"flowHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"events\":[],\"prevHash\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+    "content": "{\"started\":1760000000000,\"ended\":1760000060000,\"chapterId\":\"rust-book@0.9.0-alpha/ch01-03\",\"flowHash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"events\":[]}",
+    "hash": "da5f79a13e5fff4f14f29f36b71cf7dd0e7df262a2bb0dbb93f4ff71e0b4676d",
+    "contentId": "1d6310c15a5f42fb666949bfb2061a85db432e827763219d85e50e1d9563aeda"
+  },
+  {
+    "record": {
+      "seq": 1,
+      "started": 1760000100000,
+      "ended": 1760000200500,
+      "chapterId": "ch03-02",
+      "flowHash": "abc",
+      "events": [
+        {
+          "kind": "compile_ok",
+          "t": 1760000100000
+        },
+        {
+          "kind": "quiz_graded",
+          "t": 1760000150000,
+          "chapterId": "ch03-02",
+          "detail": "q3:right"
+        },
+        {
+          "kind": "workspace_commit",
+          "t": 1760000200500,
+          "artifactHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "detail": "msg \"quoted\" \\ back\nslash\ttab \u0001 ctrl  del"
+        }
+      ],
+      "prevHash": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "canonical": "{\"seq\":1,\"started\":1760000100000,\"ended\":1760000200500,\"chapterId\":\"ch03-02\",\"flowHash\":\"abc\",\"events\":[{\"kind\":\"compile_ok\",\"t\":1760000100000,\"chapterId\":null,\"artifactHash\":null,\"detail\":null},{\"kind\":\"quiz_graded\",\"t\":1760000150000,\"chapterId\":\"ch03-02\",\"artifactHash\":null,\"detail\":\"q3:right\"},{\"kind\":\"workspace_commit\",\"t\":1760000200500,\"chapterId\":null,\"artifactHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"detail\":\"msg \\\"quoted\\\" \\\\ back\\nslash\\ttab \\u0001 ctrl  del\"}],\"prevHash\":\"1111111111111111111111111111111111111111111111111111111111111111\"}",
+    "content": "{\"started\":1760000100000,\"ended\":1760000200500,\"chapterId\":\"ch03-02\",\"flowHash\":\"abc\",\"events\":[{\"kind\":\"compile_ok\",\"t\":1760000100000,\"chapterId\":null,\"artifactHash\":null,\"detail\":null},{\"kind\":\"quiz_graded\",\"t\":1760000150000,\"chapterId\":\"ch03-02\",\"artifactHash\":null,\"detail\":\"q3:right\"},{\"kind\":\"workspace_commit\",\"t\":1760000200500,\"chapterId\":null,\"artifactHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"detail\":\"msg \\\"quoted\\\" \\\\ back\\nslash\\ttab \\u0001 ctrl  del\"}]}",
+    "hash": "a0d270e6ba54ad0d272eccfd7f6f536e7b4a4aaf5aabc14a06818eb6b406ab42",
+    "contentId": "c07e4b16029847d91dd7f82a3cb60b0f6f755469e5b6af78eced1ba41525b4a4"
+  },
+  {
+    "record": {
+      "seq": 2,
+      "started": 1760000300000,
+      "ended": 1760000300000,
+      "chapterId": "café — naïve ünïcode ✓ 🦀",
+      "flowHash": "</script> & 'apos'    ",
+      "events": [
+        {
+          "kind": "flow_step",
+          "t": 1760000300000,
+          "detail": "émoji 🦀 and 中文"
+        }
+      ],
+      "prevHash": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "canonical": "{\"seq\":2,\"started\":1760000300000,\"ended\":1760000300000,\"chapterId\":\"café — naïve ünïcode ✓ 🦀\",\"flowHash\":\"</script> & 'apos'    \",\"events\":[{\"kind\":\"flow_step\",\"t\":1760000300000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"émoji 🦀 and 中文\"}],\"prevHash\":\"2222222222222222222222222222222222222222222222222222222222222222\"}",
+    "content": "{\"started\":1760000300000,\"ended\":1760000300000,\"chapterId\":\"café — naïve ünïcode ✓ 🦀\",\"flowHash\":\"</script> & 'apos'    \",\"events\":[{\"kind\":\"flow_step\",\"t\":1760000300000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"émoji 🦀 and 中文\"}]}",
+    "hash": "294cfdffd0eb449aa176fb41beb911372b63c7a5db7f0d791ffd590b5f23932e",
+    "contentId": "c56986183adc141c5d9aa33810cf3f6b05ea757287c13baed3402a585dc598b3"
+  },
+  {
+    "record": {
+      "seq": 3,
+      "started": 1760000400000,
+      "ended": 1760000460000,
+      "chapterId": "rust-book@0.9.0-alpha:ch17-01",
+      "flowHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "events": [
+        {
+          "kind": "flow_step",
+          "t": 1760000400000,
+          "detail": "write",
+          "source": "reported"
+        },
+        {
+          "kind": "compile_failed",
+          "t": 1760000430000,
+          "detail": "test",
+          "source": "observed"
+        },
+        {
+          "kind": "compile_ok",
+          "t": 1760000460000,
+          "detail": "test",
+          "source": "observed"
+        }
+      ],
+      "prevHash": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "canonical": "{\"seq\":3,\"started\":1760000400000,\"ended\":1760000460000,\"chapterId\":\"rust-book@0.9.0-alpha:ch17-01\",\"flowHash\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"events\":[{\"kind\":\"flow_step\",\"t\":1760000400000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"write\",\"source\":\"reported\"},{\"kind\":\"compile_failed\",\"t\":1760000430000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"test\",\"source\":\"observed\"},{\"kind\":\"compile_ok\",\"t\":1760000460000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"test\",\"source\":\"observed\"}],\"prevHash\":\"3333333333333333333333333333333333333333333333333333333333333333\"}",
+    "content": "{\"started\":1760000400000,\"ended\":1760000460000,\"chapterId\":\"rust-book@0.9.0-alpha:ch17-01\",\"flowHash\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"events\":[{\"kind\":\"flow_step\",\"t\":1760000400000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"write\",\"source\":\"reported\"},{\"kind\":\"compile_failed\",\"t\":1760000430000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"test\",\"source\":\"observed\"},{\"kind\":\"compile_ok\",\"t\":1760000460000,\"chapterId\":null,\"artifactHash\":null,\"detail\":\"test\",\"source\":\"observed\"}]}",
+    "hash": "6e075dbb939e40fe540e651f3f9c58b374811be31d4f200e1caeedc00211f383",
+    "contentId": "8ca1285d93f8bef226acf60eb3e2820f426af048ab1ef5d539b679452fbec4cc"
+  }
+]

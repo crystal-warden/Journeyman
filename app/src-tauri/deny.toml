@@ -1,0 +1,150 @@
+# Journeyman supply-chain policy (cargo-deny)
+#
+# This file is the POLICY OF RECORD for what may ship inside the Journeyman
+# desktop app. Journeyman is distributed under the Apache-2.0 license. The policy
+# (narrowed 2026-11-27): no GPL or AGPL in anything we ship, no copyleft of any kind
+# in our own code, packs, crates, npm packages or bundled binaries and models, and
+# LGPL only as unmodified system libraries inside the Linux AppImage (never a crate).
+# cargo-deny uses an allow-list model, so any license not listed under
+# [licenses].allow below is denied by default.
+#
+# This file is the Rust half of the gate. CI runs `cargo deny check advisories bans
+# licenses sources` with it, and app/scripts/license_gate.py reads the same allow
+# list and also checks the npm packages, the bundled binaries and models, our own
+# code and each pack. That script is the one licence gate; there is no second copy.
+#
+# HOW TO RUN
+#   cargo install cargo-deny        # one-time
+#   cd app/src-tauri && cargo deny check            # all checks
+#   cd app/src-tauri && cargo deny check licenses bans sources   # offline-safe subset
+#   python3 app/scripts/license_gate.py --offline   # the whole-app licence gate
+#
+# NOTE ON OFFLINE ENVIRONMENTS
+#   `cargo deny check advisories` needs to fetch the RustSec advisory database
+#   over the network the first time it runs. On an air-gapped/offline box that
+#   fetch fails; run the offline-safe subset above instead.
+
+[graph]
+# Check the platforms we actually ship on. An empty list would check every
+# target, which pulls in windows/wasm-only crates we never build.
+targets = [
+    { triple = "aarch64-unknown-linux-gnu" },
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "x86_64-apple-darwin" },
+    { triple = "aarch64-apple-darwin" },
+    { triple = "x86_64-pc-windows-msvc" },
+]
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+# ---------------------------------------------------------------------------
+# Advisories: known security vulnerabilities. Anything unhandled is an error.
+# ---------------------------------------------------------------------------
+[advisories]
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# Yanked crates are a supply-chain smell but not automatically a vulnerability.
+yanked = "warn"
+#
+# Security VULNERABILITIES are always a hard error -- that is cargo-deny's
+# built-in behaviour and is not configurable here. That is the part of this
+# check that gates the release.
+#
+# "unmaintained" is scoped to crates we actually control. As of 2026-07-28 the
+# tree reports 16 unmaintained advisories and ZERO vulnerabilities, and every
+# one of the 16 is a transitive Tauri dependency with no safe upgrade
+# available:
+#   * RUSTSEC-2024-0411/0412/0413/0414/0415/0416/0417/0418/0419/0420
+#       the gtk-rs GTK3 bindings, pulled in by tauri -> wry on Linux
+#   * RUSTSEC-2024-0370  proc-macro-error (via a proc-macro dependency)
+#   * RUSTSEC-2025-0075/0080/0081/0098/0100
+#       the unic-* crates, pulled in by tauri-utils -> urlpattern
+# Failing the gate on those would mean a permanently red build we cannot fix
+# without Tauri upstream moving off GTK3, so instead of blanket-ignoring the
+# IDs (which would also silence a future unmaintained advisory against one of
+# OUR direct dependencies) we narrow the check to workspace crates. Revisit
+# when Tauri ships a GTK4 backend.
+unmaintained = "workspace"
+# Advisory IDs deliberately accepted go here, each with a dated justification.
+#
+# 2026-11-08, zip 4.x and 8.x (fixed only in zip 9, which neither user has adopted): the advisories are about
+# ZipArchive::extract and ZipStreamReader::extract writing permissions, set-id bits and symlinks from an archive.
+#   * tauri-plugin-updater calls extract only on Windows, only when the downloaded update is a zip, and only after the
+#     update's minisign signature has verified against the app's compiled-in key. Our latest.json names the .exe and
+#     .msi installers, never a zip, so no zip is ever extracted. Its `zip` feature also brings the tar and gzip support
+#     macOS updates need, so it stays on.
+#   * candle-core opens .npz and .pth archives and reads named entries; it never calls extract.
+# Revisit when tauri-plugin-updater and candle move to zip 9.
+ignore = [
+    { id = "RUSTSEC-2026-0367", reason = "zip extract: not reachable (updater extracts only signed zip updates we never publish; candle never extracts)" },
+    { id = "RUSTSEC-2026-0368", reason = "zip extract: not reachable (see above)" },
+    { id = "RUSTSEC-2026-0369", reason = "zip extract: not reachable (see above)" },
+    { id = "RUSTSEC-2026-0429", reason = "zip extract: not reachable (see above)" },
+]
+
+# ---------------------------------------------------------------------------
+# Licenses: permissive only, plus MPL-2.0 for unmodified third-party crates (below).
+# cargo-deny denies anything not on this list, so GPL-2.0 / GPL-3.0 / AGPL-3.0 /
+# LGPL-2.1 / LGPL-3.0 and every other copyleft license fails the gate by
+# construction. Do not add them: an LGPL system library in the AppImage is not a
+# crate and never passes through this list.
+# ---------------------------------------------------------------------------
+[licenses]
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "0BSD",
+    "ISC",
+    "Zlib",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "OpenSSL",
+    "MPL-2.0",       # weak copyleft, file-level only: safe to link, safe to ship
+    "Unlicense",
+    "BSL-1.0",       # Boost Software License (not the Business Source License)
+    "CDLA-Permissive-2.0", # permissive data licence, no copyleft: the root-certificate list in webpki-root-certs
+]
+# Below this SPDX-detection confidence a license is treated as unresolved and
+# must be handled explicitly rather than silently accepted.
+confidence-threshold = 0.8
+# Per-crate carve-outs, each of which should carry a justification comment.
+exceptions = []
+# The root `app` crate is ours and is marked `publish = false`; don't demand a
+# license expression on it.
+private = { ignore = true }
+# The allow-list above is a forward-looking policy, not a description of the
+# current tree, so licenses nobody currently uses are not worth warning about.
+unused-allowed-license = "allow"
+
+# ---------------------------------------------------------------------------
+# Bans: duplicate versions bloat the binary and widen the audit surface, but
+# they are common in a Tauri tree, so warn rather than fail the build.
+# ---------------------------------------------------------------------------
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# A path dependency has no version (the vendored PrismPath kernel); allowed because this crate is never
+# published (publish = false). A version wildcard on a registry crate is still denied.
+allow-wildcard-paths = true
+highlight = "all"
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+# ---------------------------------------------------------------------------
+# Sources: crates must come from crates.io. An unexpected git or private
+# registry source is a supply-chain red flag and fails the gate.
+# ---------------------------------------------------------------------------
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

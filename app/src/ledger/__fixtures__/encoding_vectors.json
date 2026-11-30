@@ -1,0 +1,41 @@
+{
+  "_note": "One set of cases for the hex and base64url code in the webview (src/utils/encoding.ts) and in Rust (src-tauri/src/encoding.rs). Both sides read this file, so they accept and refuse the same text. hex_decode: a null bytes means the text is refused when read as `length` bytes. b64url: bytes encode to text without padding, and the webview decodes the text back, with or without padding. b64url_refused: text the webview refuses to decode (Rust has no base64url decoder).",
+  "hex_encode": [
+    { "bytes": [], "hex": "" },
+    { "bytes": [0], "hex": "00" },
+    { "bytes": [0, 255, 16], "hex": "00ff10" },
+    { "bytes": [171, 205, 239, 1], "hex": "abcdef01" }
+  ],
+  "hex_decode": [
+    { "text": "", "length": 0, "bytes": [] },
+    { "text": "00ff", "length": 2, "bytes": [0, 255] },
+    { "text": "ABCDEF01", "length": 4, "bytes": [171, 205, 239, 1] },
+    { "text": "aBcDeF01", "length": 4, "bytes": [171, 205, 239, 1] },
+    { "text": "0", "length": 1, "bytes": null },
+    { "text": "00f", "length": 2, "bytes": null },
+    { "text": "00ff00", "length": 2, "bytes": null },
+    { "text": "+1", "length": 1, "bytes": null },
+    { "text": "+1+2", "length": 2, "bytes": null },
+    { "text": "-1", "length": 1, "bytes": null },
+    { "text": "1+", "length": 1, "bytes": null },
+    { "text": " 1", "length": 1, "bytes": null },
+    { "text": "1 ", "length": 1, "bytes": null },
+    { "text": "0x", "length": 1, "bytes": null },
+    { "text": "0x00", "length": 2, "bytes": null },
+    { "text": "g0", "length": 1, "bytes": null },
+    { "text": "0g", "length": 1, "bytes": null },
+    { "text": "é", "length": 1, "bytes": null },
+    { "text": "０１", "length": 1, "bytes": null },
+    { "text": "00\n", "length": 1, "bytes": null }
+  ],
+  "b64url": [
+    { "bytes": [], "text": "" },
+    { "bytes": [102], "text": "Zg" },
+    { "bytes": [102, 111], "text": "Zm8" },
+    { "bytes": [102, 111, 111], "text": "Zm9v" },
+    { "bytes": [251, 255], "text": "-_8" },
+    { "bytes": [255, 255, 255], "text": "____" },
+    { "bytes": [0, 16, 131, 16, 81, 135], "text": "ABCDEFGH" }
+  ],
+  "b64url_refused": ["*", "A", "AAAAA", "a=b", "é"]
+}

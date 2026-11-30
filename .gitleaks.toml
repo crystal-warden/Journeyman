@@ -1,0 +1,14 @@
+# Secret scan settings (gitleaks 8). Run:  gitleaks git . --redact=100   and   gitleaks dir . --redact=100
+# Findings reviewed 2026-11-05 and allowed here are test data only: the ledger fixtures are signed records made with
+# throwaway test keys for the verifier's tests, and the embedder script pins the SHA-256 digests of the model files it downloads.
+title = "Journeyman"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test vectors and pinned digests, not credentials"
+paths = [
+  '''app/src/ledger/__fixtures__/.*\.json''',
+  '''app/scripts/fetch-embedder\.py''',
+]

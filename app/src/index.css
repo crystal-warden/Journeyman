@@ -1,0 +1,5501 @@
+@import "./fonts.css";
+
+:root {
+  /* Dark Theme variables (default) */
+  /* Crystal Warden brand — dark (deep Warden navy + crystal blue) */
+  --bg-main: #0e1826;
+  --bg-panel: #14243f;
+  --bg-editor: #0f1d33;
+  --bg-terminal: #0a1220;
+  --term-muted: #608e81; /* cargo's status lines and the exit line, dimmed but graded like text */
+  --bg-active: #1e3454;
+  --bg-hover: #182b49;
+  /* An add-on to the reading (the "In short" box, a pack's aside.pack-note): never part of the text it sits under.
+     A deep emerald tint behind the text, the bright emerald for its edge and symbol; solid emerald behind text
+     would fail contrast. */
+  --addon-bg: #173d2c;
+  --addon-border: #3db87a;
+  --addon-mark: #3db87a;
+  /* What a reading's example prints (pre.output): a ground a shade apart from code. */
+  --output-bg: #0b1422;
+  --border-color: #24395c;
+  --text-primary: #dde6f0;
+  /* Secondary/muted were both below AA on the darker surfaces (bg-active especially). Raised to
+     pass 4.5:1 everywhere they render, with the hierarchy kept by SPACING the ratios apart
+     (14.1 / 9.2 / 6.7 on the main ground) rather than by letting muted sink below AA. */
+  --text-secondary: #adbcd0;
+  --text-muted: #8ea0b9;
+
+  --accent-color: #45a3ff; /* Crystal blue, raised for AA as link text AND as the focus ring */
+  --accent-hover: #5bc4ff;
+  --accent-bg: rgba(59, 158, 255, 0.12);
+  --accent-border: rgba(59, 158, 255, 0.4);
+
+  --success-color: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --error-color: #f26a6a; /* was #ef4444 (4.12:1 on the panel), then #f15b5b (4.37:1 on its own tint, the danger button) */
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --warning-color: #f59e0b;
+  /* The terminal is dark in both themes, so its own chrome has one fixed palette, graded on --bg-terminal. */
+  --term-panel: #1e293b;
+  --term-warning: #f59e0b;
+  --term-name: #93c5fd;
+  --term-value: #fca5a5;
+  --term-danger: #b91c1c;
+  --term-danger-bg: #450a0a;
+  --term-danger-text: #fecaca;
+  --term-running: #22c55e;
+  --term-ok: #86efac;
+  --term-fail: #fca5a5;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  /* A neutral label colour (flashcard kind), and the four edge tiers in flow graphs (drawn lines: 3:1). */
+  --tag-color: #c084fc;
+  --tag-bg: rgba(168, 85, 247, 0.18);
+  --tier-deterministic: #2da44e;
+  --tier-semantic: #4c8dff;
+  --tier-error: #f85149;
+  --tier-event: #a371f7;
+  --seal-ink: #b9c2c6;
+  /* Code values in the Debug panel and the Code map: a name, its type, its value. */
+  --code-name: #9cdcfe;
+  --code-type: #4ec9b0;
+  --code-value: #ce9178;
+  /* Text and marks drawn ON a solid accent or error fill (a primary button, the learner's chat bubble, the "Open now"
+     badge, a danger button on hover, a divider's grip while it is held). White measured 2.7:1 on the dark theme's
+     crystal blue and 3.5:1 on its red; the navy ground reads at 7:1 and above. */
+  --on-accent: #0e1826;
+  /* Filled buttons: deep blue with mint green text, 5.3:1, and darker on hover (6.5:1). The fill
+     is dark against the dark page, so a crystal-blue border (6.7:1 against the page) marks the button's edge. */
+  --button-fill: #1a4f99;
+  --button-fill-hover: #14427f;
+  --on-button: #6ee7b7;
+  --button-border: #45a3ff;
+  --on-error: #0e1826;
+  /* The terminal's own text and prompt (light emerald, the classic terminal look) and its button labels. */
+  --term-text: #a7f3d0;
+  --term-prompt: #34d399;
+  --term-on-warning: #000000;
+  --term-on-danger: #ffffff;
+  /* A tooltip is a dark slate chip in both themes. */
+  --tooltip-bg: #1e293b;
+  --tooltip-text: #f1f5f9;
+  --tooltip-border: #475569;
+  /* An editor line the app marks: a checkpoint, and the line a paused debugger stopped on. */
+  --mark-line: #f59e0b;
+  --mark-line-bg: rgba(245, 158, 11, 0.22);
+  --stopped-line: #eab308;
+  --stopped-line-bg: rgba(234, 179, 8, 0.25);
+  /* The ownership timeline's third role (a mutable borrow); owner and shared borrow use the tier colours. */
+  --viz-mut-color: #d1861b;
+  /* What a page or a picture from the pack is drawn on: white, as a browser would. Nothing of the app's sits on it. */
+  --page-ground: #ffffff;
+  /* The dimming behind a dialog, and the lighter one behind the command palette. */
+  --scrim: rgba(0, 0, 0, 0.7);
+  --scrim-soft: rgba(0, 0, 0, 0.5);
+  /* Tints and edges that rules once mixed with color-mix(), as tokens the contrast gate grades (a11y/contrast.ts).
+     Each is the colour named with the alpha the mix used, or, where the mix was with the panel, the opaque result. */
+  --warning-border: rgba(245, 158, 11, 0.3);
+  --error-border: rgba(242, 106, 106, 0.3);
+  --error-border-soft: rgba(242, 106, 106, 0.2);
+  --success-tint: rgba(16, 185, 129, 0.02);
+  --error-tint-faint: rgba(242, 106, 106, 0.08);
+  --error-tint: rgba(242, 106, 106, 0.16);
+  --error-tint-strong: rgba(242, 106, 106, 0.18);
+  --viz-owner-bar: rgba(45, 164, 78, 0.82);
+  --viz-shared-bar: rgba(76, 141, 255, 0.82);
+  --viz-mut-bar: rgba(209, 134, 27, 0.82);
+  --errxlate-bg: #182e4e; /* 8% accent over the panel */
+  --flow-node-terminal-fill: #1d3b62; /* 18% accent over the panel */
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
+
+  /* The reading font and the code font. Settings picks one of each (a11y/prefClasses.ts): a class on
+     <body> overrides these two variables, and everything that names them follows. */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --base-font-size: 14px;
+}
+
+:root.light-mode {
+  /* Light Theme variables */
+  /* Crystal Warden brand — light (bone/cream ground + navy ink, matches the business card) */
+  --bg-main: #efeee7;
+  --bg-panel: #f6f5ef;
+  --bg-editor: #fbfaf5;
+  --bg-terminal: #14243f; /* Warden navy — keep terminal dark for readability */
+  --term-muted: #699c93;
+  --bg-active: #e4e3da;
+  --bg-hover: #eae9e1;
+  /* The company site's cream for an add-on; its symbol in a deep emerald that reads on it. */
+  --addon-bg: #f0ece4;
+  --addon-border: #e4dfd6;
+  --addon-mark: #1f6b47;
+  --output-bg: #f4f3ec;
+  --border-color: #d8dad2;
+  --text-primary: #14243f;
+  /* Muted was 2.13:1 on cream — far below AA, and the worst failure in either theme. Both are now
+     AA on every surface; the hierarchy is carried by the GAP between ratios (13.3 / 6.0 / 4.7). */
+  --text-secondary: #4d5a6e;
+  --text-muted: #5c6b79;
+
+  --accent-color: #2163aa; /* Crystal blue. The previous value's comment claimed AA and measured
+                              3.52:1 — exactly the decay a computed gate now prevents. */
+  --accent-hover: #1e5fa8;
+  --accent-bg: rgba(46, 127, 214, 0.08);
+  --accent-border: rgba(46, 127, 214, 0.3);
+
+  --success-color: #047854; /* was #059669 — 3.24:1 on cream */
+  --success-bg: rgba(5, 150, 105, 0.1);
+  --error-color: #bf1d1d; /* was #dc2626 (4.15:1 on cream), then #cd2121 (4.30:1 on its own tint, the danger button) */
+  /* The light theme previously INHERITED the dark theme's amber, which measures 1.85:1 on cream —
+     the worst contrast failure in either palette, and invisible to a first pass that only looked at
+     tokens the light block declares. `themeTokens` now merges inherited values for exactly this. */
+  --warning-color: #865604; /* was #925e06, 4.41:1 on its own tint (the AI badge) */
+  --warning-bg: rgba(146, 94, 6, 0.1);
+  --tag-color: #7e22ce;
+  --tag-bg: rgba(126, 34, 206, 0.1);
+  --tier-deterministic: #1a7f37;
+  --tier-semantic: #0969da;
+  --tier-error: #cf222e;
+  --tier-event: #8250df;
+  --seal-ink: #6b6f73;
+  --code-name: #0b5394;
+  --code-type: #0f6b57;
+  --code-value: #9a3412;
+  --error-bg: rgba(220, 38, 38, 0.1);
+  --on-accent: #ffffff;
+  /* Filled buttons as in the dark theme: deep blue with mint green text; the fill itself stands out on the pale page. */
+  --button-fill: #1a4f99;
+  --button-fill-hover: #14427f;
+  --on-button: #6ee7b7;
+  --button-border: #1a4f99;
+  --on-error: #ffffff;
+  --viz-mut-color: #925e06;
+  --warning-border: rgba(134, 86, 4, 0.3);
+  --error-border: rgba(191, 29, 29, 0.3);
+  --error-border-soft: rgba(191, 29, 29, 0.2);
+  --success-tint: rgba(4, 120, 84, 0.02);
+  --error-tint-faint: rgba(191, 29, 29, 0.08);
+  --error-tint: rgba(191, 29, 29, 0.16);
+  --error-tint-strong: rgba(191, 29, 29, 0.18);
+  --viz-owner-bar: rgba(26, 127, 55, 0.82);
+  --viz-shared-bar: rgba(9, 105, 218, 0.82);
+  --viz-mut-bar: rgba(146, 94, 6, 0.82);
+  --errxlate-bg: #e5e9e9; /* 8% accent over the panel */
+  --flow-node-terminal-fill: #d0dbe3; /* 18% accent over the panel */
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+:root.high-contrast-mode {
+  /* The app's own high-contrast theme (Settings > Display > Theme, View > Theme > High Contrast): near-black grounds,
+     white text, a yellow focus ring, and a strong edge on every control and panel (the rules after the theme blocks,
+     under "High-contrast theme"). Every text pairing is graded at 7:1 (WCAG AAA) and every edge at 3:1
+     (a11y/contrast.ts). Every token is declared here, so nothing is inherited from the dark palette by accident. */
+  --bg-main: #0a0a0a;
+  --bg-panel: #000000;
+  --bg-editor: #000000;
+  --bg-terminal: #000000;
+  --term-muted: #ffffff; /* no dimming in High Contrast */
+  --bg-active: #262626;
+  --bg-hover: #1a1a1a;
+  --addon-bg: #0a0a0a;
+  --addon-border: #ffffff;
+  --addon-mark: #7fffd4;
+  --output-bg: #0a0a0a;
+  --border-color: #d0d0d0;
+  --text-primary: #ffffff;
+  --text-secondary: #ebebeb;
+  --text-muted: #d6d6d6;
+
+  --accent-color: #ffff00; /* the focus ring and links: yellow, as the system contrast themes draw focus */
+  --accent-hover: #ffff8c;
+  --accent-bg: rgba(255, 255, 0, 0.14);
+  --accent-border: #ffff00;
+
+  --success-color: #5cff9d;
+  --success-bg: rgba(92, 255, 157, 0.12);
+  --error-color: #ff9e9e;
+  --error-bg: rgba(255, 158, 158, 0.14);
+  --warning-color: #ffc94d;
+  --term-panel: #1a1a1a;
+  --term-warning: #ffc94d;
+  --term-name: #a8d8ff;
+  --term-value: #ffc2c2;
+  --term-danger: #a30000;
+  --term-danger-bg: #000000;
+  --term-danger-text: #ffd6d6;
+  --term-running: #5cff9d;
+  --term-ok: #5cff9d;
+  --term-fail: #ffc2c2;
+  --warning-bg: rgba(255, 201, 77, 0.14);
+  --tag-color: #e6b8ff;
+  --tag-bg: rgba(230, 184, 255, 0.14);
+  --tier-deterministic: #5cff9d;
+  --tier-semantic: #8cc2ff;
+  --tier-error: #ff9e9e;
+  --tier-event: #e6b8ff;
+  --seal-ink: #e0e0e0;
+  --code-name: #a8d8ff;
+  --code-type: #7fffd4;
+  --code-value: #ffc29e;
+  --on-accent: #000000;
+  /* Filled buttons are black with white text and a white edge; hover lifts the fill to grey. */
+  --button-fill: #000000;
+  --button-fill-hover: #262626;
+  --on-button: #ffffff;
+  --button-border: #ffffff;
+  --on-error: #000000;
+  --term-text: #ffffff;
+  --term-prompt: #5cff9d;
+  --term-on-warning: #000000;
+  --term-on-danger: #ffffff;
+  --tooltip-bg: #000000;
+  --tooltip-text: #ffffff;
+  --tooltip-border: #ffffff;
+  --mark-line: #ffc94d;
+  --mark-line-bg: rgba(255, 201, 77, 0.22);
+  --stopped-line: #ffff00;
+  --stopped-line-bg: rgba(255, 255, 0, 0.22);
+  --viz-mut-color: #ffc94d;
+  --page-ground: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.85);
+  --scrim-soft: rgba(0, 0, 0, 0.7);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #ffc94d;
+  --error-border: #ff9e9e;
+  --error-border-soft: #ff9e9e;
+  --success-tint: rgba(92, 255, 157, 0.06);
+  --error-tint-faint: rgba(255, 158, 158, 0.1);
+  --error-tint: rgba(255, 158, 158, 0.18);
+  --error-tint-strong: rgba(255, 158, 158, 0.2);
+  --viz-owner-bar: #5cff9d;
+  --viz-shared-bar: #8cc2ff;
+  --viz-mut-bar: #ffc94d;
+  --errxlate-bg: #000000;
+  --flow-node-terminal-fill: #262626;
+  /* The editor's syntax colours in this theme only (features/editor/highContrastEditor.ts); One Dark and the light
+     editor theme bring their own. */
+  --syntax-keyword: #8cc2ff;
+  --syntax-string: #5cff9d;
+  --syntax-number: #ffc29e;
+  --syntax-comment: #d6d6d6;
+  --syntax-type: #7fffd4;
+  --syntax-function: #ffc94d;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+:root.basalt-mode {
+  /* Basalt (Settings > Display > Theme, View > Theme > Basalt): a warm dark stone with gem-coloured accents, held to
+     the High Contrast theme's standard. Limestone text on basalt grounds, a citrine focus ring and links, emerald,
+     ruby and topaz for success, error and warning, amethyst and sapphire for tags and the event and semantic tiers,
+     and a granite edge on every control and panel (the rules under "High-contrast theme" in highContrast.css apply to
+     both). Every text pairing is graded at 7:1 (WCAG AAA) and every edge at 3:1 (a11y/contrast.ts). Every token is
+     declared here, so nothing is inherited from the dark palette by accident. */
+  --bg-main: #131210;
+  --bg-panel: #0b0a09;
+  --bg-editor: #0b0a09;
+  --bg-terminal: #0b0a09;
+  --term-muted: #9f9c94;
+  --bg-active: #252220;
+  --bg-hover: #1b1a17;
+  /* An add-on is a ground of green-veined stone, edged and marked in emerald. */
+  --addon-bg: #111813;
+  --addon-border: #3ddc84;
+  --addon-mark: #3ddc84;
+  --output-bg: #0e0d0c;
+  --border-color: #9c9384; /* granite */
+  --text-primary: #efeadf; /* limestone */
+  --text-secondary: #ddd6c8;
+  --text-muted: #c9c1b2; /* river stone */
+
+  --accent-color: #ffe45c; /* citrine: the focus ring and links */
+  --accent-hover: #fff08f;
+  --accent-bg: rgba(255, 228, 92, 0.14);
+  --accent-border: #ffe45c;
+
+  --success-color: #3ddc84; /* emerald */
+  --success-bg: rgba(61, 220, 132, 0.12);
+  --error-color: #ffa3b3; /* ruby */
+  /* At the other tints' 0.14 the ruby read 6.96:1 on its own tint over the main ground; 0.1 keeps it above 7:1. */
+  --error-bg: rgba(255, 163, 179, 0.1);
+  --warning-color: #ffb547; /* topaz */
+  --term-panel: #1b1a17;
+  --term-warning: #ffb547;
+  --term-name: #6fe3e3; /* aquamarine */
+  --term-value: #ffa3b3;
+  /* The Stop button is a ruby fill with a basalt label, as the filled buttons are emerald with one; the missing-tools
+     banner is a garnet-dark stone edged in ruby. */
+  --term-danger: #ffa3b3;
+  --term-danger-bg: #221014;
+  --term-danger-text: #ffd1d9;
+  --term-running: #3ddc84;
+  --term-ok: #3ddc84;
+  --term-fail: #ffa3b3;
+  --warning-bg: rgba(255, 181, 71, 0.14);
+  --tag-color: #d9a6ff; /* amethyst */
+  --tag-bg: rgba(217, 166, 255, 0.1); /* at 0.14 the amethyst read 6.76:1 on its chip over the main ground */
+  --tier-deterministic: #3ddc84;
+  --tier-semantic: #8fb8ff; /* sapphire */
+  --tier-error: #ffa3b3;
+  --tier-event: #d9a6ff;
+  --seal-ink: #ddd6c8;
+  /* Code names and keywords are text, so they take a paler sapphire: the tier's #8fb8ff reads only 7.02:1 on the
+     selected row, too close to the line. */
+  --code-name: #a3c4ff;
+  --code-type: #6fe3e3;
+  --code-value: #ffb547;
+  --on-accent: #1b1a18;
+  /* Filled buttons are emerald with a basalt label (9.8:1); hover lightens the emerald. The fill stands out on the
+     dark page by itself, and its edge is the same emerald. */
+  --button-fill: #3ddc84;
+  --button-fill-hover: #6fe8a5;
+  --on-button: #1b1a18;
+  --button-border: #3ddc84;
+  --on-error: #1b1a18;
+  --term-text: #efeadf;
+  --term-prompt: #3ddc84;
+  --term-on-warning: #1b1a18;
+  --term-on-danger: #1b1a18;
+  --tooltip-bg: #0b0a09;
+  --tooltip-text: #efeadf;
+  --tooltip-border: #9c9384;
+  --mark-line: #ffb547;
+  --mark-line-bg: rgba(255, 181, 71, 0.22);
+  --stopped-line: #ffe45c;
+  --stopped-line-bg: rgba(255, 228, 92, 0.22);
+  --viz-mut-color: #ffb547;
+  --page-ground: #ffffff;
+  --scrim: rgba(10, 9, 8, 0.85);
+  --scrim-soft: rgba(10, 9, 8, 0.7);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #ffb547;
+  --error-border: #ffa3b3;
+  --error-border-soft: #ffa3b3;
+  --success-tint: rgba(61, 220, 132, 0.06);
+  --error-tint-faint: rgba(255, 163, 179, 0.1);
+  --error-tint: rgba(255, 163, 179, 0.18);
+  --error-tint-strong: rgba(255, 163, 179, 0.2);
+  --viz-owner-bar: #3ddc84;
+  --viz-shared-bar: #8fb8ff;
+  --viz-mut-bar: #ffb547;
+  --errxlate-bg: #0b0a09;
+  --flow-node-terminal-fill: #252220;
+  /* The editor's syntax colours, drawn by the same token-driven editor theme as High Contrast
+     (features/editor/highContrastEditor.ts), from the same gems. */
+  --syntax-keyword: #a3c4ff;
+  --syntax-string: #3ddc84;
+  --syntax-number: #ffb547;
+  --syntax-comment: #c9c1b2;
+  --syntax-type: #6fe3e3;
+  --syntax-function: #ffe45c;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+:root.aurora-mode {
+  /* Aurora (Settings > Display > Theme, View > Theme > Aurora): a clear polar night in deep indigo, lit by the colours
+     of an aurora. Ice-white text on indigo grounds, an electric cyan focus ring and links, aurora green, magenta and
+     gold for success, error and warning, lilac and sky for tags and the event and semantic tiers, mint for types, and a
+     periwinkle edge on every control and panel (the rules under "High-contrast theme" in highContrast.css apply to this
+     theme too). It is held to two standards at once: the app's WCAG 2.2 AAA gate (7:1 for text, 3:1 for edges,
+     a11y/contrast.ts) and the APCA readability levels the WCAG 3 drafts have carried (Lc 90 for body text, Lc 75 for
+     every other text, Lc 60 for edges and graphics; the Lc values are not graded by the gate).
+     Every token is declared here, so nothing is inherited from the dark palette by accident. */
+  --bg-main: #141130;
+  --bg-panel: #0d0b20;
+  --bg-editor: #0d0b20;
+  --bg-terminal: #0d0b20;
+  --term-muted: #cdcedb;
+  --bg-active: #262245;
+  --bg-hover: #1d1a3c;
+  /* An add-on is a ground of deeper teal-blue night, edged and marked in mint. */
+  --addon-bg: #0f1a30;
+  --addon-border: #7fecd9;
+  --addon-mark: #7fecd9;
+  --output-bg: #0b0a1c;
+  --border-color: #b6b3dc; /* periwinkle: Lc 60 on the active row, the brightest ground an edge sits on */
+  --text-primary: #f2f3ff; /* ice */
+  --text-secondary: #d6d9f5;
+  --text-muted: #cccfeb; /* the palest the hierarchy allows while muted text keeps Lc 75 on the active row */
+
+  --accent-color: #5ee6ff; /* electric cyan: the focus ring and links */
+  --accent-hover: #8df0ff;
+  --accent-bg: rgba(94, 230, 255, 0.14);
+  --accent-border: #5ee6ff;
+
+  --success-color: #5df0a0; /* aurora green */
+  --success-bg: rgba(93, 240, 160, 0.12);
+  /* Error text is a pale magenta: the deeper #ff9ad5 reads Lc 65 on the main ground, short of Lc 75 for text, so text
+     takes this lighter tint and the error tier's drawn line keeps the deeper one (graphics stop at Lc 60). */
+  --error-color: #ffc2e6;
+  --error-bg: rgba(255, 194, 230, 0.1); /* the magenta reads Lc 76 on this tint over the main ground */
+  --warning-color: #ffd166; /* gold */
+  --term-panel: #1d1a3c;
+  --term-warning: #ffd166;
+  --term-name: #d6c9ff; /* lavender */
+  --term-value: #ffc2e6;
+  /* The Stop button is a magenta fill with an indigo label, as the filled buttons are cyan with one; the missing-tools
+     banner is a plum night edged in magenta. */
+  --term-danger: #ffc2e6;
+  --term-danger-bg: #230e2a;
+  --term-danger-text: #ffdcf0;
+  --term-running: #5df0a0;
+  --term-ok: #5df0a0;
+  --term-fail: #ffc2e6;
+  --warning-bg: rgba(255, 209, 102, 0.14);
+  --tag-color: #dfc6ff; /* lilac, as text */
+  --tag-bg: rgba(223, 198, 255, 0.08); /* at 0.1 the lilac read Lc 74.9 on its chip over the main ground */
+  --tier-deterministic: #5df0a0;
+  --tier-semantic: #8ec5ff; /* sky, drawn dashed */
+  --tier-error: #ff9ad5; /* magenta */
+  --tier-event: #d4b3ff; /* lilac, drawn solid */
+  --seal-ink: #d6d9f5;
+  /* Code names, types and values are text, so each clears Lc 75 on the selected row. */
+  --code-name: #aed4ff;
+  --code-type: #7fecd9;
+  --code-value: #ffd166;
+  --on-accent: #0d0b20;
+  /* Filled buttons are cyan with an indigo label (13.1:1); hover lightens the cyan. The fill stands out on the dark
+     page by itself, and its edge is the same cyan. */
+  --button-fill: #5ee6ff;
+  --button-fill-hover: #8df0ff;
+  --on-button: #0d0b20;
+  --button-border: #5ee6ff;
+  --on-error: #0d0b20;
+  --term-text: #f2f3ff;
+  --term-prompt: #5df0a0;
+  --term-on-warning: #0d0b20;
+  --term-on-danger: #0d0b20;
+  --tooltip-bg: #0d0b20;
+  --tooltip-text: #f2f3ff;
+  --tooltip-border: #b6b3dc;
+  --mark-line: #ffd166;
+  --mark-line-bg: rgba(255, 209, 102, 0.22);
+  --stopped-line: #5ee6ff;
+  --stopped-line-bg: rgba(94, 230, 255, 0.22);
+  --viz-mut-color: #ffd166;
+  --page-ground: #ffffff;
+  --scrim: rgba(8, 6, 20, 0.85);
+  --scrim-soft: rgba(8, 6, 20, 0.7);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #ffd166;
+  --error-border: #ffc2e6;
+  --error-border-soft: #ffc2e6;
+  --success-tint: rgba(93, 240, 160, 0.06);
+  --error-tint-faint: rgba(255, 194, 230, 0.1);
+  --error-tint: rgba(255, 194, 230, 0.18);
+  --error-tint-strong: rgba(255, 194, 230, 0.2);
+  --viz-owner-bar: #5df0a0;
+  --viz-shared-bar: #8ec5ff;
+  --viz-mut-bar: #ffd166;
+  --errxlate-bg: #0d0b20;
+  --flow-node-terminal-fill: #262245;
+  /* The editor's syntax colours, drawn by the same token-driven editor theme as High Contrast and Basalt
+     (features/editor/highContrastEditor.ts), from the same aurora. */
+  --syntax-keyword: #d6c9ff;
+  --syntax-string: #5df0a0;
+  --syntax-number: #ffd166;
+  --syntax-comment: #cccfeb;
+  --syntax-type: #7fecd9;
+  --syntax-function: #5ee6ff;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+:root.nightshade-mode {
+  /* Nightshade (Settings > Display > Theme, View > Theme > Nightshade): a colourful polar night-sky palette with boreal
+     ribbon accents, held to both WCAG 2.2 AAA (7:1 text, 3:1 UI) and the WCAG 3 / APCA-W3 0.0.98G Gold readability
+     targets (Lc 90+ for body and reading text, Lc 75+ for every other text including muted text, Lc 60+ for control
+     edges, focus rings and graphics). Starlight and frost-lavender text on deep plum-indigo night grounds, an
+     boreal-cyan focus ring and links, boreal jade for success, dawn rose for errors, solar gold for warnings and
+     filled buttons, arctic orchid and polar azure for tags and the event and semantic tiers, and a wisteria edge on
+     every control and panel (highContrast.css). Every token is declared here, so nothing is inherited by accident. */
+  --bg-main: #160c22;
+  --bg-panel: #0f0718;
+  --bg-editor: #0f0718;
+  --bg-terminal: #0f0718;
+  --term-muted: #d2cdd8;
+  --bg-active: #27163b;
+  --bg-hover: #1f1130;
+  /* An add-on is a ground of deep boreal pine, edged and marked in boreal jade. */
+  --addon-bg: #0c1d1a;
+  --addon-border: #52f5a8;
+  --addon-mark: #52f5a8;
+  --output-bg: #130a1d;
+  --border-color: #c5b2e3; /* wisteria edge: Lc 63 to 65 and 8.6:1 to 10.2:1 across every surface */
+  --text-primary: #faf5ff; /* starlight lilac-white: Lc 96 to 104 across every surface */
+  --text-secondary: #f2e8fd; /* frost lavender: Lc 93 to 96 across every surface */
+  --text-muted: #decff4; /* twilight mist: Lc 79 to 84 across every surface */
+
+  --accent-color: #5ef4ff; /* boreal cyan: the focus ring and links */
+  --accent-hover: #8ff8ff;
+  --accent-bg: rgba(94, 244, 255, 0.14);
+  --accent-border: #5ef4ff;
+
+  --success-color: #52f5a8; /* boreal jade */
+  --success-bg: rgba(82, 245, 168, 0.12);
+  --error-color: #ffc4d0; /* dawn rose: Lc 78+ on its tint and Lc +79 as a solid fill behind dark plum ink */
+  --error-bg: rgba(255, 196, 208, 0.07);
+  --warning-color: #ffd654; /* solar gold */
+  --term-panel: #1f1130;
+  --term-warning: #ffd654;
+  --term-name: #5ef4ff; /* boreal cyan */
+  --term-value: #ffc4d0;
+  /* The Stop button is a dawn-rose fill with a night-plum label; the missing-tools banner is a deep mulled-wine
+     ground edged in dawn rose. */
+  --term-danger: #ffc4d0;
+  --term-danger-bg: #260e1b;
+  --term-danger-text: #ffdbe3;
+  --term-running: #52f5a8;
+  --term-ok: #52f5a8;
+  --term-fail: #ffc4d0;
+  --warning-bg: rgba(255, 214, 84, 0.12);
+  --tag-color: #f4c6ff; /* arctic orchid */
+  --tag-bg: rgba(244, 198, 255, 0.07);
+  --tier-deterministic: #52f5a8;
+  --tier-semantic: #9cc8ff; /* polar azure */
+  --tier-error: #ffc4d0;
+  --tier-event: #f4c6ff;
+  --seal-ink: #f2e8fd;
+  /* Code names and keywords are text on the selected row, so they take a brighter ice-periwinkle (#b8d8ff) that
+     clears Lc 79 and 11.3:1 on --bg-active. */
+  --code-name: #b8d8ff;
+  --code-type: #5ef4ff;
+  --code-value: #ffd654;
+  --on-accent: #0f0718;
+  /* Filled buttons are solar gold with a deep night-plum label (14.4:1, Lc +83.0); hover lifts the gold. */
+  --button-fill: #ffd654;
+  --button-fill-hover: #ffe380;
+  --on-button: #0f0718;
+  --button-border: #ffd654;
+  --on-error: #0f0718;
+  --term-text: #faf5ff;
+  --term-prompt: #52f5a8;
+  --term-on-warning: #0f0718;
+  --term-on-danger: #0f0718;
+  --tooltip-bg: #0f0718;
+  --tooltip-text: #faf5ff;
+  --tooltip-border: #c5b2e3;
+  --mark-line: #ffd654;
+  --mark-line-bg: rgba(255, 214, 84, 0.2);
+  --stopped-line: #5ef4ff;
+  --stopped-line-bg: rgba(94, 244, 255, 0.2);
+  --viz-mut-color: #ffd654;
+  --page-ground: #ffffff;
+  --scrim: rgba(9, 4, 15, 0.85);
+  --scrim-soft: rgba(9, 4, 15, 0.7);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #ffd654;
+  --error-border: #ffc4d0;
+  --error-border-soft: #ffc4d0;
+  --success-tint: rgba(82, 245, 168, 0.06);
+  --error-tint-faint: rgba(255, 196, 208, 0.1);
+  --error-tint: rgba(255, 196, 208, 0.16);
+  --error-tint-strong: rgba(255, 196, 208, 0.18);
+  --viz-owner-bar: #52f5a8;
+  --viz-shared-bar: #9cc8ff;
+  --viz-mut-bar: #ffd654;
+  --errxlate-bg: #0f0718;
+  --flow-node-terminal-fill: #27163b;
+  /* The editor's syntax colours, drawn by the same token-driven editor theme as High Contrast and Basalt
+     (features/editor/highContrastEditor.ts), from the boreal ribbons. */
+  --syntax-keyword: #b8d8ff;
+  --syntax-string: #52f5a8;
+  --syntax-number: #ffd654;
+  --syntax-comment: #decff4;
+  --syntax-type: #5ef4ff;
+  --syntax-function: #f4c6ff;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+:root.pastel-prism-mode {
+  /* Pastel Prism (Settings > Display > Theme, View > Theme > Pastel Prism): a light palette, a pale lime
+     ground with a pink surface and near-black ink, a blue primary and a violet secondary. Reading
+     sits on the lime, where text reaches 18:1 and APCA Lc 101; the pink, lightened a step from #F3C6F2 to
+     #F8DDF7 so body text on it reaches Lc 90, is the frame and the selected row. The blue
+     #1D4ED8 and violet #7C3AED draw the edges and the flow graph, where they clear 3:1 and Lc 60; as text they are
+     deepened to inks of the same hue that clear 7:1 and Lc 75 on both grounds. Graded at WCAG 2.2 AAA and the APCA Gold
+     levels by the gate (a11y/contrast.ts). */
+  --bg-main: #f8ddf7;
+  --bg-panel: #f3fec0;
+  --bg-editor: #f3fec0;
+  --bg-terminal: #f3fec0;
+  --term-muted: #485648;
+  --bg-active: #f8ddf7;
+  --bg-hover: #fbeafa;
+  --addon-bg: #f3fec0;
+  --addon-border: #0e5328;
+  --addon-mark: #0e5328;
+  --output-bg: #f9ffdc;
+  --border-color: #1d4ed8;
+  --text-primary: #021117;
+  /* Nothing lighter than the text itself reaches Lc 90 on the pink, so secondary text is the text colour, set apart by
+     size and weight where the layout sets it apart at all. */
+  --text-secondary: #021117;
+  --text-muted: #2f4d5b;
+
+  --accent-color: #163ca6; /* the blue as an ink: links and the focus ring */
+  --accent-hover: #0f2d80;
+  --accent-bg: rgba(29, 78, 216, 0.1);
+  --accent-border: #1d4ed8;
+
+  --success-color: #0e5328;
+  --success-bg: rgba(14, 83, 40, 0.08);
+  --error-color: #761313;
+  --error-bg: rgba(136, 22, 22, 0.03); /* thin, so the ruby ink keeps Lc 75 on its tint over the pink */
+  --warning-color: #662f05;
+  --term-panel: #f8ddf7;
+  --term-warning: #662f05;
+  --term-name: #5011bb;
+  --term-value: #0a514c;
+  --term-danger: #761313;
+  --term-danger-bg: #fde4e4;
+  --term-danger-text: #4a0a0a;
+  --term-running: #0e5328;
+  --term-ok: #0e5328;
+  --term-fail: #761313;
+  --warning-bg: rgba(117, 54, 6, 0.03); /* thin, so the amber ink keeps Lc 75 on its tint over the pink */
+  --tag-color: #430e9e; /* the violet as an ink */
+  --tag-bg: rgba(124, 58, 237, 0.04);
+  --tier-deterministic: #116b33;
+  --tier-semantic: #1d4ed8;
+  --tier-error: #c81e1e;
+  --tier-event: #7c3aed;
+  --seal-ink: #021117;
+  --code-name: #163ca6;
+  --code-type: #0a514c;
+  --code-value: #662f05;
+  --on-accent: #f3fec0;
+  /* Filled buttons are the blue ink with a lime label: #1D4ED8 carries a white label at only 6.7:1. */
+  --button-fill: #163ca6;
+  --button-fill-hover: #0f2d80;
+  --on-button: #f3fec0;
+  --button-border: #1d4ed8;
+  --on-error: #f3fec0;
+  --term-text: #021117;
+  --term-prompt: #0e5328;
+  --term-on-warning: #f3fec0;
+  --term-on-danger: #f3fec0;
+  --tooltip-bg: #021117;
+  --tooltip-text: #f3fec0;
+  --tooltip-border: #7c3aed;
+  --mark-line: #662f05;
+  --mark-line-bg: rgba(180, 83, 9, 0.07);
+  --stopped-line: #163ca6;
+  --stopped-line-bg: rgba(29, 78, 216, 0.06);
+  --viz-mut-color: #662f05;
+  --page-ground: #ffffff;
+  --scrim: rgba(2, 17, 23, 0.55);
+  --scrim-soft: rgba(2, 17, 23, 0.35);
+  --warning-border: #662f05;
+  --error-border: #761313;
+  --error-border-soft: #c81e1e;
+  --success-tint: rgba(14, 83, 40, 0.05);
+  --error-tint-faint: rgba(136, 22, 22, 0.05);
+  --error-tint: rgba(136, 22, 22, 0.06);
+  --error-tint-strong: rgba(136, 22, 22, 0.06);
+  --viz-owner-bar: #116b33;
+  --viz-shared-bar: #1d4ed8;
+  --viz-mut-bar: #b45309;
+  --errxlate-bg: #f3fec0;
+  --flow-node-terminal-fill: #f8ddf7;
+
+  --syntax-keyword: #5011bb;
+  --syntax-string: #0e5328;
+  --syntax-number: #662f05;
+  --syntax-comment: #2f4d5b;
+  --syntax-type: #0a514c;
+  --syntax-function: #163ca6;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+:root.tessera-mode {
+  /* Tessera (Settings > Display > Theme, View > Theme > Tessera): stained glass and Byzantine mosaic at dusk, after the
+     cathedral windows of Chartres and the mosaics of Ravenna and Hagia Sophia. Set in dark iron-lead cames and unlit
+     limestone mortar (#14110e and #0c0a08), never indigo, plum or navy. Warm parchment-vellum and alabaster text, a
+     burnished gold-leaf tessera focus ring and links (#ffd242), jewel-toned glass in emerald (#42f09c), rose-garnet
+     (#ffc4d0), amber (#ffcf52), Byzantine rose-amethyst (#f5beff) and lapis (#b8d6ff), a deep lapis-lazuli glass pane
+     for the selected row (#10203a) and for filled buttons (#12357a with gilded ivory text and a gold-leaf border), a
+     deep ruby-garnet glass fill for the Stop button (#701125), and a wrought pewter-lead came edge (#c8beae) on every
+     control and panel (highContrast.css). Held to both WCAG 2.2 AAA (7:1 text, 3:1 UI) and the WCAG 3 / APCA-W3 0.0.98G
+     Gold readability targets (Lc 90+ for body text, Lc 75+ for every other text, Lc 60+ for edges, focus rings and
+     graphics). Every token is declared here, so nothing is inherited by accident. */
+  --bg-main: #14110e;
+  --bg-panel: #0c0a08;
+  --bg-editor: #0c0a08;
+  --bg-terminal: #0c0a08;
+  --term-muted: #d3cfc6;
+  --bg-active: #10203a; /* deep lapis-lazuli glass pane */
+  --bg-hover: #1d1814; /* dark bronze-stone mortar */
+  /* An add-on is a ground of deep emerald cathedral glass, edged and marked in radiant emerald. */
+  --addon-bg: #0b1f17;
+  --addon-border: #42f09c;
+  --addon-mark: #42f09c;
+  --output-bg: #100d0b;
+  --border-color: #c8beae; /* wrought pewter-lead came: Lc 64 to 68 and 8.0:1 to 11.1:1 across every surface */
+  --text-primary: #fcf7ed; /* parchment-vellum: Lc 99 to 104 across every surface */
+  --text-secondary: #f3eadb; /* warm alabaster: Lc 92 to 97 across every surface */
+  --text-muted: #dfd5c3; /* carved travertine: Lc 81 to 83 across every surface */
+
+  --accent-color: #ffd242; /* gold-leaf tessera: the focus ring and links */
+  --accent-hover: #ffe17a;
+  --accent-bg: rgba(255, 210, 66, 0.12);
+  --accent-border: #ffd242;
+
+  --success-color: #42f09c; /* emerald glass */
+  --success-bg: rgba(66, 240, 156, 0.12);
+  --error-color: #ffc4d0; /* rose-garnet glass */
+  --error-bg: rgba(255, 196, 208, 0.07);
+  --warning-color: #ffcf52; /* amber glass */
+  --term-panel: #1d1814;
+  --term-warning: #ffcf52;
+  --term-name: #b8d6ff; /* lapis glass */
+  --term-value: #ffc4d0;
+  /* The Stop button is a saturated ruby-garnet glass fill (#701125) with a parchment-vellum label (#fcf7ed, 10.9:1 and
+     Lc -94.6); the missing-tools banner is a deep garnet glass ground edged in rose-garnet. */
+  --term-danger: #701125;
+  --term-danger-bg: #280b12;
+  --term-danger-text: #ffd6de;
+  --term-running: #42f09c;
+  --term-ok: #42f09c;
+  --term-fail: #ffc4d0;
+  --warning-bg: rgba(255, 207, 82, 0.1);
+  --tag-color: #f5beff; /* Byzantine rose-amethyst glass */
+  --tag-bg: rgba(245, 190, 255, 0.07);
+  /* Graphic tiers need Lc 60 and 3:1, so they carry richer, higher-chroma stained-glass hues. */
+  --tier-deterministic: #34de8b; /* emerald glass */
+  --tier-semantic: #87bcff; /* lapis lazuli glass */
+  --tier-error: #ff9dad; /* garnet rose glass */
+  --tier-event: #eaadff; /* Byzantine amethyst glass */
+  --seal-ink: #f3eadb;
+  /* Code names, types and values are text on the deep lapis active row, so each clears Lc 76 and 10:1 there. */
+  --code-name: #b8d6ff;
+  --code-type: #52edb0;
+  --code-value: #ffcf52;
+  --on-accent: #0c0a08;
+  /* Filled buttons are deep lapis-lazuli stained glass (#12357a, #184399 on hover) with a parchment-vellum label
+     (#fcf7ed, 10.6:1 / Lc -94.9, and 8.4:1 / Lc -88.9 on hover) set inside a burnished gold-leaf came border (#ffd242,
+     12.7:1 / Lc -81.0 against the lead ground). */
+  --button-fill: #12357a;
+  --button-fill-hover: #184399;
+  --on-button: #fcf7ed;
+  --button-border: #ffd242;
+  --on-error: #0c0a08;
+  --term-text: #fcf7ed;
+  --term-prompt: #42f09c;
+  --term-on-warning: #0c0a08;
+  --term-on-danger: #fcf7ed;
+  --tooltip-bg: #0c0a08;
+  --tooltip-text: #fcf7ed;
+  --tooltip-border: #c8beae;
+  --mark-line: #ffcf52;
+  --mark-line-bg: rgba(255, 207, 82, 0.18);
+  --stopped-line: #ffd242;
+  --stopped-line-bg: rgba(255, 210, 66, 0.2);
+  --viz-mut-color: #f7b633;
+  --page-ground: #ffffff;
+  --scrim: rgba(8, 6, 5, 0.85);
+  --scrim-soft: rgba(8, 6, 5, 0.7);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #ffcf52;
+  --error-border: #ffc4d0;
+  --error-border-soft: #ffc4d0;
+  --success-tint: rgba(66, 240, 156, 0.06);
+  --error-tint-faint: rgba(255, 196, 208, 0.09);
+  --error-tint: rgba(255, 196, 208, 0.15);
+  --error-tint-strong: rgba(255, 196, 208, 0.17);
+  --viz-owner-bar: #34de8b;
+  --viz-shared-bar: #87bcff;
+  --viz-mut-bar: #f7b633;
+  --errxlate-bg: #1a0d10;
+  --flow-node-terminal-fill: #10203a;
+  /* The editor's syntax colours, drawn by the same token-driven editor theme as High Contrast and Basalt
+     (features/editor/highContrastEditor.ts), from the stained-glass jewels and gold leaf. */
+  --syntax-keyword: #ffd242;
+  --syntax-string: #42f09c;
+  --syntax-number: #ffc4d0;
+  --syntax-comment: #dfd5c3;
+  --syntax-type: #b8d6ff;
+  --syntax-function: #f5beff;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+:root.nishiki-mode {
+  /* Nishiki (Settings > Display > Theme, View > Theme > Nishiki): a LIGHT theme after the nishiki-e, the full-colour
+     Japanese woodblock prints of Hokusai and Hiroshige. Sumi ink text on warm washi-paper grounds, Prussian blue
+     (bero-ai) for the focus ring, links and filled buttons, beni red for errors, pine green for success, burnt ochre
+     for warnings, kakishibu (persimmon tannin) for values and numbers, murasaki purple for tags and the event tier,
+     and a sumi-grey keyblock line as the edge on every control and panel (highContrast.css). Held to WCAG 2.2 AAA
+     (7:1 text, 3:1 UI) and the WCAG 3 / APCA-W3 0.0.98G Gold readability targets (Lc 90+ for body and reading text,
+     Lc 75+ for every other text including muted text, Lc 60+ for edges, focus rings and graphics), computed in the
+     dark-on-light polarity. The editor and the terminal are light too. Every token is declared here, so nothing is
+     inherited from the dark palette by accident. */
+  --bg-main: #f3ead8;
+  --bg-panel: #faf4e6;
+  --bg-editor: #fdf9ef;
+  --bg-terminal: #f7f0e1;
+  --term-muted: #524e48;
+  --bg-active: #e2e9f2; /* a pale Prussian wash marks the selected row, as a sky wash does on a print */
+  --bg-hover: #f0e6d1;
+  /* An add-on is a ground of pale pine-washed washi, edged and marked in pine green. */
+  --addon-bg: #e8efe0;
+  --addon-border: #16512a;
+  --addon-mark: #16512a;
+  --output-bg: #f0e7d3;
+  --border-color: #5a524a; /* sumi-grey keyblock line */
+  --text-primary: #0b0907; /* sumi ink */
+  --text-secondary: #171310; /* sumi, a touch warmer */
+  --text-muted: #3b342c; /* diluted sumi */
+
+  --accent-color: #143a70; /* Prussian blue (bero-ai): the focus ring and links */
+  --accent-hover: #1c4a8a;
+  --accent-bg: rgba(20, 58, 112, 0.1);
+  --accent-border: #143a70;
+
+  --success-color: #16512a; /* pine green */
+  --success-bg: rgba(22, 81, 42, 0.1);
+  --error-color: #801010; /* beni red */
+  --error-bg: rgba(128, 16, 16, 0.04);
+  --warning-color: #553800; /* burnt ochre */
+  --term-panel: #f0e6d1;
+  --term-warning: #553800;
+  --term-name: #143a70;
+  --term-value: #7a3300; /* kakishibu */
+  /* The Stop button is a beni fill with a washi label; the missing-tools banner is a pale rose washi edged in beni. */
+  --term-danger: #801010;
+  --term-danger-bg: #f8e2dc;
+  --term-danger-text: #7a1010;
+  --term-running: #16512a;
+  --term-ok: #16512a;
+  --term-fail: #801010;
+  --warning-bg: rgba(85, 56, 0, 0.05);
+  --tag-color: #512478; /* murasaki */
+  --tag-bg: rgba(81, 36, 120, 0.06);
+  --tier-deterministic: #16512a;
+  --tier-semantic: #143a70;
+  --tier-error: #801010;
+  --tier-event: #512478;
+  --seal-ink: #4a4238;
+  --code-name: #143a70;
+  --code-type: #0b4f4a; /* ai, indigo-teal */
+  --code-value: #7a3300;
+  --on-accent: #fbf6ea;
+  /* Filled buttons are Prussian blue with a washi label; hover lifts the blue. */
+  --button-fill: #143a70;
+  --button-fill-hover: #1c4a8a;
+  --on-button: #fbf6ea;
+  --button-border: #143a70;
+  --on-error: #fbf6ea;
+  --term-text: #0b0907;
+  --term-prompt: #16512a;
+  --term-on-warning: #fbf6ea;
+  --term-on-danger: #fbf6ea;
+  /* A tooltip is a sumi chip with washi text. */
+  --tooltip-bg: #1a1611;
+  --tooltip-text: #fbf6ea;
+  --tooltip-border: #5a524a;
+  --mark-line: #553800;
+  --mark-line-bg: rgba(214, 160, 30, 0.14);
+  --stopped-line: #143a70;
+  --stopped-line-bg: rgba(20, 58, 112, 0.08);
+  --viz-mut-color: #553800;
+  --page-ground: #ffffff;
+  --scrim: rgba(26, 22, 17, 0.6);
+  --scrim-soft: rgba(26, 22, 17, 0.45);
+  /* Tints and edges once mixed in rules with color-mix, now tokens the contrast gate grades. */
+  --warning-border: #553800;
+  --error-border: #801010;
+  --error-border-soft: #801010;
+  --success-tint: rgba(22, 81, 42, 0.05);
+  --error-tint-faint: rgba(128, 16, 16, 0.05);
+  --error-tint: rgba(128, 16, 16, 0.07);
+  --error-tint-strong: rgba(128, 16, 16, 0.05);
+  --viz-owner-bar: #16512a;
+  --viz-shared-bar: #143a70;
+  --viz-mut-bar: #553800;
+  --errxlate-bg: #f2f0e7;
+  --flow-node-terminal-fill: #e2e9f2;
+  /* The editor's syntax colours, drawn by the token-driven editor theme in its light form
+     (features/editor/highContrastEditor.ts), from the print's inks. */
+  --syntax-keyword: #143a70;
+  --syntax-string: #16512a;
+  --syntax-number: #7a3300;
+  --syntax-comment: #3b342c;
+  --syntax-type: #512478;
+  --syntax-function: #0b4f4a;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+/* Reduced Motion Settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion-active * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--text-weight);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  line-height: 1.5;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Reading font choices (Settings > Display). Inter is the default and declares nothing. */
+body.reading-font-atkinson {
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif;
+}
+body.reading-font-lexend {
+  --font-sans: "Lexend", system-ui, -apple-system, sans-serif;
+}
+body.reading-font-opendyslexic {
+  --font-sans: "OpenDyslexic", "Comic Sans MS", sans-serif;
+}
+body.reading-font-source-serif {
+  --font-sans: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+/* Code font choices. JetBrains Mono is the default and declares nothing. */
+body.code-font-atkinson-mono {
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body.code-font-ibm-plex-mono {
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body.code-font-cascadia-mono {
+  --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body.code-font-source-code-pro {
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Text weight (Settings > Display). Running text, and so the reader, the lessons, the terminal and the editor, which
+   inherit it, is drawn at --text-weight. Medium raises it to 500; Theme default sets the class in Basalt
+   (a11y/prefClasses.ts). Rules that name 600 or 700 keep their weight, and `bolder` steps up from 500 to 700, so
+   nothing is made lighter. Inter, JetBrains Mono, IBM Plex Mono and Lexend ship a 500 face and Atkinson Hyperlegible, Cascadia Mono, Source Code Pro
+   and Source Serif 4 are variable; OpenDyslexic has only 400 and 700, so at 500 the browser picks its regular face, and weight synthesis
+   is turned off there so no engine smears a fake bold over it. */
+:root {
+  --text-weight: 400;
+  --seal-strip: 20px;
+}
+body.text-weight-medium {
+  --text-weight: 500;
+}
+body.text-weight-medium.reading-font-opendyslexic {
+  font-synthesis-weight: none;
+}
+
+/* Controls and code take their face from the two variables too: browsers give form controls a system font of
+   their own, and code a generic monospace, unless told otherwise. The weight comes from --text-weight at no
+   specificity, so a control's own class still sets a heavier one. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+:where(button, input, select, textarea) {
+  font-weight: var(--text-weight);
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+/* Accessibility: Font scale classes.
+   Most component text is sized in rem, which resolves against the ROOT font-size — so scaling must
+   land on :root or it is invisible. The original body-scoped custom property only fed the one
+   .app-container rule and left every rem-sized component untouched; the first hands-on test
+   confirmed the control changed nothing on screen. Normal mode declares nothing, so the default
+   look is exactly what it always was. */
+:root.font-scale-large {
+  font-size: 18px; /* 1rem: 16px -> 18px, scaling all rem-based text */
+}
+body.font-scale-normal {
+  --base-font-size: 14px;
+}
+body.font-scale-large {
+  --base-font-size: 18px;
+}
+:root.font-scale-larger {
+  font-size: 24px; /* 150% */
+}
+body.font-scale-larger {
+  --base-font-size: 21px;
+}
+:root.font-scale-largest {
+  font-size: 32px; /* 200% */
+}
+body.font-scale-largest {
+  --base-font-size: 28px;
+}
+
+/* Focus Ring */
+*:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -1px;
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  /* The corner credit (SealOverlay) has its own strip under the app, so it never covers lesson or terminal text. */
+  height: calc(100vh - var(--seal-strip, 0px));
+  width: 100vw;
+  overflow: hidden;
+  font-size: var(--base-font-size);
+}
+
+/* Top Bar Styling */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  /* In the window's column it keeps its full height: a narrow window wraps the toolbar to a second row, and a header
+     allowed to shrink kept 52px while that row spilled over the getting-started note below it. */
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 16px;
+  user-select: none;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  flex-shrink: 0;
+  /* It is the window's h1: no heading margin, so it sits as the span it replaced did. */
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.badge-device {
+  background-color: var(--accent-bg);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border);
+}
+
+.badge-ai {
+  background-color: var(--warning-bg);
+  color: var(--warning-color);
+  border: 1px solid var(--warning-border);
+}
+
+.top-bar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  /* WCAG 2.2 SC 2.5.8: every button is at least 24 x 24 CSS px, however small its label. */
+  min-height: 24px;
+  min-width: 24px;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--text-secondary);
+}
+
+.btn:active:not(:disabled) {
+  background-color: var(--bg-active);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--button-fill);
+  border-color: var(--button-border);
+  color: var(--on-button);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--button-fill-hover);
+  border-color: var(--button-border);
+}
+
+.btn-danger {
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  border-color: var(--error-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--error-color);
+  color: var(--on-error);
+  border-color: var(--error-color);
+}
+
+.btn-icon-only {
+  padding: 6px;
+  aspect-ratio: 1;
+}
+
+/* Main Layout Grid */
+.main-layout {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-main);
+  /* The columns are rounded cards on the main ground, with the dividers as the gutters between them. */
+  padding: 0 6px 6px;
+}
+
+/* Panels */
+.panel-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-panel);
+  border-radius: var(--radius-md);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* At least 38px; it grows and wraps at large text sizes rather than overlapping (SC 1.4.4). */
+  min-height: 38px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+  user-select: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.panel-header-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Panel titles are headings (h2) for screen-reader navigation, sized as the header text they were. */
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.panel-content {
+  flex-grow: 1;
+  overflow: auto;
+  position: relative;
+}
+
+/* Dividers */
+.divider {
+  position: relative;
+  /* A gutter of the main ground between rounded cards; the grab handle and the hover colour show it is a divider. */
+  background-color: transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+  user-select: none;
+  z-index: 10;
+}
+
+.divider:hover,
+.divider:focus-visible,
+.divider.dragging {
+  background-color: var(--accent-color);
+}
+
+.divider-vertical {
+  width: 6px;
+  cursor: col-resize;
+  height: 100%;
+}
+
+.divider-horizontal {
+  height: 6px;
+  cursor: row-resize;
+  width: 100%;
+}
+
+/* A wider pointer target than the 5px line it draws (SC 2.5.8); the arrow keys resize it too. */
+.divider::before {
+  content: "";
+  position: absolute;
+}
+.divider-vertical::before {
+  inset: 0 -8px;
+}
+.divider-horizontal::before {
+  inset: -8px 0;
+}
+
+/* Separator visual grab handle */
+.divider::after {
+  content: "";
+  position: absolute;
+  background-color: var(--text-muted);
+  opacity: 0.3;
+  transition: opacity 0.15s;
+}
+
+.divider:hover::after,
+.divider:focus-visible::after,
+.divider.dragging::after {
+  opacity: 1;
+  background-color: var(--on-accent);
+}
+
+.divider-vertical::after {
+  width: 1px;
+  height: 24px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-left: 1px dotted var(--text-primary);
+}
+
+.divider-horizontal::after {
+  height: 1px;
+  width: 24px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-top: 1px dotted var(--text-primary);
+}
+
+/* Reader Panel Components */
+.reader-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+}
+
+/* The three tabs share the column equally and may shrink below their longest word; otherwise, in a
+   narrow window, "Practice Record" sits past the column's right edge. */
+.reader-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  /* A label wraps between its words ("Practice / Record"), and a word breaks, hyphenated, only when it cannot fit a
+     line on its own; "anywhere" broke them mid-word ("Practi / ce / Recor / d", 2026-10-30, worse at Medium weight). */
+  overflow-wrap: break-word;
+  hyphens: auto;
+  padding: 8px 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+/* At 150% and 200% text the tabs keep whole words and the strip scrolls sideways, instead of breaking
+   "Practice Record" a letter or two per line. */
+:root.font-scale-larger .reader-tabs,
+:root.font-scale-largest .reader-tabs {
+  overflow-x: auto;
+  flex-shrink: 0; /* a scrolling flex child may otherwise shrink to nothing in the column */
+}
+:root.font-scale-larger .reader-tab,
+:root.font-scale-largest .reader-tab {
+  flex: 0 0 auto;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* In a narrow window the column is about 200px, so the side padding would take half of each tab. */
+@media (max-width: 900px) {
+  .reader-tab {
+    padding: 8px 4px;
+  }
+}
+
+/* The icon sits above the label, so a two-word label has the tab's full width for each word ("Practice" over "Record"). */
+.reader-tab > span[aria-hidden="true"] {
+  display: block;
+}
+.reader-tab:hover {
+  color: var(--text-primary);
+}
+
+.reader-tab.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+  background-color: var(--bg-panel);
+}
+
+/* min-width: 0 and overflow-wrap allow book and practice record content to fit within panel bounds */
+.book-content {
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.book-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: -4px 0 12px;
+  font-size: 0.75rem;
+}
+.book-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent-color);
+  font-weight: 500;
+}
+.book-badge-done {
+  border-color: var(--success-color);
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+.book-badge-locked {
+  border-color: var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+}
+/* A chapter past the pack's free sample: its place in the course, in place of its text. */
+.book-locked {
+  margin-top: 8px;
+  padding: 16px 18px;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.book-locked p + p {
+  margin-top: 10px;
+}
+.book-locked strong {
+  color: var(--text-primary);
+}
+.book-locked-mark {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.book-locked .btn {
+  margin-top: 14px;
+}
+
+.book-title {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.book-section {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Long inline code symbols in prose wrap cleanly so long gate or type names do not widen reader columns */
+.book-section code {
+  overflow-wrap: anywhere;
+}
+
+/* Pre code blocks scroll horizontally rather than wrap inline code */
+.book-section pre code {
+  overflow-wrap: normal;
+}
+
+.book-section p {
+  margin-bottom: 14px;
+}
+
+.book-section h3 {
+  font-size: 1.1rem;
+  margin: 18px 0 8px;
+  color: var(--text-primary);
+}
+
+.book-section ul,
+.book-section ol {
+  margin-bottom: 14px;
+  padding-left: 20px;
+}
+
+.book-section li {
+  margin-bottom: 6px;
+}
+
+/* Definition tables — e.g. the shared-model vocabulary on PrismPath ch01 (term | meaning). Left-
+   aligned in header AND body so the eye tracks a word straight across to its definition; the term
+   column hugs its content and the meaning column takes the rest. Fixes the browser default
+   (centered <th> over left <td>) that read off-kilter and made the pairing hard to follow. */
+.book-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+
+.book-section th,
+.book-section td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.book-section th {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--accent-color);
+}
+
+.book-section td:first-child {
+  white-space: nowrap;
+  width: 1%;
+  color: var(--text-primary);
+}
+
+/* The Rust book's tables (Table 3-1's integer types, Appendix B's operators) have several narrow columns. In a
+   narrow reader the cells broke `i128` one letter per line; code in a cell stays whole, and a table wider than the
+   panel scrolls sideways inside it instead of squeezing. */
+.book-section table {
+  display: block;
+  overflow-x: auto;
+}
+
+.book-section th,
+.book-section th code,
+.book-section td code {
+  white-space: nowrap;
+}
+
+.book-section pre {
+  background-color: var(--bg-editor);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+/* The book's aside boxes ("Where's the -> Operator?", installation notes) are blockquotes.
+   Rendered as a bordered callout — the corpus compiler now emits real <blockquote> elements
+   instead of leaking `>` markers into prose. */
+.book-section blockquote {
+  border-left: 3px solid var(--accent-color);
+  background-color: var(--bg-panel);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+
+.book-section blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* What an example prints, right after it (pre.output): labelled, on its own ground, so it reads as the result and
+   not as code to type. */
+.book-section pre.output {
+  background-color: var(--output-bg);
+  border-style: dashed;
+  margin-top: -6px;
+}
+.book-section pre.output::before {
+  content: "Output";
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-ui, inherit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* An add-on to the reading: the "In short" box (AddOn.tsx) and a pack's own aside.pack-note. Its own box, label and
+   symbol, and none of the reading's heading styles, so it never reads as part of the text it follows. */
+/* Why an answer is right, and why the chosen wrong one is not, after a question is answered. */
+.quiz-explain {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--border-color);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+.quiz-explain p {
+  margin: 0 0 4px;
+}
+.quiz-explain p:last-child {
+  margin-bottom: 0;
+}
+.quiz-explain strong {
+  color: var(--text-primary);
+}
+
+/* A lesson's goals on its first step, and ticked on the completion card. */
+.lesson-goals {
+  margin: 6px 0 8px;
+  font-size: 0.85rem;
+}
+.lesson-goals-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.lesson-goals-list li {
+  margin-bottom: 2px;
+}
+.lesson-goal-mark {
+  color: var(--text-muted);
+}
+.lesson-goal-done .lesson-goal-mark {
+  color: var(--success-color);
+}
+
+.library-rhythm {
+  margin: -8px 0 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* "Pick up where you left off": a quiet strip under the toolbar, like the getting-started note. */
+.resume-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+.resume-card-text {
+  flex: 1;
+  min-width: 0;
+}
+.resume-card-text strong {
+  color: var(--text-primary);
+}
+.resume-card .btn {
+  padding: 2px 12px;
+  font-size: 0.8rem;
+}
+
+/* The line a failed run blames in the learner's own file: a cross in its own gutter and a faint tint on the line. */
+.cm-fail-gutter {
+  width: 14px;
+}
+.cm-fail-mark {
+  color: var(--error-color);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.cm-fail-line {
+  background-color: var(--error-bg);
+}
+
+/* A variable whose value changed on the last step: a bar and a dot in the accent, and words for a screen reader. */
+.debug-var-changed > .debug-var-line {
+  box-shadow: inset 3px 0 0 var(--accent-color);
+  background-color: var(--accent-bg);
+}
+.debug-var-changed-mark {
+  margin-left: 6px;
+  color: var(--accent-color);
+  font-size: 0.7rem;
+}
+
+.addon,
+.book-section aside.pack-note {
+  margin: 18px 0 14px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--addon-border);
+  border-radius: 8px;
+  background-color: var(--addon-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.addon-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--addon-mark);
+}
+.addon-mark,
+.book-section aside.pack-note::before {
+  color: var(--addon-mark);
+}
+.book-section aside.pack-note::before {
+  content: "\2726";
+  float: left;
+  margin-right: 6px;
+}
+.addon p,
+.book-section aside.pack-note p {
+  margin: 0 0 6px;
+}
+.addon p:last-child,
+.book-section aside.pack-note p:last-child {
+  margin-bottom: 0;
+}
+/* A heading inside a pack note is the note's own line, not one of the reading's headings. */
+.book-section aside.pack-note :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* App-voice callouts injected by the corpus compiler (JOURNEYMAN_NOTES) — visually distinct
+   from the book's own blockquote asides: the book speaks in accent-bordered quotes, the app
+   speaks in this boxed note. */
+.book-section .journeyman-note {
+  border: 1px dashed var(--accent-color);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  background-color: var(--bg-main);
+}
+
+.book-section .journeyman-note p {
+  margin-bottom: 0;
+}
+
+/* The rebuilt corpus renders the real book: h1/h2/h4 headings, captioned listings, banner
+   annotations and diagrams. Styles for all of them, or the reader half-renders the upgrade. */
+.book-section h1,
+.book-section h2 {
+  color: var(--text-primary);
+  margin: 20px 0 10px;
+}
+.book-section h1 {
+  font-size: 1.3rem;
+}
+.book-section h2 {
+  font-size: 1.2rem;
+}
+.book-section h4 {
+  font-size: 1rem;
+  margin: 14px 0 6px;
+  color: var(--text-primary);
+}
+.book-section .listing-filename {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 10px 0 0;
+}
+.book-section .listing-caption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 10px 0 4px;
+}
+.book-section .code-banner {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--warning-color);
+  margin: 10px 0 0;
+}
+
+/* "Not available in Journeyman": a step the book suggests that cannot run here (git, the network, rustup). Kin to
+   the "does not compile" banner (same warning colour and icon), but a standalone note beside the book's text, so
+   a learner never retries a command that cannot work. */
+.book-section .journeyman-unsupported {
+  margin: 14px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--warning-color);
+  border-radius: 4px;
+  background-color: var(--bg-main);
+  font-size: 0.92rem;
+}
+
+.book-section .journeyman-unsupported + pre {
+  margin-top: 0;
+}
+.book-section img {
+  max-width: 100%;
+  /* The book's diagrams are dark strokes on a transparent ground — unreadable on the dark theme
+     without a light backing. */
+  background: var(--page-ground);
+  border-radius: 6px;
+  padding: 10px;
+  margin: 14px 0;
+}
+/* Chapter 17's diagrams carry a caption under the picture, styled like a listing's. */
+.book-section figure {
+  margin: 14px 0;
+}
+.book-section figure img {
+  margin-bottom: 4px;
+}
+.book-section figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+/* Ferris, as the book draws it on code that does not compile, panics or misbehaves: on each such listing's banner and
+   in the introduction's legend. Ferris is a solid drawing, so it needs none of the diagrams' light backing. */
+.book-section img.ferris {
+  background: none;
+  padding: 0;
+  margin: 0 6px 0 0;
+  border-radius: 0;
+  width: 2.2em;
+  height: auto;
+  vertical-align: middle;
+}
+.book-section td img.ferris {
+  width: 4.5em;
+}
+
+.book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+}
+/* The chapter jumper takes the middle and flexes; in a narrow reader column it shrinks (and
+   truncates a long title) instead of shoving the Prev/Next buttons off the row, and wraps to its
+   own line only when there is genuinely no room. Prev/Next never shrink. */
+.book-footer > .btn {
+  flex: 0 0 auto;
+}
+.book-footer .book-nav-jump {
+  flex: 1 1 140px;
+  min-width: 0;
+  justify-content: center;
+}
+.book-footer .book-nav-jump select {
+  min-width: 0;
+  flex: 1 1 auto;
+  text-overflow: ellipsis;
+}
+
+/* Guided Path Progress */
+.guided-container {
+  padding: 20px;
+  min-width: 0;
+}
+
+.guided-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.guided-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Concept-detour suggestion surface (locked lessons). */
+.detour-suggestions {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-editor);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.detour-suggestions h4 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+}
+.detour-hint {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+.detour-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary, var(--bg-editor));
+  color: inherit;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+.detour-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.detour-take {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.detour.suggested .detour-take {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color) inset;
+}
+.detour-content {
+  margin: 6px 2px 2px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+/* Flow Lab capstone — write a flow, run it on the vendored kernel. */
+.flow-lab {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-editor);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.flow-lab h4 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+}
+.flow-lab-hint {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+.flow-lab-editor {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 150px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary, var(--bg-editor));
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.flow-lab-run {
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+.flow-lab-result {
+  margin: 10px 2px 2px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.flow-lab-result.error {
+  color: var(--error-color, #d33);
+}
+.flow-lab-path {
+  margin-top: 4px;
+}
+.flow-lab-node {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+  color: var(--bg-editor);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.flow-lab-arrow {
+  opacity: 0.6;
+}
+
+/* Workspace surface switch — the middle column shows the Editor or the Flow Lab, one at a time,
+   chosen by the tab row and defaulted per chapter. */
+.workspace-mode-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+  flex-shrink: 0;
+}
+.workspace-mode-tab {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.workspace-mode-tab:hover {
+  color: var(--text-primary);
+}
+.workspace-mode-tab.active {
+  color: var(--accent-color);
+  background-color: var(--bg-editor);
+  border-color: var(--border-color);
+}
+
+/* The Flow Lab as a full workspace surface (not the reduced guided-area widget): it fills the
+   editor slot, its author box grows to take the height, and the whole surface scrolls. */
+.flow-lab-workspace {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-editor);
+}
+.flow-lab-workspace .flow-lab {
+  flex: 1 1 auto;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.flow-lab-workspace .flow-lab-editor {
+  flex: 1 1 auto;
+  min-height: 180px;
+  resize: none;
+}
+
+.step-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-editor);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.2s ease;
+  min-width: 0;
+}
+
+.step-card.completed {
+  border-color: var(--success-color);
+  background-color: var(--success-tint);
+}
+
+.step-checkbox {
+  margin-top: 4px;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* min-width: 0 lets the text column shrink to the card; without it a long unbreakable token (a gate
+   test name like gate_ch06_r1b_damaged_cartons_go_to_hold) widens the column past the card's edge. */
+.step-content {
+  flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.step-badge {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.step-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  margin: 0 0 8px;
+}
+
+/* Lesson Markdown (flows/InlineMarkdown.tsx): paragraphs, and code a learner may copy exactly. A paragraph is a span,
+   so it is a block everywhere the text is shown (the lesson card, the Stuck panel, a detour), or two paragraphs join
+   with no space between ("...as reference.Open threshold.py"). */
+.md-para {
+  display: block;
+}
+.md-para:not(:last-child) {
+  margin-bottom: 6px;
+}
+.md-case:not(:last-child) {
+  margin-bottom: 4px;
+}
+.step-desc .md-para {
+  margin: 0 0 6px;
+}
+
+.step-desc .md-code {
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--bg-active);
+  font-size: 0.78rem;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+/* Lesson tables and lists (InlineMarkdown): a step's data, such as the findings to type in, read as a table. */
+.md-table {
+  border-collapse: collapse;
+  margin: 4px 0 8px;
+  font-size: 0.78rem;
+}
+
+.md-table th,
+.md-table td {
+  border: 1px solid var(--border-color, rgba(127, 127, 127, 0.3));
+  padding: 2px 8px;
+  text-align: left;
+}
+
+.md-list {
+  margin: 0 0 6px;
+  padding-left: 1.2em;
+}
+
+/* File Tree View */
+.filetree-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.filetree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.filetree-node:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.filetree-node.active {
+  background-color: var(--accent-bg);
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+.filetree-node-folder {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* A tree row's treeitem wraps its children too, so the focus ring goes on its own row, not round the subtree. */
+.filetree-item:focus-visible {
+  outline: none;
+}
+.filetree-item:focus-visible > .filetree-node {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -1px;
+}
+
+/* IDE Editor Panels */
+.ide-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-editor);
+  min-width: 0;
+}
+
+.ide-tabs {
+  display: flex;
+  height: 35px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden; /* the tab list scrolls inside itself, so "Close others" keeps its own place beside it */
+  min-width: 0;
+}
+
+.ide-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  background: none;
+  border-top: 2px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.ide-tablist {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ide-tab {
+  padding: 0 4px 0 0;
+}
+.ide-tab-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 8px 0 14px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ide-tab-dirty {
+  color: var(--warning-color);
+}
+.ide-tab-saved {
+  font-size: 0.7rem;
+  color: var(--success-color);
+  margin-right: 4px;
+}
+.ide-tab-close {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.ide-tab-close:hover {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+.ide-tab-close-others {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 4px;
+  min-height: 24px;
+  padding: 0 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.ide-tab-close-others:hover {
+  background: var(--bg-hover);
+}
+
+.ide-tab.active {
+  background-color: var(--bg-editor);
+  color: var(--text-primary);
+  border-top-color: var(--accent-color);
+}
+
+/* A lesson's acceptance test is read-only in the editor; this says why, in the editor's own voice. */
+.editor-gate-note {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background-color: var(--accent-bg);
+  border-bottom: 1px solid var(--accent-border);
+}
+
+.editor-wrapper {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* CodeMirror fills the wrapper; monospace + line height matched to the app. */
+.editor-wrapper .cm-editor {
+  height: 100%;
+}
+.editor-wrapper .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+/* The focused editor shows a 2px ring in the accent colour, drawn inside the box (negative offset) so it
+   neither shifts the layout nor gets clipped by the wrapper's overflow. SC 2.4.7 and 2.4.11. */
+.editor-wrapper .cm-editor.cm-focused {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+.cm-checkpoint-line {
+  background-color: var(--mark-line-bg) !important;
+  border-left: 4px solid var(--mark-line) !important;
+}
+
+.ide-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 12px;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.ide-statusbar-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Terminal Panel */
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-terminal);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+}
+
+.terminal-header {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.terminal-body {
+  flex-grow: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terminal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terminal-output-line {
+  white-space: pre-wrap;
+}
+/* A tool's own status (cargo's Compiling, Finished, Running) and the app's exit line: kept, as the book teaches them,
+   but quieter than what the learner's program printed. */
+.terminal-output-line.terminal-status {
+  color: var(--term-muted);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 3px;
+}
+
+/* The input itself draws no outline (it would sit on the caret); the row shows where focus is instead (SC 2.4.7). */
+.terminal-input-row:focus-within {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.terminal-prompt {
+  color: var(--term-prompt);
+  font-weight: bold;
+}
+
+.terminal-input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* The terminal is dark in both themes, so its ring uses the terminal's own light blue. */
+.terminal-input:focus {
+  outline: 2px solid var(--term-name);
+  outline-offset: 2px;
+}
+
+/* Mentor Chat Panel */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--bg-panel);
+}
+
+/* min-width: 0 and overflow-wrap allow chat message bubbles to shrink and wrap long tokens within the panel */
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  /* scrollIntoView lands the bubble this far inside the list, never flush against its edge. */
+  scroll-margin-top: 16px;
+  background-color: var(--button-fill);
+  color: var(--on-button);
+  /* The learner's own words in a heavier weight, so they read clearly on the filled bubble. */
+  font-weight: 600;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-message.mentor {
+  align-self: flex-start;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 2px;
+}
+
+.mentor-text code,
+.mentor-text .mentor-code {
+  font-family: var(--font-mono);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+}
+.mentor-text code {
+  padding: 0 4px;
+}
+.mentor-text .mentor-code {
+  margin: 6px 0;
+  padding: 8px;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.85em;
+}
+
+.chat-message-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chat-message.user .chat-message-header {
+  color: var(--on-button);
+}
+
+.chat-message-citation {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--accent-color);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+}
+
+/* min-width: 0 lets the input shrink inside the chat input flex bar so the Send button stays inside the panel at narrow window widths */
+.chat-input {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-editor);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.chat-input:focus {
+  border-color: var(--accent-color);
+}
+
+/* Visibly Locked Overlay/Disabled items */
+.locked-feature-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warning-color);
+  font-weight: bold;
+}
+
+/* Tooltip Custom Component CSS */
+.tooltip-trigger {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.tooltip-box {
+  visibility: hidden;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: normal;
+  width: 180px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.2s;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--tooltip-border);
+}
+
+.tooltip-box::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--tooltip-bg) transparent transparent transparent;
+}
+
+.tooltip-trigger:hover .tooltip-box,
+.tooltip-trigger:focus-within .tooltip-box {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Modal Dialog Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  width: 480px;
+  max-width: 90vw;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.modal-body {
+  padding: 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Downloader Overlay and Card Styles */
+.downloader-overlay {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.downloader-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.downloader-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.downloader-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.dl-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.dl-progress-bar {
+  background: var(--bg-active);
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dl-progress-fill {
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  height: 100%;
+  border-radius: 9999px;
+  /* Progress arrives five times a second; a transition as long as the gap keeps the bar moving smoothly. */
+  transition: width 0.25s linear;
+}
+
+.dl-progress-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dl-details-toggle {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dl-details,
+.dl-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* The mentor model's publisher, license and source, before it is downloaded (ModelProvenance.tsx). */
+.model-provenance-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 6px 0;
+  font-size: 0.8rem;
+}
+.model-provenance-facts dt {
+  font-weight: 600;
+}
+.model-provenance-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.model-provenance-facts code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+/* The mentor model picker (MentorModelChoice.tsx): one row per offered model. */
+.model-choice-option {
+  margin-bottom: 10px;
+}
+.model-choice-badge {
+  font-weight: 600;
+}
+.model-choice-facts {
+  margin-left: 24px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.model-choice-facts p {
+  margin: 2px 0;
+}
+.model-choice-url code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.model-choice a,
+.model-provenance-facts a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+.model-license-toggle {
+  margin: 0 0 0 6px;
+}
+.model-license-url {
+  display: block;
+}
+.model-license-text {
+  max-height: 14rem;
+  overflow: auto;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: pre-wrap;
+}
+
+.dl-error-message {
+  font-size: 0.78rem;
+  color: var(--error-color);
+  background: var(--error-bg);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--error-border-soft);
+}
+
+.dl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dl-actions .btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.dl-actions .btn-primary {
+  background-color: var(--button-fill);
+  color: var(--on-button);
+}
+
+.dl-actions .btn-primary:hover {
+  background-color: var(--button-fill-hover);
+}
+
+/* ---------------------------------------------------------------- command palette
+   Colours come from the theme tokens only, so the contrast gate in src/a11y/contrast.ts
+   already covers this surface — a palette with its own hardcoded greys would be invisible
+   to that gate, which is how an accessibility feature ends up inaccessible. */
+.cmdpal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim-soft);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 1000;
+}
+
+.cmdpal {
+  width: min(640px, 92vw);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Visible, not sr-only: a labelled search field helps everyone, and the label doubles as the
+   palette's title for `aria-labelledby`. */
+.cmdpal-label {
+  padding: 10px 14px 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cmdpal-input {
+  margin: 6px 14px 8px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.cmdpal-count {
+  padding: 0 14px 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cmdpal-list {
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.cmdpal-option {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.cmdpal-option-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cmdpal-option.selected {
+  background: var(--bg-active);
+}
+
+/* The selected row is marked by more than colour: SC 1.4.1 (Use of Colour) — a learner with a
+   colour-vision deficiency needs a second channel, so the accent bar carries it too. */
+.cmdpal-option.selected {
+  box-shadow: inset 3px 0 0 0 var(--accent-color);
+}
+
+.cmdpal-option:hover {
+  background: var(--bg-hover);
+}
+
+.cmdpal-option-hint {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------ mentor book citation
+   Styled from theme tokens only, so the contrast gate in src/a11y/contrast.ts already
+   covers it. A citation the learner cannot read is not a citation. */
+.chat-message-source {
+  margin-top: 6px;
+  font-size: 0.78rem;
+}
+
+.chat-source-link {
+  background: var(--accent-bg);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.chat-source-link:hover {
+  background: var(--bg-hover);
+}
+
+.chat-source-static {
+  color: var(--text-secondary);
+}
+
+.chat-source-excerpt {
+  margin-top: 4px;
+}
+
+.chat-source-excerpt summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.chat-source-excerpt blockquote {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent-color);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  max-height: 160px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- Concept visualizations
+   The visualizer seam: pack-declared DATA rendered by the shell. The ownership timeline aligns a
+   lifetime diagram to the code lines beside it. Role colours read on both themes. */
+.visualizer {
+  margin: 18px 0 4px;
+}
+.viz-ownership {
+  --viz-owner: var(--tier-deterministic);
+  --viz-shared: var(--tier-semantic);
+  --viz-mut: var(--viz-mut-color);
+  margin: 0;
+  border: 1px solid var(--border-color, #30363d);
+  border-radius: 8px;
+  background: var(--bg-main);
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+.viz-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.viz-badge {
+  color: var(--accent-color);
+}
+.viz-grid {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) repeat(var(--viz-cols, 1), 2.75rem);
+  grid-auto-rows: 1.55rem;
+  align-items: stretch;
+  column-gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+.viz-corner {
+  grid-row: 1;
+}
+.viz-colhead {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  border-bottom: 1px solid var(--border-color, #30363d);
+  padding-bottom: 2px;
+}
+.viz-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.viz-rolebadge {
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+.viz-code {
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: pre;
+  color: var(--text-primary);
+}
+.viz-lineno {
+  color: var(--text-secondary);
+  opacity: 0.6;
+  min-width: 1.4em;
+  text-align: right;
+  user-select: none;
+}
+.viz-code-err {
+  background: var(--error-tint);
+  border-radius: 4px;
+}
+.viz-cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.viz-cell-err {
+  background: var(--error-tint-faint);
+}
+/* One per-line segment of a binding's vertical lifeline. */
+.viz-bar {
+  width: 12px;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viz-bar.viz-role-owner {
+  background: var(--viz-owner-bar);
+}
+.viz-bar.viz-role-shared_borrow {
+  background: var(--viz-shared-bar);
+}
+.viz-bar.viz-role-mut_borrow {
+  background: var(--viz-mut-bar);
+}
+/* The in-scope-but-dead tail (after the last use, before the scope closes): hollow + dashed. */
+.viz-bar.viz-dead {
+  background: transparent;
+  width: 0;
+  border-left: 2px dashed var(--text-secondary);
+  opacity: 0.55;
+}
+.viz-bar.viz-start {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+.viz-bar.viz-end {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.viz-move {
+  position: absolute;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--error-color, #f85149);
+  background: var(--bg-main);
+  border-radius: 50%;
+  line-height: 1;
+}
+.viz-error {
+  margin: 10px 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  border-left: 3px solid var(--error-color, #f85149);
+  padding: 6px 10px;
+  background: var(--error-tint-faint);
+  border-radius: 0 6px 6px 0;
+}
+.viz-legend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.viz-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.viz-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: none;
+}
+.viz-swatch.viz-role-owner {
+  background: var(--viz-owner);
+}
+.viz-swatch.viz-role-shared_borrow {
+  background: var(--viz-shared);
+}
+.viz-swatch.viz-role-mut_borrow {
+  background: var(--viz-mut);
+}
+.viz-caption {
+  margin: 8px 2px 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------- Compiler-error translation
+   Shown above the terminal log after a failed compile: the pack's plain-language explanation of a
+   diagnostic the shell found in the toolchain's stderr. */
+.errxlate {
+  margin: 6px 8px 0;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background: var(--errxlate-bg);
+  padding: 8px 10px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.errxlate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.errxlate-lede {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.errxlate-dismiss {
+  padding: 0 6px;
+  height: 20px;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+.errxlate-item + .errxlate-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color, #30363d);
+}
+.errxlate-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.errxlate-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--error-tint-strong);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.errxlate-plain {
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.errxlate-fix {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.errxlate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.errxlate-actions .btn {
+  font-size: 0.76rem;
+  padding: 3px 9px;
+}
+
+/* ---------------------------------------------------------------- Flow-graph visualization
+   A PrismPath flow as a diagram: boxes + tier-coloured edges. Same seam as the ownership timeline. */
+.viz-flow {
+  margin: 0;
+  border: 1px solid var(--border-color, #30363d);
+  border-radius: 8px;
+  background: var(--bg-main);
+  padding: 12px 14px;
+}
+.viz-flow-scroll {
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+.viz-flow-svg {
+  height: auto;
+}
+.viz-flow-node {
+  fill: var(--bg-panel);
+  stroke: var(--border-color, #30363d);
+  stroke-width: 1.5;
+}
+.viz-flow-node-start {
+  stroke: var(--accent-color);
+  stroke-width: 2.5;
+}
+.viz-flow-node-terminal {
+  fill: var(--flow-node-terminal-fill);
+  stroke: var(--accent-color);
+}
+.viz-flow-nodelabel {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.viz-flow-cond {
+  fill: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  paint-order: stroke;
+  stroke: var(--bg-main);
+  stroke-width: 3px;
+}
+.viz-flow-legend {
+  margin-top: 8px;
+}
+
+/* Debugger Styles */
+.cm-debug-stopped-line {
+  background-color: var(--stopped-line-bg) !important;
+  border-left: 3px solid var(--stopped-line);
+}
+
+.cm-breakpoint-gutter {
+  width: 18px;
+  cursor: pointer;
+}
+
+/* Library View Styles */
+.library-backdrop {
+  z-index: 1500;
+}
+
+.library-content {
+  width: 720px;
+  max-width: 92vw;
+  max-height: 85vh;
+}
+
+.library-body {
+  overflow-y: auto;
+  max-height: calc(85vh - 120px);
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.library-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.library-card.is-current {
+  border-color: var(--accent-color, #3b82f6);
+  box-shadow: 0 0 0 1px var(--accent-color, #3b82f6);
+}
+
+.library-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.library-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.library-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.current-badge {
+  background-color: var(--button-fill);
+  color: var(--on-button);
+}
+
+.library-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.library-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.library-meta-tag {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+
+.toolchain-tag {
+  text-transform: capitalize;
+}
+
+.library-card-versions {
+  margin-top: 8px;
+}
+
+.library-card-versions .library-card-version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.library-card-versions .btn {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+}
+
+.library-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: var(--bg-panel);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent-color, #3b82f6);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.library-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Brief story mode: the story above a lesson's task folds into an aside the learner can open. */
+.step-story > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+/* Settings (features/app/SettingsModal.tsx): one scrolling column of sections. */
+.settings-content {
+  width: 560px;
+  max-height: 85vh;
+  min-width: 0;
+}
+.practice-record-content {
+  width: 720px;
+}
+/* About and Legal Notices (features/app/AboutModal.tsx): long texts scroll inside their own focusable region. */
+.about-content {
+  width: 760px;
+}
+.about-doc {
+  margin-top: 10px;
+  max-height: 45vh;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-main);
+}
+.about-doc h4,
+.about-doc h5 {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  margin: 14px 0 6px;
+}
+.about-doc blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--border-color);
+}
+.about-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.legal-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+.legal-table th,
+.legal-table td {
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.settings-title {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.settings-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.settings-section h3 {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+.settings-fieldset {
+  border: none;
+  margin: 0 0 10px;
+  padding: 0;
+  min-width: 0;
+}
+.settings-fieldset legend {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.settings-options,
+.settings-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.settings-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+/* A checkbox on its own takes a whole row; radio options share one. */
+.settings-section > .settings-option {
+  display: flex;
+}
+.settings-hint {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 4px 0 8px;
+}
+.settings-danger {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Go > Concept Map (features/lesson/ConceptMapModal.tsx): one row per concept, grouped by act. */
+.concept-map-content {
+  width: 720px;
+}
+.concept-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: flex-end;
+}
+.concept-filter {
+  margin: 0;
+}
+.concept-search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.concept-search label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.concept-search-input {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.concept-summary {
+  margin: 0;
+}
+.concept-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.concept-row {
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+.concept-row:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+.concept-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--text-primary);
+}
+.concept-name {
+  font-weight: 600;
+}
+/* A concept not yet reached is dimmed with the muted text token, which every theme grades as text; its status is
+   also written in words, so the dimming carries no meaning on its own. */
+.concept-row-notyet .concept-name {
+  color: var(--text-muted);
+}
+.concept-kind,
+.concept-status {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.concept-status {
+  margin-left: auto;
+}
+.concept-facts {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  font-size: 0.82rem;
+}
+.concept-fact {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.concept-fact dt {
+  color: var(--text-secondary);
+}
+.concept-fact dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+.concept-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.concept-link:hover,
+.concept-link:focus-visible {
+  background-color: var(--bg-main);
+}
+.concept-more {
+  color: var(--text-secondary);
+}
+
+/* Help > Keyboard Shortcuts (features/app/KeyboardShortcutsModal.tsx). */
+.shortcut-list {
+  margin: 0;
+}
+.shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  min-width: 0;
+}
+.shortcut-row dt {
+  color: var(--text-primary);
+}
+.shortcut-row dd {
+  margin: 0;
+}
+.shortcut-row kbd {
+  font-family: inherit;
+  padding: 1px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* The lesson panel: story, pseudo-code and the requirement checklist above the editor (features/now/LessonPanel.tsx). */
+.lesson-panel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 38%;
+  overflow-y: auto;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-color);
+  background: var(--accent-bg);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  /* A long command or file name wraps rather than pushing the panel sideways at large text or in a narrow window
+     (WCAG 1.4.10 and 1.4.12; app/src/a11y/reflow.test.ts). */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lesson-panel-done {
+  border-left-color: var(--success-color);
+  background: var(--success-bg);
+}
+.lesson-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* The lesson title's heading holds the toggle button; it adds no size, weight or margin of its own. */
+.lesson-panel-heading {
+  margin: 0;
+  font: inherit;
+}
+.lesson-panel-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: left;
+}
+.lesson-panel-progress {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+.lesson-panel-done .lesson-panel-progress {
+  color: var(--success-color);
+}
+.lesson-panel-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-color);
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.lesson-panel-head .lesson-panel-link {
+  margin-left: auto;
+}
+.lesson-plan-toggle {
+  align-self: flex-start;
+}
+.lesson-panel-story {
+  margin: 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.lesson-panel-pseudo {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+.lesson-panel-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lesson-step {
+  display: flex;
+  gap: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+.lesson-step-done {
+  color: var(--success-color);
+}
+.lesson-step-current {
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+  padding: 6px 8px;
+}
+.lesson-step-mark {
+  flex-shrink: 0;
+  width: 1em;
+  text-align: center;
+}
+.lesson-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lesson-step-current .lesson-step-title {
+  font-weight: 600;
+}
+.lesson-step-detour {
+  color: var(--warning-color);
+  font-weight: 600;
+}
+.lesson-step-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.lesson-step-detail > * {
+  max-width: 100%;
+}
+.lesson-step-text p {
+  margin: 0 0 4px;
+}
+.lesson-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lesson-step-waits {
+  color: var(--text-secondary);
+}
+.lesson-step-seen {
+  color: var(--warning-color);
+}
+.lesson-step-waits p,
+.lesson-step-seen p {
+  margin: 0;
+  display: inline;
+}
+.lesson-panel-complete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+/* The closing, and its Try it, take the card's full width above "Lesson complete." and the Next button. */
+.lesson-panel-complete > .lesson-step-detail {
+  flex-basis: 100%;
+  /* A long closing scrolls inside the card, so the editor below keeps its room and Next stays in view
+     (at 1280x800 the editor shrank to four lines and Next hid under the editor's tabs). */
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.lesson-panel-away {
+  margin: 4px 0 6px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+.lesson-panel-muted {
+  color: var(--text-secondary);
+}
+.book-practice {
+  padding: 8px 24px 16px;
+  border-top: 1px solid var(--border-color);
+}
+.book-practice-notice {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.now-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.now-card-chip {
+  max-width: 100%;
+  text-align: left;
+}
+.now-card-chip code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.now-card-chip:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.now-card-chip:focus-visible,
+.lesson-panel-toggle:focus-visible,
+.lesson-panel-link:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.now-card-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.now-card-label {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* A reading code block's spoken form (a11y/readingCode.ts): never caught in a selection, so copying gives the code. */
+.spoken-code {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The right column: the "Stuck?" panel above the mentor (features/help/StuckPanel.tsx). */
+.help-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.help-mentor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The column's fold (features/app/helpFold.ts): a slim row with its button over the open column, and the whole
+   column when folded, a rail with the same button and a dot when something is in it. The content stays mounted. */
+.help-column-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.help-column-body[hidden] {
+  display: none;
+}
+.help-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-panel);
+}
+.help-fold-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+}
+/* The mentor's status on this device, moved here from the top bar: it takes the header's free width, with an ellipsis. */
+.help-device {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+}
+.help-device:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+.help-fold-toggle:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+.help-column.folded {
+  background: var(--bg-panel);
+}
+.help-column.folded .help-column-head {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 6px 0;
+  border-bottom: none;
+}
+.help-fold-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.help-fold-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+/* The rail in place of the column: the middle column takes the width (App.tsx), and the divider is left out. */
+.main-layout > .panel-column.help-folded {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  border-left: 1px solid var(--border-color);
+  transition: width 0.15s ease;
+}
+.stuck-panel {
+  flex-shrink: 0;
+  max-height: 55%;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.stuck-head {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.stuck-head:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+.stuck-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 10px;
+}
+.stuck-rung {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.stuck-label {
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.stuck-note {
+  font-weight: var(--text-weight);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.stuck-failure {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--error-color);
+  background: var(--error-bg);
+  align-items: stretch;
+}
+.stuck-excerpt {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--bg-terminal);
+  /* The terminal ground is navy in the light theme too, so the text on it is the terminal's own ink (--term-text),
+     which is graded on it; --text-primary is navy in light and drew a black box with no visible text. */
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.stuck-explain {
+  color: var(--text-primary);
+}
+.stuck-list {
+  margin: 0;
+  padding-left: 18px;
+}
+/* A reading link is a button, which centres its text; a long chapter title wraps to a second line that must start at the
+   left under the first, so the bullet sits against the title's first line (2026-11-10). */
+.stuck-list .lesson-panel-link {
+  text-align: left;
+}
+.stuck-list p {
+  margin: 0;
+}
+.stuck-mentor {
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+}
+
+/* Inline code in a lesson keeps its spaces: a lesson about aligned columns quotes them (2026-10-14). */
+.lesson-panel code,
+.stuck-panel code {
+  white-space: pre-wrap;
+}
+
+/* The Browser tab: the learner's own pages on 127.0.0.1, filling the column under its address bar. */
+.local-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.local-browser[hidden] {
+  display: none;
+}
+.local-browser-bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+}
+.local-browser-bar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  color: var(--text-primary);
+  background: var(--bg-editor);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+.local-browser-bar button {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  color: var(--text-primary);
+  background: var(--bg-active);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.local-browser-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.local-browser-note {
+  padding: 12px 16px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+/* A page draws on white, as it would in a browser: the learner's HTML sets no background of its own. */
+.local-browser-page {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  background: var(--page-ground);
+}
+/* An address in a lesson that opens in the Browser tab. */
+.local-link {
+  color: var(--accent-color);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+.panel-content[hidden] {
+  display: none;
+}
+
+/* The lesson in the right column: it takes the column's height and scrolls, story and steps first, then the help
+   for the current step. Above the editor it was capped at 38% of the middle column. */
+.help-lesson {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.help-lesson .lesson-panel {
+  max-height: none;
+  overflow-y: visible;
+}
+.help-lesson .stuck-panel {
+  max-height: none;
+}
+
+/* The Code map tab: a question about a name in the learner's code, and its answer by section. */
+.codemap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.codemap[hidden] {
+  display: none;
+}
+.codemap-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+  font-size: 0.85rem;
+}
+.codemap-symbol {
+  font-size: 0.95rem;
+  margin: 8px 0 4px;
+}
+.codemap-section h4 {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 10px 0 4px;
+}
+.codemap-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.codemap-section li {
+  padding: 2px 0;
+}
+.codemap-muted,
+.codemap-note {
+  color: var(--text-muted);
+}
+.codemap-note {
+  font-size: 0.78rem;
+  padding-left: 12px;
+}
+.codemap-certainty {
+  margin-left: 6px;
+  font-size: 0.72rem;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+.codemap-semantic {
+  color: var(--success-color);
+}
+.codemap-heuristic {
+  color: var(--warning-color);
+}
+.codemap-unknown {
+  color: var(--text-muted);
+}
+/* A contested call: the word is always there; the error colour only repeats it (graded as text in every theme). */
+.codemap-contested {
+  color: var(--error-color);
+  border-color: var(--error-color);
+}
+.codemap-contest p {
+  margin: 2px 0;
+}
+.codemap-contest details {
+  margin: 2px 0;
+}
+.codemap-contest summary {
+  cursor: pointer;
+}
+.codemap-contest ul {
+  list-style: disc;
+  padding-left: 18px;
+}
+.codemap-python {
+  font-size: 0.78rem;
+  margin: 4px 0 0;
+}
+
+/* The code map as a graph (CodeMapGraph.tsx): a line's dash says how sure it is, and its colour repeats it. */
+.codemap-view {
+  display: inline-flex;
+  gap: 4px;
+  margin: 6px 0 2px;
+}
+.codemap-view button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+.codemap-graph {
+  margin: 8px 0 0;
+}
+.codemap-graph svg[role="group"] {
+  width: 100%;
+  height: auto;
+  max-width: 680px;
+  display: block;
+}
+.codemap-graph-node rect {
+  fill: var(--bg-panel);
+  stroke: var(--border-color);
+  stroke-width: 1.5;
+}
+.codemap-graph-node text {
+  fill: var(--text-primary);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+.codemap-graph-node[role="button"] {
+  cursor: pointer;
+}
+.codemap-graph-node[role="button"]:hover rect {
+  fill: var(--bg-hover);
+}
+.codemap-graph-node:focus {
+  outline: none;
+}
+.codemap-graph-node:focus-visible rect {
+  stroke: var(--accent-color);
+  stroke-width: 3;
+}
+.codemap-graph-focus rect {
+  fill: var(--accent-bg);
+  stroke: var(--accent-border);
+  stroke-width: 2;
+}
+.codemap-graph-test text {
+  fill: var(--text-secondary);
+}
+.codemap-graph-edge {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+}
+.codemap-graph-edge.codemap-graph-semantic {
+  stroke: var(--success-color);
+}
+.codemap-graph-edge.codemap-graph-heuristic {
+  stroke: var(--warning-color);
+}
+.codemap-graph-edge.codemap-graph-unknown {
+  stroke: var(--text-muted);
+}
+.codemap-graph-edge.codemap-graph-contested,
+.codemap-graph-contested rect {
+  stroke: var(--error-color);
+}
+.codemap-graph-word {
+  font-weight: 700;
+}
+.codemap-graph-arrowhead {
+  fill: var(--text-secondary);
+}
+.codemap-graph-more {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+.codemap-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+.codemap-events {
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+}
+.codemap-events li {
+  padding: 2px 0;
+}
+.codemap-graph-legend svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* The last failed run, explained from the code map, under the lesson. */
+.map-findings {
+  margin: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-panel);
+  font-size: 0.84rem;
+}
+.map-findings h4 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+}
+.map-findings ul {
+  margin: 0 0 6px;
+  padding-left: 16px;
+}
+.map-findings li p {
+  display: inline;
+  margin: 0 6px 0 0;
+}
+.map-findings-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.map-confirmed .map-findings-title {
+  color: var(--success-color);
+}
+.map-candidate .map-findings-title {
+  color: var(--warning-color);
+}
+.map-unknown .map-findings-title {
+  color: var(--text-muted);
+}
+.map-observed .map-findings-title {
+  color: var(--accent-color);
+}
+.map-observed-note {
+  font-size: 0.76rem;
+  margin: 2px 0 4px;
+}
+.map-observed ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.map-observed-map {
+  margin-left: 6px;
+  font-size: 0.76rem;
+}
+.map-since .map-findings-title {
+  color: var(--accent-color);
+}
+.map-postmortem .map-findings-title {
+  color: var(--accent-color);
+}
+.map-postmortem ol,
+.postmortem-not-run ul {
+  margin: 2px 0 4px;
+  padding-left: 20px;
+}
+.postmortem-values {
+  margin: 1px 0 3px;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  list-style: none;
+}
+.map-since-check {
+  font-size: 0.78rem;
+  color: var(--warning-color);
+  margin: 2px 0;
+}
+
+/* ------------------------------------------------------------------------------------------------ Debug panel */
+.debug-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+.debug-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+.debug-controls h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 8px 0 0;
+}
+.debug-controls .btn {
+  padding: 3px 8px;
+  font-size: 0.8rem;
+}
+.debug-controls .debug-stop {
+  color: var(--error-color);
+}
+.debug-controls .debug-close {
+  margin-left: auto;
+}
+.debug-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+}
+.debug-status {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+}
+.debug-status-note {
+  font-style: italic;
+}
+.debug-body > .debug-status-note {
+  margin: 0;
+  padding: 8px 12px;
+}
+.debug-section {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.debug-section-grow {
+  flex: 1;
+  overflow-y: auto;
+  border-bottom: none;
+}
+.debug-section h3 {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 6px;
+  color: var(--text-muted);
+}
+.debug-empty {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.debug-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.debug-list .debug-list {
+  margin: 2px 0 2px 20px;
+}
+.debug-frame {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.debug-frame-select {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: inherit;
+  padding: 4px 6px;
+  font: var(--text-weight) 0.8rem var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  min-height: 24px;
+}
+.debug-frame-select:hover {
+  background: var(--bg-hover);
+}
+.debug-frame-select[aria-current="true"] {
+  background: var(--bg-active);
+  border-color: var(--accent-border);
+}
+.debug-frame-where {
+  color: var(--text-secondary);
+  margin-left: 8px;
+  font-size: 0.75rem;
+}
+.debug-var {
+  margin-bottom: 4px;
+}
+.debug-var-line {
+  display: flex;
+  align-items: center;
+  font: var(--text-weight) 0.8rem var(--font-mono);
+}
+.debug-expander {
+  min-width: 24px;
+  min-height: 24px;
+  margin-right: 4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.debug-expander-spacer {
+  display: inline-block;
+  width: 28px;
+}
+.code-name {
+  color: var(--code-name);
+  font-weight: 600;
+  margin-right: 6px;
+}
+.code-type {
+  color: var(--code-type);
+  margin-right: 6px;
+  font-size: 0.75rem;
+}
+.code-value {
+  color: var(--code-value);
+  word-break: break-all;
+}
+.debug-watch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: var(--text-weight) 0.8rem var(--font-mono);
+  margin-bottom: 3px;
+}
+.debug-watch .code-value,
+.debug-watch .debug-watch-error {
+  flex: 1;
+}
+.debug-watch-error {
+  color: var(--warning-color);
+}
+.debug-input {
+  width: 100%;
+  font: var(--text-weight) 0.8rem var(--font-mono);
+  margin-top: 4px;
+  min-height: 24px;
+}
+.debug-breakpoint {
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.debug-breakpoint-line {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--font-mono);
+}
+.debug-breakpoint-line span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.debug-remove {
+  padding: 0 6px;
+  font-size: 0.75rem;
+}
+.debug-output {
+  margin: 0;
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+}
+.debug-message {
+  padding: 16px;
+  color: var(--warning-color);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------------------------------------ Terminal chrome */
+.terminal-tabs-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.terminal-tablist {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.terminal-tab-wrapper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+}
+.terminal-tab-wrapper.active {
+  background: var(--bg-active);
+  border-color: var(--accent-border);
+}
+.terminal-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  min-height: 24px;
+}
+.terminal-tab-wrapper.active .terminal-tab-btn {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.terminal-tab-running {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success-color);
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.terminal-tab-close,
+.terminal-tab-add {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.terminal-tab-add {
+  border: 1px dashed var(--border-color);
+}
+.terminal-tab-close:hover,
+.terminal-tab-add:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.terminal-header-actions {
+  display: flex;
+  gap: 8px;
+}
+.terminal-clear {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+}
+.mac-readiness-banner {
+  padding: 8px 12px;
+  margin: 8px;
+  background: var(--term-danger-bg);
+  border: 1px solid var(--term-danger);
+  border-radius: 6px;
+  color: var(--term-danger-text);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mac-readiness-title {
+  font-weight: 600;
+}
+.checkpoint-panel {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: var(--term-panel);
+  border: 1px solid var(--term-warning);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.checkpoint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.checkpoint-title {
+  font-weight: 600;
+  color: var(--term-warning);
+  font-size: 0.85rem;
+}
+.checkpoint-actions {
+  display: flex;
+  gap: 8px;
+}
+.checkpoint-hint {
+  font-size: 0.75rem;
+  color: var(--term-danger-text);
+  opacity: 1;
+}
+.checkpoint-values {
+  font: var(--text-weight) 0.82rem var(--font-mono);
+  background: var(--bg-terminal);
+  padding: 6px 10px;
+  border-radius: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.checkpoint-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term-name {
+  color: var(--term-name);
+}
+.term-value {
+  color: var(--term-value);
+}
+.btn.term-btn-continue {
+  background: var(--term-warning);
+  border-color: var(--term-warning);
+  color: var(--term-on-warning);
+  font-weight: 600;
+}
+.btn.term-btn-danger {
+  background: var(--term-danger);
+  border-color: var(--term-danger);
+  color: var(--term-on-danger);
+  font-weight: 600;
+}
+
+/* Skip links: off screen until focused, then at the top left above everything (SC 2.4.1). */
+.skip-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 4px;
+  padding: 6px 12px;
+  background: var(--bg-panel);
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.skip-link:focus {
+  left: 4px;
+}
+
+/* Help > Report a Problem */
+.report-steps {
+  margin: 8px 0 12px 20px;
+}
+.report-steps li {
+  margin-bottom: 4px;
+}
+.report-details {
+  font: var(--text-weight) 0.8rem var(--font-mono);
+  background: var(--bg-active);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+.report-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+/* The crash reports on this computer (crash.rs): each one to read, add or delete. */
+.report-crash-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.report-crash-list li {
+  padding: 8px 0;
+  border-top: 1px solid var(--border-color);
+}
+.report-crash-list summary {
+  cursor: pointer;
+}
+.report-crash-list .report-details {
+  max-height: 16rem;
+  overflow: auto;
+}
+
+/* A newer version is offered (direct build's updater). */
+.update-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--accent-border);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+.update-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* A progress save failed. */
+.records-save-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: var(--error-bg);
+  border-bottom: 1px solid var(--error-color);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------------------------------------ Toolbar */
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.toolbar-spacer {
+  flex: 0;
+}
+.toolbar-btn {
+  padding: 3px 10px;
+  font-size: 0.8rem;
+}
+.toolbar-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+/* "Where you are" takes the free space and shrinks (with an ellipsis) before anything else wraps. */
+.toolbar-where {
+  flex: 1 1 12ch;
+  min-width: 12ch;
+}
+.toolbar-where-btn {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+/* The More menu button: the glyph always, the word where there is room (hidden in the narrow layout below). */
+.toolbar-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+.toolbar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.toolbar-menu-glyph {
+  font-size: 1rem;
+  line-height: 1;
+}
+/* Options and Help together are taller than a short window, so the open menu scrolls inside rather than off screen. */
+.toolbar-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 60;
+  min-width: 300px;
+  padding: 4px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+.toolbar-menu-section + .toolbar-menu-section {
+  border-top: 1px solid var(--border-color);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.toolbar-menu-heading {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+}
+.toolbar-menu-subheading {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 4px 8px 0 26px;
+}
+.toolbar-menu-label {
+  flex: 1;
+}
+.toolbar-menu-keys {
+  padding-left: 16px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.toolbar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 8px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.toolbar-menu-item:hover,
+.toolbar-menu-item:focus-visible {
+  background: var(--bg-hover);
+}
+.toolbar-menu-item[aria-disabled="true"] {
+  color: var(--text-muted);
+  cursor: default;
+}
+.toolbar-menu-check {
+  width: 1em;
+  color: var(--accent-color);
+}
+
+/* unittest result lines: a mark and a colour (SC 1.4.1). */
+.terminal-test-ok .terminal-test-mark {
+  color: var(--term-ok);
+}
+.terminal-test-fail {
+  color: var(--term-fail);
+}
+
+/* The Files tab and panel beside the editor (features/files/FilesDrawer.tsx). */
+.files-drawer-host {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.files-drawer-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.files-drawer-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 28px;
+  padding: 10px 0;
+  border: none;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+.files-drawer-tab:hover,
+.files-drawer-tab.open {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+.files-drawer-tab-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.04em;
+}
+.files-drawer {
+  flex-shrink: 0;
+  width: clamp(180px, 22%, 280px);
+  height: 100%;
+  overflow: auto;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-panel);
+}
+
+/* ---------------------------------------------------------------- A narrow window (WCAG 1.4.10, reflow)
+   Below 700 CSS px (a 1280 px window at 200% zoom and beyond: 320 px at 400%), three columns side by side leave each
+   too narrow to read, so they stack in their usual order: the reading, the editor with the terminal, then the lesson
+   and the mentor. The window scrolls up and down as one page and never sideways; the reading and the lesson grow to
+   their content, and the editor with the terminal keeps a height of its own, inside which code scrolls as code may.
+   The column dividers have nothing to resize and are left out; the one between the editor and the terminal stays.
+   The skip links and the View shortcuts reach each column, and focus brings it into view (a11y/reflow.test.ts). */
+@media (max-width: 700px) {
+  /* The window keeps its height and scrolls inside, so the top bar and the notices scroll away with the page. */
+  .app-container {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .main-layout {
+    flex-direction: column;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  .app-container > * {
+    flex-shrink: 0;
+  }
+  /* The top bar's name, AI chip and toolbar wrap rather than run past the right edge. */
+  .top-bar {
+    padding: 4px 8px;
+  }
+  .top-bar-left {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .top-bar .badge {
+    flex-shrink: 1;
+    white-space: normal;
+  }
+  /* At large text the toolbar's groups and the terminal's tabs wrap too, and the terminal's input may shrink. */
+  .toolbar-group,
+  .terminal-tabs-row,
+  .terminal-tablist {
+    flex-wrap: wrap;
+  }
+  .toolbar-btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .toolbar-menu-list {
+    min-width: min(300px, 90vw);
+    max-width: 90vw;
+  }
+  .toolbar-menu-word {
+    display: none;
+  }
+  .terminal-input {
+    min-width: 0;
+  }
+  .terminal-header > div {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  /* The columns' widths are set inline from their dividers; in one column each takes the whole width. */
+  .main-layout > .panel-column {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border-bottom: 2px solid var(--border-color);
+  }
+  .main-layout > .divider-vertical {
+    display: none;
+  }
+  .main-layout > .panel-column > .panel-content {
+    overflow: visible;
+  }
+  /* The editor and the terminal need a height to share: most of a short window, never less than about 20 lines. */
+  .main-layout > .panel-column.middle-column {
+    height: max(28rem, 85vh);
+  }
+  .help-column {
+    height: auto;
+  }
+  /* Folded, the stacked help column is a strip across the window with its button and dot, not a tall rail. */
+  .help-column.folded .help-column-head {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 2px 4px;
+  }
+  .help-mentor {
+    min-height: 24rem;
+  }
+  .stuck-panel {
+    max-height: none;
+  }
+  /* The corner watermark would sit over the stacked columns' text: hidden when the window is this narrow. */
+  .seal-overlay-root {
+    display: none;
+  }
+  :root {
+    --seal-strip: 0px;
+  }
+}
+
+/* Corner radii. Shapes, not
+   colours, so they sit outside the theme token blocks, which every theme redeclares in full. */
+html {
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* Rounded corners wherever a component has not chosen its own. :where() keeps these at zero
+   specificity, so a rule that sets a radius, or none, still wins. */
+:where(
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  .btn,
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"]
+) {
+  border-radius: var(--radius-sm);
+}
+:where(
+  [role="dialog"],
+  [role="menu"],
+  .modal,
+  .library-card,
+  .step-card,
+  .chat-message,
+  .lesson-panel,
+  .stuck-panel,
+  .now-card,
+  .book-practice,
+  .errxlate,
+  .cm-tooltip,
+  .tooltip
+) {
+  border-radius: var(--radius-md);
+}
+:where([role="dialog"]) {
+  border-radius: var(--radius-lg);
+}
+
+/* The reading column's and the help column's tab lists are drawn as tabs, not a row of buttons:
+   rounded top corners on a baseline, the selected tab open into the panel below it. In the themes that edge every
+   control (highContrast.css), each tab keeps an edge on three sides, and the selected one keeps its bold underlined
+   label and accent edge, so the choice is never shown by colour alone. */
+.reader-tabs {
+  align-items: flex-end;
+  gap: 3px;
+  padding: 4px 6px 0;
+}
+:root .reader-tabs > .reader-tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: -1px;
+  background-color: transparent;
+}
+:root .reader-tabs > .reader-tab.active,
+:root .reader-tabs > .reader-tab[aria-selected="true"] {
+  background-color: var(--bg-panel);
+  border-color: var(--border-color);
+  border-bottom: 1px solid var(--bg-panel);
+}
+:root:is(
+    .high-contrast-mode,
+    .basalt-mode,
+    .aurora-mode,
+    .nightshade-mode,
+    .pastel-prism-mode,
+    .tessera-mode,
+    .nishiki-mode
+  )
+  .reader-tabs
+  > .reader-tab {
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+}
+:root:is(
+    .high-contrast-mode,
+    .basalt-mode,
+    .aurora-mode,
+    .nightshade-mode,
+    .pastel-prism-mode,
+    .tessera-mode,
+    .nishiki-mode
+  )
+  .reader-tabs
+  > .reader-tab:is(.active, [aria-selected="true"]) {
+  border-color: var(--accent-color);
+  border-bottom: 1px solid var(--bg-panel);
+}
+
+/* The first-run setup (features/setup/SetupScreen.tsx): a modal over the window, in the colours of the theme chosen in it. */
+.setup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bg-main);
+  overflow: auto;
+}
+.setup-card {
+  width: min(44rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+.setup-card h2 {
+  margin: 0 0 12px;
+}
+.setup-card h2:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+.setup-step-count {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: var(--text-weight, 400);
+  color: var(--text-secondary);
+}
+.setup-fieldset {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+.setup-fieldset legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.setup-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 10px;
+}
+.setup-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.setup-tile.selected {
+  border-color: var(--accent-color);
+}
+.setup-tile:focus-within {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.setup-tile input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.setup-swatch {
+  display: flex;
+  height: 3rem;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.setup-swatch-half {
+  position: relative;
+  flex: 1;
+  padding: 6px;
+}
+.setup-swatch-panel {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+}
+.setup-swatch-accent {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 1.2rem;
+  height: 0.25rem;
+  border-radius: 2px;
+}
+.setup-tile-name {
+  font-size: 0.85rem;
+}
+.setup-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.setup-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.setup-actions,
+.setup-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.setup-nav {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.setup-summary {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+}
+
+.host-mode-notice {
+  margin: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--term-danger);
+  border-radius: 4px;
+  background: var(--term-danger-bg);
+  font-weight: 600;
+}

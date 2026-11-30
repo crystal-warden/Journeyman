@@ -1,0 +1,26 @@
+# winget default locale manifest (draft).
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: CrystalWardenLabs.Journeyman
+PackageVersion: 0.9.0
+PackageLocale: en-US
+Publisher: Crystal Warden Labs
+PublisherUrl: https://crystalwardenlabs.com
+Author: Crystal Warden Labs
+PackageName: Journeyman
+PackageUrl: https://crystalwardenlabs.com
+License: Apache-2.0
+ShortDescription: Learn to program with lessons, an editor and a mentor that run offline.
+Description: |-
+  Journeyman is a place to learn programming on your own computer. A course pack brings the reading, the guided
+  lessons and the language toolchain, and the app gives you an editor, a terminal and a sandbox where your programs
+  run without reaching the rest of the computer. A mentor that runs on your computer answers questions about the step
+  you are on, on machines with the memory for it. Everything you write stays on this computer.
+Moniker: journeyman
+Tags:
+  - education
+  - programming
+  - python
+  - learning
+  - offline
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

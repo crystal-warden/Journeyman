@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for software centres (GNOME Software, KDE Discover). Installed by the deb and rpm bundles to
+     /usr/share/metainfo (tauri.conf.json, bundle.linux.*.files). Validate with: appstreamcli validate <this file>.
+     A release adds a <release> line at the top of <releases> with the version in tauri.conf.json. -->
+<component type="desktop-application">
+  <id>com.crystalwarden.journeyman</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <update_contact>support@crystalwardenlabs.com</update_contact>
+
+  <name>Journeyman</name>
+  <summary>Read the Rust book and the Python docs beside an editor and a sandbox</summary>
+  <developer id="com.crystalwardenlabs">
+    <name>Crystal Warden Labs</name>
+  </developer>
+
+  <description>
+    <p>
+      Journeyman is a place to read about programming on your own computer. Reading packs bring the Rust book and the
+      official Python documentation, and the app gives you an editor, a terminal and a sandbox where the programs you
+      write run without reaching the rest of the computer. The packs are installed separately from the app.
+    </p>
+    <p>
+      A mentor that runs on your computer can answer questions about the page you are on. It is off until you turn it
+      on and download a model, and it never grades your work or writes it for you. Everything you write stays on this
+      computer. With Network connection unchecked in Settings, the app makes no network request at all.
+    </p>
+    <ul>
+      <li>Reading packs for the Rust book and the Python documentation</li>
+      <li>An editor, a terminal and a sandbox for your own programs</li>
+      <li>A Python debugger, a code map and a Practice Record of your work</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">Journeyman.desktop</launchable>
+  <icon type="stock">journeyman</icon>
+
+  <categories>
+    <category>Education</category>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>programming</keyword>
+    <keyword>course</keyword>
+    <keyword>python</keyword>
+    <keyword>learning</keyword>
+  </keywords>
+
+  <url type="homepage">https://crystalwardenlabs.com</url>
+  <url type="vcs-browser">https://github.com/crystal-warden/Journeyman</url>
+
+  <!-- Nothing in the app is shared with other people, and the mentor runs on this computer: no OARS attribute
+       applies. -->
+  <content_rating type="oars-1.1" />
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <releases>
+    <release version="0.9.0" date="2026-11-26" type="development" />
+  </releases>
+</component>

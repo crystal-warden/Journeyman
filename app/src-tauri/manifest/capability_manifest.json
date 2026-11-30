@@ -1,0 +1,221 @@
+{
+  "capabilities": [
+    {
+      "always_available": true,
+      "id": "cap.book_reader",
+      "panel": "reader",
+      "requires": {
+        "ram_gb": 2
+      },
+      "routing_tier": "P0"
+    },
+    {
+      "always_available": true,
+      "id": "cap.terminal",
+      "panel": "terminal",
+      "requires": {
+        "ram_gb": 2
+      },
+      "routing_tier": "P0"
+    },
+    {
+      "always_available": true,
+      "id": "cap.ide_syntax",
+      "panel": "ide",
+      "requires": {
+        "ram_gb": 4
+      },
+      "routing_tier": "P0"
+    },
+    {
+      "always_available": true,
+      "id": "cap.guided_path",
+      "panel": "reader+chat",
+      "requires": {
+        "ram_gb": 4
+      },
+      "routing_tier": "P0-P1"
+    },
+    {
+      "always_available": false,
+      "id": "cap.book_qa",
+      "panel": "chat",
+      "requires": {
+        "latency": "interactive",
+        "model_params": 3
+      },
+      "routing_tier": "P1-P2"
+    },
+    {
+      "always_available": false,
+      "id": "cap.fim_autocomplete",
+      "panel": "ide",
+      "requires": {
+        "latency": "realtime",
+        "model_params": 1.5
+      },
+      "routing_tier": "P2"
+    },
+    {
+      "always_available": false,
+      "id": "cap.chat_mentor_basic",
+      "panel": "chat",
+      "requires": {
+        "latency": "interactive",
+        "model_params": 3
+      },
+      "routing_tier": "P2"
+    },
+    {
+      "always_available": false,
+      "id": "cap.chat_mentor_full",
+      "panel": "chat",
+      "requires": {
+        "latency": "interactive",
+        "model_params": 8
+      },
+      "routing_tier": "P2"
+    },
+    {
+      "always_available": false,
+      "id": "cap.code_review",
+      "panel": "chat+ide",
+      "requires": {
+        "latency": "interactive",
+        "model_params": 8
+      },
+      "routing_tier": "P2"
+    },
+    {
+      "always_available": false,
+      "id": "cap.agentic_mentor",
+      "panel": "chat+ide+terminal",
+      "requires": {
+        "latency": "interactive",
+        "model_params": 14
+      },
+      "routing_tier": "P2"
+    }
+  ],
+  "meta": {
+    "design_to": [
+      "eu",
+      "us_ca",
+      "us_co",
+      "us_tx"
+    ],
+    "distribution": "local_first",
+    "posture": "assistive",
+    "version": 0
+  },
+  "obligations": [
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.ai_disclosure",
+      "label": "Disclose AI interaction + mark AI-generated content",
+      "mandated_by": [
+        "reg.eu_ai_act",
+        "reg.ca_sb942",
+        "reg.tx_traiga"
+      ],
+      "routing_tier": "P0"
+    },
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.safety_guardrail",
+      "label": "Guardrails against harmful prompts and outputs",
+      "mandated_by": [
+        "reg.tx_traiga",
+        "reg.ca_sb243",
+        "reg.eu_ai_act"
+      ],
+      "routing_tier": "P0"
+    },
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.data_deletion",
+      "label": "Complete, verifiable data removal on request",
+      "mandated_by": [
+        "reg.gdpr",
+        "reg.ccpa_cpra",
+        "reg.co_cpa",
+        "reg.tx_tdpsa"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.accessibility",
+      "label": "WCAG 2.2 AA across all four panels",
+      "mandated_by": [
+        "reg.ada",
+        "reg.section508",
+        "reg.eaa_en301549",
+        "reg.wcag22"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.training_transparency",
+      "label": "Model / training-data provenance disclosure",
+      "mandated_by": [
+        "reg.ca_ab2013",
+        "reg.eu_ai_act"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": true,
+      "applies_when": "",
+      "id": "ob.non_discrimination",
+      "label": "Guard against biased or discriminatory guidance",
+      "mandated_by": [
+        "reg.co_ai_act",
+        "reg.eu_ai_act"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": false,
+      "applies_when": "mode is minor",
+      "id": "ob.age_assurance",
+      "label": "Age gate + minor-appropriate mode",
+      "mandated_by": [
+        "reg.coppa",
+        "reg.gdpr_art8",
+        "reg.ca_aadc",
+        "reg.uk_aadc"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": false,
+      "applies_when": "context is consequential or mode is minor",
+      "id": "ob.risk_assessment",
+      "label": "Documented impact / risk assessment",
+      "mandated_by": [
+        "reg.co_ai_act",
+        "reg.eu_ai_act_highrisk",
+        "reg.ca_aadc"
+      ],
+      "routing_tier": "-"
+    },
+    {
+      "always": false,
+      "applies_when": "context is consequential",
+      "id": "ob.human_oversight",
+      "label": "Human oversight + appeal of AI decisions",
+      "mandated_by": [
+        "reg.eu_ai_act_highrisk",
+        "reg.co_ai_act"
+      ],
+      "routing_tier": "-"
+    }
+  ]
+}

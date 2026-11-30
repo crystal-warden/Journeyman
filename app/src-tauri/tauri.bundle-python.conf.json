@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "resources": {
+      "bin/*": "bin/",
+      "embedder/*": "embedder/",
+      "THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "toolchains/python/": "toolchains/python/"
+    }
+  }
+}

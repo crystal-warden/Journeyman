@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journeyman</title>
+    <!-- The first paint, before any script: the app's own background, never a white window, and a word that it is
+         starting while the web view, the record and the pack load (about 6 s on a first start on Windows). React
+         replaces the contents of #root when it renders. Linked, never an inline <style> or <script>: Tauri gives an
+         inline one a nonce in the page's CSP, and with a nonce present the browser ignores 'unsafe-inline', so the
+         styles CodeMirror injects as it runs were blocked and the editor's line numbers sat above the code. -->
+    <link rel="stylesheet" href="/boot.css" />
+  </head>
+  <body>
+    <div id="root"><div class="boot" role="status">Journeyman is starting…</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

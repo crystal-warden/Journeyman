@@ -1,0 +1,724 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5bef83a9-05fd-521c-bdff-2c7d00fad0fb",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-28T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/release/ai_bom.py",
+          "author": "Crystal Warden Labs",
+          "description": "Writes this file from the app's model catalog."
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "journeyman-0.9.0",
+      "name": "Journeyman",
+      "version": "0.9.0",
+      "description": "An offline desktop app for learning to program, with an optional local AI mentor.",
+      "supplier": {
+        "name": "Crystal Warden Labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/crystal-warden/Journeyman"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "journeyman:assessment",
+        "value": "Our own assessment, not legal advice. See ai-compliance/eu-ai-act.md."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "llama.cpp-b10268",
+      "name": "llama.cpp (llama-server)",
+      "version": "b10268",
+      "description": "The runtime that serves the mentor model. The app starts it on 127.0.0.1 with a launch key. Fetched at build time and bundled in the app, never fetched at run time.",
+      "supplier": {
+        "name": "ggml-org",
+        "url": [
+          "https://github.com/ggml-org"
+        ]
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/ggml-org/llama.cpp@b10268",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ggml-org/llama.cpp"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b10268"
+        }
+      ],
+      "properties": [
+        {
+          "name": "journeyman:integrity",
+          "value": "Verified at fetch time against the SHA-256 GitHub publishes for the release asset (app/scripts/fetch-sidecar.py, verify_or_die). Not pinned in the repository."
+        },
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/scripts/fetch-sidecar.py"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "candle-transformers-0.11.1",
+      "name": "candle-transformers",
+      "version": "0.11.1",
+      "description": "The Rust runtime the embedding model runs in, inside the app's own process, in 32-bit floating point.",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:cargo/candle-transformers@0.11.1",
+      "properties": [
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/src-tauri/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-gemma-4-31b-it-qat-q4_0",
+      "author": "Google DeepMind",
+      "supplier": {
+        "name": "Google DeepMind",
+        "url": [
+          "https://huggingface.co/google"
+        ]
+      },
+      "name": "Gemma 4 31B",
+      "version": "31B instruction-tuned, Q4_0 quantization-aware-trained build",
+      "description": "Offered on devices with 24 GB or more of dedicated graphics memory. Google's own quantization-aware-trained 4-bit GGUF build.",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "179cfb99212709597eae5929112cfca677e1bbf566178b479ae1da0c4772874b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/google/gemma-4-31B-it-qat-q4_0-gguf?file_name=gemma-4-31B_q4_0-it.gguf",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/google/gemma-4-31B-it",
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "documentation",
+          "url": "https://huggingface.co/google/gemma-4-31B-it",
+          "comment": "The maker's documentation of the training data."
+        },
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf/resolve/59dde24573e7e61570dba08b18a2e1fe246955ed/gemma-4-31B_q4_0-it.gguf",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "179cfb99212709597eae5929112cfca677e1bbf566178b479ae1da0c4772874b"
+            }
+          ],
+          "comment": "The file the app downloads, only when the reader asks, and checks against this digest."
+        }
+      ],
+      "modelCard": {
+        "bom-ref": "modelcard-gemma-4-31b-it-qat-q4_0",
+        "modelParameters": {
+          "task": "Text generation: answering a reader's question about programming and the reading",
+          "architectureFamily": "transformer",
+          "modelArchitecture": "Decoder-only transformer language model, about 31 billion parameters, 4-bit quantized, served as a GGUF file by llama.cpp. The maker's model card has the details.",
+          "inputs": [
+            {
+              "format": "Chat messages (system, user and assistant text) with the reading on screen, the reader's open file and their terminal output as context"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "Text (Markdown)"
+            }
+          ]
+        },
+        "considerations": {
+          "users": [
+            "People reading about programming who turned the mentor on and downloaded it, on their own computer"
+          ],
+          "useCases": [
+            "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer."
+          ],
+          "technicalLimitations": [
+            "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does.",
+            "Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason.",
+            "The mentor does not remember earlier sessions. The chat is not kept between runs.",
+            "Training data: Google's model card describes the data by kind (web documents in over 140 languages, code, mathematics and images, to January 2025) and names no datasets."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "A reader may take the mentor for a person",
+              "mitigationStrategy": "The panel's first message says it is an AI, every answer carries an AI-generated badge, and the header shows a standing AI-disclosure chip. Answers are marked in machine-readable form and carry a word watermark."
+            },
+            {
+              "name": "A reader in distress may talk to the mentor",
+              "mitigationStrategy": "A fixed rule stops the exchange and shows a referral (988 in the US). The reply says the mentor is not a counselor, therapist or mental health professional."
+            }
+          ]
+        }
+      },
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "machine-learning-model",
+            "name": "gemma-4-31B-it",
+            "supplier": {
+              "name": "Google DeepMind"
+            },
+            "licenses": [
+              {
+                "license": {
+                  "id": "Apache-2.0",
+                  "acknowledgement": "declared"
+                }
+              }
+            ],
+            "purl": "pkg:huggingface/google/gemma-4-31B-it",
+            "externalReferences": [
+              {
+                "type": "website",
+                "url": "https://huggingface.co/google/gemma-4-31B-it"
+              }
+            ]
+          }
+        ],
+        "notes": "Google's own quantization-aware-trained 4-bit GGUF build."
+      },
+      "properties": [
+        {
+          "name": "journeyman:file-name",
+          "value": "gemma-4-31B_q4_0-it.gguf"
+        },
+        {
+          "name": "journeyman:file-bytes",
+          "value": "17651001568"
+        },
+        {
+          "name": "journeyman:revision",
+          "value": "Not pinned. The download URL names the repository's main branch, and the SHA-256 above pins the content."
+        },
+        {
+          "name": "journeyman:minimum-dedicated-graphics-memory-gb",
+          "value": "24"
+        },
+        {
+          "name": "journeyman:offered-as-alternative",
+          "value": "false"
+        },
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/src-tauri/src/mentor/model.rs"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-olmo-3-7b-instruct-q4km",
+      "author": "the Allen Institute for AI (Ai2)",
+      "supplier": {
+        "name": "LM Studio",
+        "url": [
+          "https://huggingface.co/lmstudio-community"
+        ]
+      },
+      "name": "OLMo 3 7B Instruct",
+      "version": "7B Instruct, Q4_K_M quantization",
+      "description": "Offered as an alternative where a device has room for it, never the default. Converted to GGUF and quantized to Q4_K_M by LM Studio (lmstudio-community) from Ai2's released weights, a modified form under the same licence. Journeyman also ships Ai2's chat template for it with two edits that make it load in llama-server.",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a87e10578f328b087f888ac7bd1018555e26028a1130980f20312b4de3a10d70"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/lmstudio-community/Olmo-3-7B-Instruct-GGUF?file_name=Olmo-3-7B-Instruct-Q4_K_M.gguf",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "documentation",
+          "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025-7B",
+          "comment": "The maker's documentation of the training data."
+        },
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/lmstudio-community/Olmo-3-7B-Instruct-GGUF/resolve/893e8b40befaf8a27cadd1349c0a9cbbe529cffd/Olmo-3-7B-Instruct-Q4_K_M.gguf",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a87e10578f328b087f888ac7bd1018555e26028a1130980f20312b4de3a10d70"
+            }
+          ],
+          "comment": "The file the app downloads, only when the reader asks, and checks against this digest."
+        }
+      ],
+      "modelCard": {
+        "bom-ref": "modelcard-olmo-3-7b-instruct-q4km",
+        "modelParameters": {
+          "task": "Text generation: answering a reader's question about programming and the reading",
+          "architectureFamily": "transformer",
+          "modelArchitecture": "Decoder-only transformer language model, about 7 billion parameters, 4-bit quantized, served as a GGUF file by llama.cpp. The maker's model card has the details.",
+          "inputs": [
+            {
+              "format": "Chat messages (system, user and assistant text) with the reading on screen, the reader's open file and their terminal output as context"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "Text (Markdown)"
+            }
+          ]
+        },
+        "considerations": {
+          "users": [
+            "People reading about programming who turned the mentor on and downloaded it, on their own computer"
+          ],
+          "useCases": [
+            "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer."
+          ],
+          "technicalLimitations": [
+            "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does.",
+            "Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason.",
+            "The mentor does not remember earlier sessions. The chat is not kept between runs.",
+            "Training data: Fully published. Ai2 releases the data it pretrained on (Dolma 3) and the data it tuned on (Dolci), so anyone can read them."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "A reader may take the mentor for a person",
+              "mitigationStrategy": "The panel's first message says it is an AI, every answer carries an AI-generated badge, and the header shows a standing AI-disclosure chip. Answers are marked in machine-readable form and carry a word watermark."
+            },
+            {
+              "name": "A reader in distress may talk to the mentor",
+              "mitigationStrategy": "A fixed rule stops the exchange and shows a referral (988 in the US). The reply says the mentor is not a counselor, therapist or mental health professional."
+            }
+          ]
+        }
+      },
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "machine-learning-model",
+            "name": "Olmo-3-7B-Instruct",
+            "supplier": {
+              "name": "the Allen Institute for AI (Ai2)"
+            },
+            "licenses": [
+              {
+                "license": {
+                  "id": "Apache-2.0",
+                  "acknowledgement": "declared"
+                }
+              }
+            ],
+            "purl": "pkg:huggingface/allenai/Olmo-3-7B-Instruct",
+            "externalReferences": [
+              {
+                "type": "website",
+                "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct"
+              }
+            ]
+          }
+        ],
+        "notes": "Converted to GGUF and quantized to Q4_K_M by LM Studio (lmstudio-community) from Ai2's released weights, a modified form under the same licence. Journeyman also ships Ai2's chat template for it with two edits that make it load in llama-server."
+      },
+      "properties": [
+        {
+          "name": "journeyman:file-name",
+          "value": "Olmo-3-7B-Instruct-Q4_K_M.gguf"
+        },
+        {
+          "name": "journeyman:file-bytes",
+          "value": "4471601152"
+        },
+        {
+          "name": "journeyman:revision",
+          "value": "Not pinned. The download URL names the repository's main branch, and the SHA-256 above pins the content."
+        },
+        {
+          "name": "journeyman:minimum-dedicated-graphics-memory-gb",
+          "value": "0"
+        },
+        {
+          "name": "journeyman:offered-as-alternative",
+          "value": "true"
+        },
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/src-tauri/src/mentor/model.rs"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-qwen3-4b-instruct-2507-q4km",
+      "author": "the Qwen team at Alibaba Cloud",
+      "supplier": {
+        "name": "bartowski",
+        "url": [
+          "https://huggingface.co/bartowski"
+        ]
+      },
+      "name": "Qwen3-4B-Instruct-2507",
+      "version": "Instruct-2507, Q4_K_M quantization",
+      "description": "The model that serves the mentor on most computers (the recommended model of the middle and full device tiers). Converted to GGUF and quantized to Q4_K_M by bartowski from Qwen's released weights. A modified form of the released weights, under the same licence.",
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF?file_name=Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "documentation",
+          "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+          "comment": "The maker's documentation of the training data."
+        },
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e"
+            }
+          ],
+          "comment": "The file the app downloads, only when the reader asks, and checks against this digest."
+        }
+      ],
+      "modelCard": {
+        "bom-ref": "modelcard-qwen3-4b-instruct-2507-q4km",
+        "modelParameters": {
+          "task": "Text generation: answering a reader's question about programming and the reading",
+          "architectureFamily": "transformer",
+          "modelArchitecture": "Decoder-only transformer language model, about 4 billion parameters, 4-bit quantized, served as a GGUF file by llama.cpp. The maker's model card has the details.",
+          "inputs": [
+            {
+              "format": "Chat messages (system, user and assistant text) with the reading on screen, the reader's open file and their terminal output as context"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "Text (Markdown)"
+            }
+          ]
+        },
+        "considerations": {
+          "users": [
+            "People reading about programming who turned the mentor on and downloaded it, on their own computer"
+          ],
+          "useCases": [
+            "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer."
+          ],
+          "technicalLimitations": [
+            "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does.",
+            "Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason.",
+            "The mentor does not remember earlier sessions. The chat is not kept between runs.",
+            "Training data: Not published. Alibaba names no datasets, and the model card says nothing about the training data."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "A reader may take the mentor for a person",
+              "mitigationStrategy": "The panel's first message says it is an AI, every answer carries an AI-generated badge, and the header shows a standing AI-disclosure chip. Answers are marked in machine-readable form and carry a word watermark."
+            },
+            {
+              "name": "A reader in distress may talk to the mentor",
+              "mitigationStrategy": "A fixed rule stops the exchange and shows a referral (988 in the US). The reply says the mentor is not a counselor, therapist or mental health professional."
+            }
+          ]
+        }
+      },
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "machine-learning-model",
+            "name": "Qwen3-4B-Instruct-2507",
+            "supplier": {
+              "name": "the Qwen team at Alibaba Cloud"
+            },
+            "licenses": [
+              {
+                "license": {
+                  "id": "Apache-2.0",
+                  "acknowledgement": "declared"
+                }
+              }
+            ],
+            "purl": "pkg:huggingface/Qwen/Qwen3-4B-Instruct-2507",
+            "externalReferences": [
+              {
+                "type": "website",
+                "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+              }
+            ]
+          }
+        ],
+        "notes": "Converted to GGUF and quantized to Q4_K_M by bartowski from Qwen's released weights. A modified form of the released weights, under the same licence."
+      },
+      "properties": [
+        {
+          "name": "journeyman:file-name",
+          "value": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+        },
+        {
+          "name": "journeyman:file-bytes",
+          "value": "2497280736"
+        },
+        {
+          "name": "journeyman:revision",
+          "value": "Not pinned. The download URL names the repository's main branch, and the SHA-256 above pins the content."
+        },
+        {
+          "name": "journeyman:minimum-dedicated-graphics-memory-gb",
+          "value": "0"
+        },
+        {
+          "name": "journeyman:offered-as-alternative",
+          "value": "false"
+        },
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/src-tauri/src/mentor/model.rs"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-bge-small-en-v1.5",
+      "author": "BAAI (Beijing Academy of Artificial Intelligence)",
+      "name": "bge-small-en-v1.5",
+      "version": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "description": "The embedding model that searches the pack's reading. Bundled in the app.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "comment": "The pinned revision. The app's fetch script downloads three files from it and checks each digest."
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "embedder-file-model-safetensors",
+          "name": "model.safetensors",
+          "version": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "embedder-file-tokenizer-json",
+          "name": "tokenizer.json",
+          "version": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "embedder-file-config-json",
+          "name": "config.json",
+          "version": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+            }
+          ]
+        }
+      ],
+      "modelCard": {
+        "bom-ref": "modelcard-bge-small-en-v1.5",
+        "modelParameters": {
+          "task": "Text embedding for passage retrieval and topic scoring",
+          "architectureFamily": "BERT",
+          "modelArchitecture": "BERT encoder (candle BertModel) with CLS-token pooling and L2 normalisation, 384-dimensional vectors, 512 input positions, 32-bit floating point",
+          "inputs": [
+            {
+              "format": "Text, English, cut at 512 positions; queries carry bge's retrieval instruction prefix"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "384 floating-point numbers per text"
+            }
+          ]
+        },
+        "considerations": {
+          "users": [
+            "The app itself. No person talks to this model."
+          ],
+          "useCases": [
+            "Turns the pack's reading and a reader's question into vectors so the app can find the passage that matches the question and judge whether the question is about the reading. It writes no text."
+          ],
+          "technicalLimitations": [
+            "A match is a similarity score, not a fact. A displayed passage means the answer was drawn from it, not that the answer is correct.",
+            "Input is cut at the model's 512-position limit.",
+            "Run in 32-bit floating point, because the app's measured thresholds are defined against those vectors.",
+            "Any decision about a person.",
+            "Languages other than English (the model is English).",
+            "Any use outside the app's retrieval and scope checks."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "The model writes no text and makes no decision about a person",
+              "mitigationStrategy": "Its output is a similarity score used to pick a passage and to flag a question as outside the reading. The mentor's topic gate and answer checks do not depend on it."
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "journeyman:pinned-in",
+          "value": "app/scripts/fetch-embedder.py"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "journeyman-0.9.0",
+      "dependsOn": [
+        "llama.cpp-b10268",
+        "candle-transformers-0.11.1",
+        "model-bge-small-en-v1.5",
+        "model-gemma-4-31b-it-qat-q4_0",
+        "model-olmo-3-7b-instruct-q4km",
+        "model-qwen3-4b-instruct-2507-q4km"
+      ]
+    },
+    {
+      "ref": "model-bge-small-en-v1.5",
+      "dependsOn": [
+        "candle-transformers-0.11.1"
+      ]
+    },
+    {
+      "ref": "model-gemma-4-31b-it-qat-q4_0",
+      "dependsOn": [
+        "llama.cpp-b10268"
+      ]
+    },
+    {
+      "ref": "model-olmo-3-7b-instruct-q4km",
+      "dependsOn": [
+        "llama.cpp-b10268"
+      ]
+    },
+    {
+      "ref": "model-qwen3-4b-instruct-2507-q4km",
+      "dependsOn": [
+        "llama.cpp-b10268"
+      ]
+    },
+    {
+      "ref": "llama.cpp-b10268",
+      "dependsOn": []
+    },
+    {
+      "ref": "candle-transformers-0.11.1",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "countersignature": {
+    "count": 3,
+    "disclosure": "This countersignature is held by the signer and has left the learner's device. The learner can delete their on-device record at any time; that deletion cannot reach this attestation.",
+    "lineageId": "5f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "publicKeyJwk": {
+      "crv": "P-256",
+      "ext": true,
+      "key_ops": [
+        "verify"
+      ],
+      "kty": "EC",
+      "x": "Y2Lqb74aUE8bF0WSLSwK0prQrMXlHlHy2uw8hg4Q9ec",
+      "y": "DGK1rnnj5J8e6FzlplUKa9H--hBZ1htv0Jd3M_K8-34"
+    },
+    "root": "b7b4191b565a610f2eb3a3e00afa212d5fcb7e15cdcd92ce087221e30918fa3b",
+    "signature": "KF+T3JLky/Xh66asMsOqZBHKjR1hq0sDWz8vwkrrnpIUTjKYeMY9as4oaiTemuk/oYh45ZVGzX86K3igUXWMDw==",
+    "signedAt": "2026-10-13T12:00:00.000Z",
+    "signer": "R. Okafor, instructor",
+    "statement": "I watched these sessions and they are the learner's own.",
+    "version": 1
+  },
+  "openBadge": "eyJhbGciOiJFUzI1NiIsInR5cCI6InZjK2p3dCIsImtpZCI6ImRpZDpqd2s6ZXlKcmRIa2lPaUpGUXlJc0ltTnlkaUk2SWxBdE1qVTJJaXdpZUNJNklsa3lUSEZpTnpSaFZVVTRZa1l3VjFOTVUzZExNSEJ5VVhKTldHeEliRWg1TW5WM09HaG5ORkU1WldNaUxDSjVJam9pUkVkTE1YSnVibW8xU2pobE5rWjZiSEJzVlV0aE9VZ3RMV2hDV2pGb2RIWXdTbVF6VFY5TE9DMHpOQ0o5IzAiLCJqd2siOnsia3R5IjoiRUMiLCJjcnYiOiJQLTI1NiIsIngiOiJZMkxxYjc0YVVFOGJGMFdTTFN3SzBwclFyTVhsSGxIeTJ1dzhoZzRROWVjIiwieSI6IkRHSzFybm5qNUo4ZTZGemxwbFVLYTlILS1oQloxaHR2MEpkM01fSzgtMzQifX0.eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvbnMvY3JlZGVudGlhbHMvdjIiLCJodHRwczovL3B1cmwuaW1zZ2xvYmFsLm9yZy9zcGVjL29iL3YzcDAvY29udGV4dC0zLjAuMy5qc29uIl0sImlkIjoidXJuOnV1aWQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwidHlwZSI6WyJWZXJpZmlhYmxlQ3JlZGVudGlhbCIsIk9wZW5CYWRnZUNyZWRlbnRpYWwiXSwiaXNzdWVyIjp7ImlkIjoiZGlkOmp3azpleUpyZEhraU9pSkZReUlzSW1OeWRpSTZJbEF0TWpVMklpd2llQ0k2SWxreVRIRmlOelJoVlVVNFlrWXdWMU5NVTNkTE1IQnlVWEpOV0d4SWJFaDVNblYzT0dobk5GRTVaV01pTENKNUlqb2lSRWRMTVhKdWJtbzFTamhsTmtaNmJIQnNWVXRoT1VndExXaENXakZvZEhZd1NtUXpUVjlMT0Mwek5DSjkiLCJ0eXBlIjpbIlByb2ZpbGUiXSwibmFtZSI6IlIuIE9rYWZvciwgaW5zdHJ1Y3RvciJ9LCJ2YWxpZEZyb20iOiIyMDI2LTEwLTEzVDEyOjAwOjAwLjAwMFoiLCJuYW1lIjoiSm91cm5leW1hbiBwcmFjdGljZSBhdHRlc3RhdGlvbiIsImNyZWRlbnRpYWxTdWJqZWN0Ijp7InR5cGUiOlsiQWNoaWV2ZW1lbnRTdWJqZWN0Il0sImFjaGlldmVtZW50Ijp7ImlkIjoidXJuOnV1aWQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIiwidHlwZSI6WyJBY2hpZXZlbWVudCJdLCJuYW1lIjoiT2JzZXJ2ZWQgcHJhY3RpY2UiLCJkZXNjcmlwdGlvbiI6Ikkgd2F0Y2hlZCB0aGVzZSBzZXNzaW9ucyBhbmQgdGhleSBhcmUgdGhlIGxlYXJuZXIncyBvd24uIiwiY3JpdGVyaWEiOnsibmFycmF0aXZlIjoiSSB3YXRjaGVkIHRoZXNlIHNlc3Npb25zIGFuZCB0aGV5IGFyZSB0aGUgbGVhcm5lcidzIG93bi4ifX19LCJldmlkZW5jZSI6W3sidHlwZSI6WyJFdmlkZW5jZSJdLCJpZCI6InVybjpqb3VybmV5bWFuOmxpbmVhZ2U6NWYxZTJkM2M0YjVhNjk3ODg3OTZhNWI0YzNkMmUxZjA6cm9vdDpiN2I0MTkxYjU2NWE2MTBmMmViM2EzZTAwYWZhMjEyZDVmY2I3ZTE1Y2RjZDkyY2UwODcyMjFlMzA5MThmYTNiIiwibmFtZSI6IkpvdXJuZXltYW4gbGVkZ2VyIGNvbW1pdG1lbnQiLCJkZXNjcmlwdGlvbiI6IkEgd2l0bmVzcyBhdHRlc3RlZCB0aGUgZmlyc3QgMyBzZXNzaW9uKHMpIG9mIHRoaXMgbGluZWFnZTsgdGhlIE1NUiByb290IGFib3ZlIGNvbW1pdHMgdGhlaXIgZXhhY3QgY29udGVudC4ifV19.DeTwaDsuC_PjwSVUqJPigOTlYLv32V3S00JYNyKw1Yw7JZVSGeUeGjzsq3i7POIc0HZAJ6_mfsu3bKkqeh1tyg",
+  "publicKeyJwk": {
+    "crv": "P-256",
+    "ext": true,
+    "key_ops": [
+      "verify"
+    ],
+    "kty": "EC",
+    "x": "Y2Lqb74aUE8bF0WSLSwK0prQrMXlHlHy2uw8hg4Q9ec",
+    "y": "DGK1rnnj5J8e6FzlplUKa9H--hBZ1htv0Jd3M_K8-34"
+  },
+  "scene": {
+    "achievementId": "urn:uuid:00000000-0000-4000-8000-000000000002",
+    "credentialId": "urn:uuid:00000000-0000-4000-8000-000000000001"
+  },
+  "seed": "3a7d1f0e9c2b48a56d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9011223344"
+}

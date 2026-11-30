@@ -1,0 +1,175 @@
+{
+  "about": "Detector results from app/src-tauri/src/mentor/watermark.rs. ai-compliance/checker/index.html must give the same words, green count, z and found for every text. Rewrite with JM_WM_WRITE_VECTORS=1 cargo test --lib watermark.",
+  "minWords": 40,
+  "threshold": 4.0,
+  "vectors": [
+    {
+      "found": true,
+      "green": 60,
+      "name": "all green words",
+      "text": "wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb",
+      "words": 60,
+      "z": 7.75
+    },
+    {
+      "found": true,
+      "green": 60,
+      "name": "all green words in upper case",
+      "text": "WA WB WC WF WJ WBD WBF WBI WCB WCE WCF WCG WCH WCI WCJ WDA WDB WDD WDE WDJ WEB WED WEE WEF WEH WEI WEJ WFC WGA WGB WGE WGF WGG WGI WGJ WHB WHD WHG WIB WIE WII WIJ WJA WJB WJC WJD WJE WJF WJG WJH WBAA WBAE WBAF WBAH WBAI WBBC WBBG WBBH WBBJ WBCB",
+      "words": 60,
+      "z": 7.75
+    },
+    {
+      "found": true,
+      "green": 60,
+      "name": "all green words with punctuation and newlines",
+      "text": "wa,\n  wb,\n  wc,\n  wf,\n  wj,\n  wbd,\n  wbf,\n  wbi,\n  wcb,\n  wce,\n  wcf,\n  wcg,\n  wch,\n  wci,\n  wcj,\n  wda,\n  wdb,\n  wdd,\n  wde,\n  wdj,\n  web,\n  wed,\n  wee,\n  wef,\n  weh,\n  wei,\n  wej,\n  wfc,\n  wga,\n  wgb,\n  wge,\n  wgf,\n  wgg,\n  wgi,\n  wgj,\n  whb,\n  whd,\n  whg,\n  wib,\n  wie,\n  wii,\n  wij,\n  wja,\n  wjb,\n  wjc,\n  wjd,\n  wje,\n  wjf,\n  wjg,\n  wjh,\n  wbaa,\n  wbae,\n  wbaf,\n  wbah,\n  wbai,\n  wbbc,\n  wbbg,\n  wbbh,\n  wbbj,\n  wbcb",
+      "words": 60,
+      "z": 7.75
+    },
+    {
+      "found": true,
+      "green": 60,
+      "name": "all green words with repeats",
+      "text": "wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb",
+      "words": 60,
+      "z": 7.75
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "all non-green words",
+      "text": "wd we wg wh wi wba wbb wbc wbe wbg wbh wbj wca wcc wcd wdc wdf wdg wdh wdi wea wec weg wfa wfb wfd wfe wff wfg wfh wfi wfj wgc wgd wgh wha whc whe whf whh whi whj wia wic wid wif wig wih wji wjj wbab wbac wbad wbag wbaj wbba wbbb wbbd wbbe wbbf",
+      "words": 60,
+      "z": -7.75
+    },
+    {
+      "found": false,
+      "green": 30,
+      "name": "alternating green and non-green",
+      "text": "wa wd wb we wc wg wf wh wj wi wbd wba wbf wbb wbi wbc wcb wbe wce wbg wcf wbh wcg wbj wch wca wci wcc wcj wcd wda wdc wdb wdf wdd wdg wde wdh wdj wdi web wea wed wec wee weg wef wfa weh wfb wei wfd wej wfe wfc wff wga wfg wgb wfh",
+      "words": 60,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 24,
+      "name": "human prose",
+      "text": "A supplier who ships a pallet with damaged cartons is not automatically at fault, because the carrier, the dock and the warehouse crew all touch the goods before anyone counts a defect. We record where each carton was last seen, who signed for it and what the receiving clerk wrote down, and only then decide whether the claim belongs with the vendor, the freight company or our own building. Most disputes end there.",
+      "words": 51,
+      "z": -0.42
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "green words only inside a fenced block",
+      "text": "```\nwa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb\n```",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "green words inside inline code",
+      "text": "`wa` `wb` `wc` `wf` `wj` `wbd` `wbf` `wbi` `wcb` `wce` `wcf` `wcg` `wch` `wci` `wcj` `wda` `wdb` `wdd` `wde` `wdj` `web` `wed` `wee` `wef` `weh` `wei` `wej` `wfc` `wga` `wgb` `wge` `wgf` `wgg` `wgi` `wgj` `whb` `whd` `whg` `wib` `wie` `wii` `wij` `wja` `wjb` `wjc` `wjd` `wje` `wjf` `wjg` `wjh` `wbaa` `wbae` `wbaf` `wbah` `wbai` `wbbc` `wbbg` `wbbh` `wbbj` `wbcb`",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "fenced block never closed",
+      "text": "wd we wg wh wi wba wbb wbc wbe wbg wbh wbj wca wcc wcd wdc wdf wdg wdh wdi wea wec weg wfa wfb wfd wfe wff wfg wfh wfi wfj wgc wgd wgh wha whc whe whf whh whi whj wia wic wid ``` wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc wjd wje wjf wjg wjh wbaa wbae wbaf wbah wbai wbbc wbbg wbbh wbbj wbcb",
+      "words": 45,
+      "z": -6.71
+    },
+    {
+      "found": false,
+      "green": 20,
+      "name": "20 green words, too short",
+      "text": "wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj",
+      "words": 20,
+      "z": 4.47
+    },
+    {
+      "found": false,
+      "green": 39,
+      "name": "39 green words, one short of the minimum",
+      "text": "wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib",
+      "words": 39,
+      "z": 6.24
+    },
+    {
+      "found": true,
+      "green": 40,
+      "name": "40 green words, exactly the minimum",
+      "text": "wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie",
+      "words": 40,
+      "z": 6.32
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "empty",
+      "text": "",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "only punctuation and digits",
+      "text": "123 456 ... !!! 7-8-9",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "single letters are not words",
+      "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "code words only",
+      "text": "def return import class lambda while yield select insert cargo git",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": true,
+      "green": 46,
+      "name": "non-ASCII letters split words",
+      "text": "café naïve 😀 Kelvin wa wb wc wf wj wbd wbf wbi wcb wce wcf wcg wch wci wcj wda wdb wdd wde wdj web wed wee wef weh wei wej wfc wga wgb wge wgf wgg wgi wgj whb whd whg wib wie wii wij wja wjb wjc İstanbul straße",
+      "words": 51,
+      "z": 5.74
+    },
+    {
+      "found": false,
+      "green": 0,
+      "name": "non-ASCII text only",
+      "text": "你好世界 привет مرحبا",
+      "words": 0,
+      "z": 0.0
+    },
+    {
+      "found": true,
+      "green": 50,
+      "name": "hyphens, apostrophes and digits inside words",
+      "text": "wa-0 don't wb-1 don't wc-2 don't wf-3 don't wj-4 don't wbd-5 don't wbf-6 don't wbi-7 don't wcb-8 don't wce-9 don't wcf-10 don't wcg-11 don't wch-12 don't wci-13 don't wcj-14 don't wda-15 don't wdb-16 don't wdd-17 don't wde-18 don't wdj-19 don't web-20 don't wed-21 don't wee-22 don't wef-23 don't weh-24 don't wei-25 don't wej-26 don't wfc-27 don't wga-28 don't wgb-29 don't wge-30 don't wgf-31 don't wgg-32 don't wgi-33 don't wgj-34 don't whb-35 don't whd-36 don't whg-37 don't wib-38 don't wie-39 don't wii-40 don't wij-41 don't wja-42 don't wjb-43 don't wjc-44 don't wjd-45 don't wje-46 don't wjf-47 don't wjg-48 don't wjh-49 don't",
+      "words": 51,
+      "z": 6.86
+    },
+    {
+      "found": false,
+      "green": 3,
+      "name": "a mentor-style answer",
+      "text": "A list keeps its items in order, and the first one is at index 0. ```python\nfor x in items:\n    print(x)\n``` Use `len(items)` for the count.",
+      "words": 9,
+      "z": -1.0
+    }
+  ]
+}

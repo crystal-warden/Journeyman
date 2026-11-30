@@ -1,0 +1,45 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+package-lock.json
+*.lock
+src-tauri/manifest/capability_manifest.json
+src-tauri/manifest/capability_manifest.yaml
+src/guard/statutory_floor.md
+src/guard/safety.vectors.json
+# Digest-verified model artifacts. Reformatting them changes their sha256 and breaks the
+# verification in scripts/fetch-embedder.py — the same failure that hit the vendored safety policy.
+# A formatter must never touch an artifact whose identity is its hash.
+src-tauri/embedder/
+# The stamps scripts/prepare-bundle.mjs writes, which it owns.
+src-tauri/.prepare/
+src/guard/p1_lockfile.json
+# Content packs are DATA with their own licenses — corpus, bank, index, lessons, goldens,
+# manifests. A formatter reflowing pack bytes would invalidate goldens and blur the shell/pack
+# seam; pack QA tooling owns these files' shapes.
+public/packs/
+# The vendored conformance corpus — the frozen kernel spec as data, byte-significant.
+src/prismpath/conformance/
+# The vendored kernel itself. Prettier reformatted it once and destroyed byte-diffability
+# against upstream; a vendored artifact's identity is its bytes (see src/prismpath/VENDORED.md).
+src/prismpath/prismpath.mjs
+# The kernel-certification fixture (shell test asset) — byte-significant like the corpora.
+src/flows/__fixtures__/
+# Harness output. `scratch/` is raw measurement data and content_pack_anchor.json is the prose
+# gate's pinned toolchain/API state — both are rewritten by the harness on every run, so linting
+# them means the gate dirties the tree it is supposed to be checking.
+scratch/
+scripts/content_pack_anchor.json
+# Vendored PrismPath Rust crate and its notes: byte-diffable against upstream, like the kernel above.
+src-tauri/vendor/
+src/prismpath/VENDORED.md
+# Signed or hash-checked test data and guard vectors: their bytes are what the tests check.
+**/__fixtures__/
+src/guard/*.vectors.json
+# Written by scripts, which own their shape.
+licenses/crate-license-cache.json
+scripts/readability_baseline.json
+scripts/vendor-manifest.json
+# The legal pages are copied verbatim from the published website text.
+src/content/legal/

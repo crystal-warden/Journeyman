@@ -1,0 +1,268 @@
+{
+ "session": 1,
+ "started": 1793392122,
+ "ended": 1793392122,
+ "events": [
+  {
+   "event": 1,
+   "kind": "indexed",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py read for the first time",
+   "certainty_changed": []
+  },
+  {
+   "event": 2,
+   "kind": "indexed",
+   "file": "payments.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "payments.py read for the first time",
+   "certainty_changed": []
+  },
+  {
+   "event": 3,
+   "kind": "saved",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py on disk: orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain",
+   "certainty_changed": [
+    {
+     "kind": "calls",
+     "subject": "orders.checkout",
+     "name": "charge",
+     "target": "payments.charge",
+     "from": "semantic",
+     "to": "semantic",
+     "reason": "contested: Pyrefly names payments.refund",
+     "direction": "contested",
+     "file": "orders.py",
+     "tier": "saved",
+     "event": 3,
+     "cause": 3,
+     "words": "orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain"
+    }
+   ]
+  },
+  {
+   "event": 4,
+   "kind": "saved",
+   "file": "patch.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": true,
+   "words": "patch.py on disk: added patch.fake; changed what patch calls or reads",
+   "certainty_changed": []
+  },
+  {
+   "event": 5,
+   "kind": "recertified",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py on disk, after a change in patch.py: orders.checkout's call to payments.charge went from certain to can't tell: charge is patched at patch.py:8",
+   "certainty_changed": [
+    {
+     "kind": "calls",
+     "subject": "orders.checkout",
+     "name": "charge",
+     "target": "payments.charge",
+     "from": "semantic",
+     "to": "unknown",
+     "reason": "patched: raw payments.charge; assigned at patch.py:8",
+     "direction": "less_certain",
+     "file": "orders.py",
+     "tier": "saved",
+     "event": 5,
+     "cause": 4,
+     "words": "orders.checkout's call to payments.charge went from certain to can't tell: charge is patched at patch.py:8 (after a change in patch.py)"
+    }
+   ]
+  },
+  {
+   "event": 6,
+   "kind": "deleted",
+   "file": "patch.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": true,
+   "words": "patch.py deleted: removed patch.fake; changed what patch calls or reads",
+   "certainty_changed": []
+  },
+  {
+   "event": 7,
+   "kind": "recertified",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py on disk, after a change in patch.py: orders.checkout's call to payments.charge went from can't tell to certain: charge was patched at patch.py:8, and no longer is",
+   "certainty_changed": [
+    {
+     "kind": "calls",
+     "subject": "orders.checkout",
+     "name": "charge",
+     "target": "payments.charge",
+     "from": "unknown",
+     "to": "semantic",
+     "reason": "patched: raw payments.charge; assigned at patch.py:8",
+     "direction": "more_certain",
+     "file": "orders.py",
+     "tier": "saved",
+     "event": 7,
+     "cause": 6,
+     "words": "orders.checkout's call to payments.charge went from can't tell to certain: charge was patched at patch.py:8, and no longer is (after a change in patch.py)"
+    }
+   ]
+  },
+  {
+   "event": 8,
+   "kind": "saved",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py on disk: orders.checkout's call to payments.charge is no longer contested (Pyrefly named payments.refund)",
+   "certainty_changed": [
+    {
+     "kind": "calls",
+     "subject": "orders.checkout",
+     "name": "charge",
+     "target": "payments.charge",
+     "from": "semantic",
+     "to": "semantic",
+     "reason": "contested: Pyrefly names payments.refund",
+     "direction": "uncontested",
+     "file": "orders.py",
+     "tier": "saved",
+     "event": 8,
+     "cause": 8,
+     "words": "orders.checkout's call to payments.charge is no longer contested (Pyrefly named payments.refund)"
+    }
+   ]
+  },
+  {
+   "event": 9,
+   "kind": "saved",
+   "file": "orders.py",
+   "tier": "saved",
+   "at": 1793392122,
+   "change": false,
+   "words": "orders.py on disk: orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain",
+   "certainty_changed": [
+    {
+     "kind": "calls",
+     "subject": "orders.checkout",
+     "name": "charge",
+     "target": "payments.charge",
+     "from": "semantic",
+     "to": "semantic",
+     "reason": "contested: Pyrefly names payments.refund",
+     "direction": "contested",
+     "file": "orders.py",
+     "tier": "saved",
+     "event": 9,
+     "cause": 9,
+     "words": "orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain"
+    }
+   ]
+  }
+ ],
+ "changed": [
+  [
+   "patch",
+   4
+  ],
+  [
+   "patch.fake",
+   4
+  ]
+ ],
+ "renamed": [],
+ "created_unsaved": [],
+ "most_churn": "patch.py",
+ "certainty_changed": [
+  {
+   "kind": "calls",
+   "subject": "orders.checkout",
+   "name": "charge",
+   "target": "payments.charge",
+   "from": "semantic",
+   "to": "semantic",
+   "reason": "contested: Pyrefly names payments.refund",
+   "direction": "contested",
+   "file": "orders.py",
+   "tier": "saved",
+   "event": 3,
+   "cause": 3,
+   "words": "orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain"
+  },
+  {
+   "kind": "calls",
+   "subject": "orders.checkout",
+   "name": "charge",
+   "target": "payments.charge",
+   "from": "semantic",
+   "to": "unknown",
+   "reason": "patched: raw payments.charge; assigned at patch.py:8",
+   "direction": "less_certain",
+   "file": "orders.py",
+   "tier": "saved",
+   "event": 5,
+   "cause": 4,
+   "words": "orders.checkout's call to payments.charge went from certain to can't tell: charge is patched at patch.py:8 (after a change in patch.py)"
+  },
+  {
+   "kind": "calls",
+   "subject": "orders.checkout",
+   "name": "charge",
+   "target": "payments.charge",
+   "from": "unknown",
+   "to": "semantic",
+   "reason": "patched: raw payments.charge; assigned at patch.py:8",
+   "direction": "more_certain",
+   "file": "orders.py",
+   "tier": "saved",
+   "event": 7,
+   "cause": 6,
+   "words": "orders.checkout's call to payments.charge went from can't tell to certain: charge was patched at patch.py:8, and no longer is (after a change in patch.py)"
+  },
+  {
+   "kind": "calls",
+   "subject": "orders.checkout",
+   "name": "charge",
+   "target": "payments.charge",
+   "from": "semantic",
+   "to": "semantic",
+   "reason": "contested: Pyrefly names payments.refund",
+   "direction": "uncontested",
+   "file": "orders.py",
+   "tier": "saved",
+   "event": 8,
+   "cause": 8,
+   "words": "orders.checkout's call to payments.charge is no longer contested (Pyrefly named payments.refund)"
+  },
+  {
+   "kind": "calls",
+   "subject": "orders.checkout",
+   "name": "charge",
+   "target": "payments.charge",
+   "from": "semantic",
+   "to": "semantic",
+   "reason": "contested: Pyrefly names payments.refund",
+   "direction": "contested",
+   "file": "orders.py",
+   "tier": "saved",
+   "event": 9,
+   "cause": 9,
+   "words": "orders.checkout's call to payments.charge is now contested: Pyrefly names payments.refund; the code map's answer stays certain"
+  }
+ ],
+ "certainty_words": "Certainty changes: 1 call became less certain, 1 more certain, 2 calls became contested, 1 no longer contested."
+}

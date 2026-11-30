@@ -1,0 +1,70 @@
+{
+  "name": "guided_path_rust_intro",
+  "start": "inspect_main",
+  "nodes": {
+    "inspect_main": {
+      "instruction": "**Step 1 — Inspect the main function.**\n\nOpen `src/main.rs` and find `fn main()`. This is where every Rust program starts: the compiler\nlooks for exactly this signature to know what to run first.",
+      "edges": [
+        {
+          "target": "compiler_check",
+          "condition": "on event main_rs_opened",
+          "isEvent": true,
+          "eventName": "main_rs_opened",
+          "isError": false,
+          "isDeterministic": false
+        }
+      ]
+    },
+    "compiler_check": {
+      "instruction": "**Step 2 — Ask the compiler.**\n\nRun `cargo check` (or press _Run / Compile Check_). `cargo check` type-checks without producing\na binary, so it is the fastest way to ask Rust whether your code is valid.",
+      "edges": [
+        {
+          "target": "ask_mentor",
+          "condition": "on event cargo_check_passed",
+          "isEvent": true,
+          "eventName": "cargo_check_passed",
+          "isError": false,
+          "isDeterministic": false
+        },
+        {
+          "target": "read_error",
+          "condition": "on event cargo_check_failed",
+          "isEvent": true,
+          "eventName": "cargo_check_failed",
+          "isError": false,
+          "isDeterministic": false
+        }
+      ]
+    },
+    "read_error": {
+      "instruction": "**The compiler found a problem — good.**\n\nRust's errors are a teaching tool, not a scolding. Read the `error[EXXXX]` code and the `help:`\nline beneath it, fix the issue, and check again. Looping here is expected; it is the core skill.",
+      "edges": [
+        {
+          "target": "compiler_check",
+          "condition": "on event cargo_check_rerun",
+          "isEvent": true,
+          "eventName": "cargo_check_rerun",
+          "isError": false,
+          "isDeterministic": false
+        }
+      ]
+    },
+    "ask_mentor": {
+      "instruction": "**Step 3 — Ask your local mentor.**\n\nAsk the AI mentor about Rust's ownership rules. The mentor runs entirely on this machine — no\nnetwork, no account, and nothing you type leaves the device.",
+      "edges": [
+        {
+          "target": "complete",
+          "condition": "on event mentor_replied",
+          "isEvent": true,
+          "eventName": "mentor_replied",
+          "isError": false,
+          "isDeterministic": false
+        }
+      ]
+    },
+    "complete": {
+      "instruction": "**Path complete.**\n\nYou have read a program, had the compiler check it, and consulted the mentor — the full loop you\nwill repeat for every chapter that follows.",
+      "edges": []
+    }
+  }
+}

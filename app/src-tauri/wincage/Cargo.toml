@@ -1,0 +1,23 @@
+[package]
+name = "wincage"
+version = "0.1.0"
+edition = "2021"
+description = "Journeyman's Windows execution cage: a bwrap-shaped exec wrapper (AppContainer + Job Object)"
+license = "Apache-2.0"
+publish = false
+
+# Deliberately dependency-free except for the Win32 bindings, so it cross-checks for the Windows
+# target from any host and never inherits the app's C build scripts.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation", "Win32_Security", "Win32_Security_Isolation", "Win32_Security_Authorization",
+  "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Console",
+  "Win32_System_StationsAndDesktops", "Win32_Graphics_Gdi",
+  "Win32_NetworkManagement_WindowsFilteringPlatform", "Win32_System_Rpc", "Win32_UI_Shell", "Win32_System_Registry", "Win32_UI_WindowsAndMessaging",
+] }
+
+# The network tests start `wincage --check-filters` under a limited (Safer "normal user", medium-integrity) token.
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation", "Win32_Security", "Win32_Security_AppLocker", "Win32_Security_Authorization", "Win32_System_Threading",
+] }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac App Store flavor: entitlements for HELPER executables inside the bundle (the llama-server
+  sidecar, Contents/MacOS/llama-server). Apple requires every executable in a sandboxed app to be
+  signed with app-sandbox; a helper started by the app takes the app's sandbox with `inherit` and
+  must carry nothing else.
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <key>com.apple.security.inherit</key>
+    <true/>
+</dict>
+</plist>

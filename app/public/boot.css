@@ -1,0 +1,30 @@
+/* The first paint, before any script (index.html): the app's own background, never a white window, and a word that it
+   is starting while the web view, the record and the pack load. A linked file, not an inline <style>: see index.html. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0e1826;
+}
+.boot {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    15px system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: #9fb3cc;
+}
+/* A new profile follows the system's light or dark setting (the System theme), so the first paint does too. */
+@media (prefers-color-scheme: light) {
+  html,
+  body {
+    background: #efeee7;
+  }
+  .boot {
+    color: #4d5a6e;
+  }
+}

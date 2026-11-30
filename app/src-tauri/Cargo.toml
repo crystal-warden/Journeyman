@@ -1,0 +1,148 @@
+[package]
+name = "app"
+version = "0.9.0"
+# The crate's binary is the app (`src/main.rs`); its two helpers (src/bin) build only with their features (below).
+# `tauri dev` runs a bare `cargo run`, so pin the app as the default.
+default-run = "app"
+description = "Journeyman: a local-first learning environment (reader, editor, sandboxed toolchain, offline mentor) driven by content packs"
+authors = ["Crystal Warden Labs"]
+# The shell is released under the Apache License 2.0 (../../LICENSE; the layers and their licenses are
+# mapped in ../../LICENSING.md). The package name stays `app` because build scripts
+# and docs name `target/<profile>/app`; the shipped binary is renamed by `mainBinaryName` in
+# tauri.conf.json.
+license = "Apache-2.0"
+repository = "https://github.com/crystal-warden/Journeyman"
+homepage = "https://crystalwardenlabs.com"
+edition = "2021"
+# This crate is the Journeyman desktop app itself; it is never published to
+# crates.io. Marking it explicitly lets `cargo deny check licenses` treat it as
+# a private crate, so its own license is not checked against the dependency
+# allow-list.
+publish = false
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.11.3", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-shell = "2"
+# The direct build's self-updater (feature `updater`; never in the Mac App Store flavor, see lib.rs).
+tauri-plugin-updater = { version = "2", optional = true }
+reqwest = { version = "0.12", features = ["stream", "blocking"] }
+futures-util = "0.3"
+sha2 = "0.10"
+ed25519-dalek = "3"
+# Verifying records signed by a Secure Enclave device key (ECDSA P-256), beside Ed25519 file keys.
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+# Ledger device keys: 32 random bytes from the OS (already in the build through other crates).
+getrandom = "0.3"
+flate2 = "1.0"
+tar = "0.4"
+# The PrismPath portable kernel — a sibling project, consumed across the project seam the same
+# way the frontend consumes the vendored .mjs kernel. Both implementations are certified against
+# the same frozen conformance corpus (prismpath-rs/CONFORMANCE.md: 1067/1067, 27/27), which is
+# what makes running EITHER per scenario a safe choice rather than a fork.
+prismpath-rs = { path = "vendor/prismpath-rs", optional = true }
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+tokenizers = "0.21"
+tauri-plugin-dialog = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dev-dependencies]
+libc = "0.2"
+
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+# A second launch focuses the running window instead of opening a second app on the same data (lib.rs). Rust only: the
+# plugin has no JavaScript half, so no @tauri-apps package to keep at the same major.minor (package.json).
+tauri-plugin-single-instance = "2.4"
+
+[target.'cfg(windows)'.dependencies]
+# capabilities::host_mem_gb (GlobalMemoryStatusEx); mentor::sidecar's job object and stale-server reclaim. Same 0.59 line
+# tauri and wincage use.
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  # mentor::hardware reads a display adapter's memory size from the registry (a feature of this crate, not a new one).
+  "Win32_System_Registry",
+  "Win32_System_JobObjects",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread"] }
+tempfile = "3.10"
+# The menu table's accelerators are checked with the parser Tauri uses (menu.rs). Already in the build
+# through tauri; named here only so the test can call it.
+muda = { version = "0.19", default-features = false }
+# The updater's signature test drives the real plugin in a mock app (updater.rs, `cargo test --lib --features updater`).
+# The feature adds no crates.
+tauri = { version = "2.11.3", features = ["test"] }
+
+[features]
+# PrismPath is the DEFAULT routing kernel (Apache-2.0, bundled), never a requirement: the shell
+# must compile and run without it — curriculum without choreography, with the flow commands
+# answering an explicit refusal. `cargo check --no-default-features` is the acid test
+# (npm run verify:shell). A different orchestrator plugs in by implementing the same commands.
+default = ["prismpath"]
+prismpath = ["dep:prismpath-rs"]
+qa-bridge = []
+# The self-updater for the direct download. Off by default so development builds never
+# phone home; the release workflow builds the direct flavor with it. Refused together with `app-store`
+# (lib.rs), because Apple forbids an app that updates itself outside the App Store. Until a public key
+# and an endpoint are configured (tauri.conf.json, plugins.updater) it does nothing.
+updater = ["dep:tauri-plugin-updater"]
+# Paid packs: Gumroad licence activation (`pack/licensing.rs`) and, in the store flavor, the StoreKit stub
+# (`pack/store_purchase.rs`). Off by default and left out of the release build, which sells nothing and so has no
+# activation commands, no Gumroad address and no locked sample. The code stays for a later paid release. Every
+# dependency these modules use is also used elsewhere, so the feature adds none.
+paid-packs = []
+# The Mac App Store flavor. Built with
+# `npm run tauri:build:appstore`, which also applies tauri.appstore.conf.json. It compiles OUT
+# what the App Sandbox or Apple's purchase rules forbid: the QA bridge (lib.rs refuses
+# `app-store` + `qa-bridge` at compile time), Gumroad licensing (with `paid-packs`, purchases go through
+# StoreKit: `pack::store_purchase`), the lldb-dap debugger, `xcode-select --install` and
+# `sandbox-exec`. Off macOS the feature still compiles and changes the command surface, so
+# `cargo check --features app-store` on Linux checks the gates.
+app-store = []
+# Builds the macOS sandbox launcher (src/bin/jm_sandbox_launch.rs). scripts/build-mac-launcher.sh turns it on and ships
+# the result through tauri.macos.conf.json's externalBin. Off otherwise, so no other platform's bundle carries it: Tauri
+# bundles every binary of the crate whose required features are on, and the Windows installer shipped a launcher stub
+# that only prints "only supported on macOS" (seen in a Windows install).
+sandbox-launcher = []
+# Builds the sandboxed serve mode's inside half (src/bin/serve_bridge.rs), used on Linux and macOS by the Rust pack's
+# web lessons (execution/serve.rs) and not yet packaged. Off by default for the same reason: with only the launcher
+# gated, the Windows installer shipped this helper's stub instead (2026-10-22). `cargo build --features serve-bridge`
+# for a serve-mode development run.
+serve-bridge = []
+
+[[bin]]
+name = "jm_sandbox_launch"
+path = "src/bin/jm_sandbox_launch.rs"
+required-features = ["sandbox-launcher"]
+
+[[bin]]
+name = "serve_bridge"
+path = "src/bin/serve_bridge.rs"
+required-features = ["serve-bridge"]
+
+# The execution cage is a sibling crate (wincage/) so it builds with the app: `cargo build` from here
+# produces app.exe AND wincage.exe side by side, which is where sandbox::find_wincage looks.
+[workspace]
+members = ["wincage"]
+default-members = [".", "wincage"]

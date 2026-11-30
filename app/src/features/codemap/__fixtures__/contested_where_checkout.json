@@ -1,0 +1,68 @@
+{
+ "query": "orders.checkout",
+ "symbol": "orders.checkout",
+ "matches": [],
+ "defined": [
+  {
+   "file": "orders.py",
+   "line": 5,
+   "name": "function"
+  }
+ ],
+ "calledFrom": [],
+ "testedBy": [],
+ "calls": [
+  {
+   "file": "orders.py",
+   "line": 6,
+   "name": "payments.charge",
+   "certainty": "semantic",
+   "contested": {
+    "word": "contested",
+    "contextCloud": "payments.charge",
+    "why": [
+     "Jedi resolved `charge` to payments.charge",
+     "rebound: no; payments.charge has one definition in the repository",
+     "patched: no; no code in the repository assigns, deletes or patches payments.charge",
+     "parameter: no; `charge` is not a parameter, whose value its callers would choose",
+     "unbound: no; no star import that leaves the name out of its __all__ stands between the call and its definition",
+     "loaded: no; the callee does not come from code loaded by name at run time",
+     "protocol: no; payments is not a Protocol",
+     "declared: no; the receiver's class is not left open by a return declared as Any or a Protocol",
+     "descriptor: no; it reaches the function itself, not classmethod, staticmethod or property machinery"
+    ],
+    "engines": [
+     {
+      "engine": "pyrefly",
+      "label": "Pyrefly",
+      "version": "pyrefly 1.4.0",
+      "status": "definite",
+      "agrees": false,
+      "target": "payments.refund",
+      "file": "payments.py",
+      "line": 5
+     }
+    ],
+    "trace": "orders.py:6",
+    "note": "contested: the code map resolves this call to payments.charge with certainty, and Pyrefly (pyrefly 1.4.0) names payments.refund at payments.py:5. The code map's answer stands as its verdict, but the claim is contested: trace the call at orders.py:6 yourself to settle it."
+   }
+  },
+  {
+   "file": "orders.py",
+   "line": 7,
+   "name": "payments.refund",
+   "certainty": "semantic"
+  },
+  {
+   "file": "orders.py",
+   "line": 8,
+   "name": "unknown_thing",
+   "certainty": "unknown"
+  }
+ ],
+ "importedBy": [],
+ "readAt": [],
+ "callsInstalled": [],
+ "callsPython": [],
+ "contestedFrom": []
+}

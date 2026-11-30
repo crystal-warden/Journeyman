@@ -1,0 +1,56 @@
+{
+  "dark": {
+    "page": "#0e1826",
+    "panel": "#14243f",
+    "text": "#dde6f0",
+    "accent": "#45a3ff"
+  },
+  "light": {
+    "page": "#efeee7",
+    "panel": "#f6f5ef",
+    "text": "#14243f",
+    "accent": "#2163aa"
+  },
+  "high-contrast": {
+    "page": "#0a0a0a",
+    "panel": "#000000",
+    "text": "#ffffff",
+    "accent": "#ffff00"
+  },
+  "basalt": {
+    "page": "#131210",
+    "panel": "#0b0a09",
+    "text": "#efeadf",
+    "accent": "#ffe45c"
+  },
+  "aurora": {
+    "page": "#141130",
+    "panel": "#0d0b20",
+    "text": "#f2f3ff",
+    "accent": "#5ee6ff"
+  },
+  "nightshade": {
+    "page": "#160c22",
+    "panel": "#0f0718",
+    "text": "#faf5ff",
+    "accent": "#5ef4ff"
+  },
+  "pastel-prism": {
+    "page": "#f8ddf7",
+    "panel": "#f3fec0",
+    "text": "#021117",
+    "accent": "#163ca6"
+  },
+  "tessera": {
+    "page": "#14110e",
+    "panel": "#0c0a08",
+    "text": "#fcf7ed",
+    "accent": "#ffd242"
+  },
+  "nishiki": {
+    "page": "#f3ead8",
+    "panel": "#faf4e6",
+    "text": "#0b0907",
+    "accent": "#143a70"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "use of unknown declaration": {
+    "title": "A name the compiler does not know",
+    "plain": "The compiler reached a name that nothing it can see declares. The name is spelled differently where it was created, it was created inside another function or loop and does not exist here, or it belongs to a module the file does not import.",
+    "fix": "Compare the name with the line that creates it, letter for letter, and check that the line is in the same function and above the use. When the message ends by suggesting an import, add that import at the top of the file.",
+    "chapterId": "variables"
+  },
+  "Failed to load the python bridge": {
+    "title": "Python 3 is not on this machine",
+    "plain": "A program that uses Python stopped at once because no `python3` was found on the PATH. The course ships no Python, so this act needs Python 3 on the machine, and this is a missing tool, not a mistake in the code.",
+    "fix": "Install Python 3, or put `python3` on the PATH, and run the command again.",
+    "chapterId": "import-python",
+    "match": "This act needs Python 3"
+  },
+  "Expected a line that reads": {
+    "title": "A printed line differs from the one the test wants",
+    "plain": "The test ran the program and looked for one exact line among what it printed. `It printed` lists every line that came back, and the line after this one is the one the test wanted, character for character.",
+    "fix": "Compare the printed lines with the expected one character by character, capitals, spaces and the colon included. A compiler message among the printed lines means the program did not compile, and that message comes first.",
+    "chapterId": "first-program"
+  }
+}

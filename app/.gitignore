@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+# Built by scripts/build_verifier.mjs (npm run build:verifier), never edited by hand
+dist-verifier
+public/verify-practice-record.html
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Bundled sidecars and toolchains
+src-tauri/toolchain/
+src-tauri/toolchains/
+src-tauri/seed-packs/
+toolchain/
+# ...but not the toolchain part of the native source (src-tauri/src/toolchain/), which is code.
+!src-tauri/src/toolchain/
+
+# Content compile gate cache (scripts/verify_content_compiles.py)
+scripts/.content_compile_cache.json

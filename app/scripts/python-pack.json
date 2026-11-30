@@ -1,0 +1,5 @@
+{
+  "why": "The Python pack commit whose tools/fetch-python.py fetches the interpreter the app bundles. The interpreter's version and digests live only in that script.",
+  "repository": "https://github.com/crystal-warden/Journeyman-pack-python.git",
+  "commit": "1ec7ad17520427fbfe3e67d9e32a8f5f6e644fd4"
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Journeyman",
+  "mainBinaryName": "journeyman",
+  "version": "0.9.0",
+  "identifier": "com.crystalwarden.journeyman",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "node scripts/prepare-bundle.mjs && npm run dev",
+    "beforeBuildCommand": "node scripts/prepare-bundle.mjs && npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Journeyman",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "backgroundColor": "#0e1826"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost jmpack: http://jmpack.localhost; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost jmpack: http://jmpack.localhost http://127.0.0.1:* http://localhost:*; frame-src http://127.0.0.1:* http://localhost:* http://[::1]:* http://jmlocal.localhost; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": []
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "publisher": "Crystal Warden Labs",
+    "copyright": "Copyright 2026 Crystal Warden Supply Chain Labs LLC",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "externalBin": ["bin/llama-server"],
+    "resources": ["bin/*", "embedder/*", "THIRD_PARTY_NOTICES.txt"],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.3",
+      "entitlements": "entitlements.plist"
+    },
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/metainfo/com.crystalwarden.journeyman.metainfo.xml": "packaging/linux/com.crystalwarden.journeyman.metainfo.xml"
+        }
+      },
+      "rpm": {
+        "compression": { "type": "zstd", "level": 3 },
+        "files": {
+          "/usr/share/metainfo/com.crystalwarden.journeyman.metainfo.xml": "packaging/linux/com.crystalwarden.journeyman.metainfo.xml"
+        }
+      }
+    }
+  }
+}

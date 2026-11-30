@@ -1,0 +1,167 @@
+{
+  "_note": "Third-party binaries and models the app ships or downloads, checked by scripts/license_gate.py. First-party programs (wincage, serve_bridge) are ours and not listed. An entry that is not permissive fails the gate unless it carries an `exception` saying why and until when. `license_texts` are the upstream license files (licenses/texts/), copied into THIRD_PARTY_NOTICES.txt: MIT and Apache-2.0 require the text itself to travel with the software, not only its name.",
+  "bundled": [
+    {
+      "name": "llama.cpp server (llama-server)",
+      "paths": ["src-tauri/bin/llama-server*"],
+      "license": "MIT",
+      "source": "https://github.com/ggml-org/llama.cpp (scripts/fetch-sidecar.py)",
+      "license_texts": ["licenses/texts/llama.cpp-LICENSE.txt"]
+    },
+    {
+      "name": "bge-small-en-v1.5 embedding model",
+      "paths": ["src-tauri/embedder/*"],
+      "license": "MIT",
+      "source": "https://huggingface.co/BAAI/bge-small-en-v1.5 (scripts/fetch-embedder.py)",
+      "license_texts": ["licenses/texts/bge-small-en-v1.5-LICENSE.txt"],
+      "license_note": "The model card declares MIT without a license file; the text is from FlagEmbedding, BAAI's repository for the BGE models."
+    },
+    {
+      "name": "PrismPath routing kernel, JavaScript build (vendored)",
+      "paths": ["src/prismpath/prismpath.mjs"],
+      "license": "Apache-2.0",
+      "source": "https://github.com/crystal-warden/prismpath (app/src/prismpath/VENDORED.md; the native build is the prismpath-rs crate)"
+    },
+    {
+      "name": "Qwen3-4B-Instruct-2507 mentor model (downloaded at runtime, not in the installer)",
+      "paths": [],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "license_texts": ["licenses/texts/qwen3-4b-instruct-2507-LICENSE.txt"],
+      "license_note": "The app downloads, at the learner's request, a 4-bit quantization (Q4_K_M) made by bartowski (huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF): a modified form of Qwen's released weights, under the same license. Journeyman does not ship it in the installer."
+    },
+    {
+      "name": "Gemma 4 31B mentor model (downloaded at runtime, not in the installer)",
+      "paths": [],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf",
+      "license_texts": ["licenses/texts/gemma-4-31b-it-LICENSE.txt"],
+      "license_note": "Published by Google DeepMind. The text is the one Google publishes as the Gemma 4 license (https://ai.google.dev/gemma/docs/gemma_4_license, the model card's license_link), the Apache License 2.0 terms verbatim. On a device with 24 GB or more of dedicated graphics memory the app downloads, at the learner's request, Google's own quantization-aware-trained 4-bit build (Q4_0). Journeyman does not ship it in the installer."
+    },
+    {
+      "name": "OLMo 3 7B Instruct mentor model (downloaded at runtime, not in the installer)",
+      "paths": [],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+      "license_texts": ["licenses/texts/olmo-3-7b-instruct-LICENSE.txt"],
+      "license_note": "Released by the Allen Institute for AI (Ai2) under Apache-2.0 (the model card's license field); the repository carries no license file, so the text is the standard Apache License 2.0, verbatim. The model card adds that the model is intended for research and educational use under Ai2's Responsible Use Guidelines. On a device with room for an 8B-class model the app offers, and downloads only at the learner's request, a 4-bit quantization (Q4_K_M) converted by LM Studio (huggingface.co/lmstudio-community/Olmo-3-7B-Instruct-GGUF): a modified form of Ai2's released weights, under the same license. Journeyman also ships Ai2's chat template for this model with two undefined-safe edits. Journeyman does not ship the model in the installer."
+    },
+    {
+      "name": "Inter font 4.1",
+      "paths": ["public/fonts/inter/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/rsms/inter (release v4.1)",
+      "license_texts": ["licenses/texts/inter-OFL.txt"],
+      "license_note": "Unmodified upstream files: Inter-Regular, Medium, SemiBold, Bold, Italic (woff2). Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "JetBrains Mono font 2.304",
+      "paths": ["public/fonts/jetbrains-mono/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/JetBrains/JetBrainsMono (release v2.304)",
+      "license_texts": ["licenses/texts/jetbrains-mono-OFL.txt"],
+      "license_note": "Unmodified upstream files: Regular, Medium, Bold, Italic (woff2). Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Atkinson Hyperlegible Next font googlefonts/atkinson-hyperlegible-next @ 7925f50f64 (2025-02-21)",
+      "paths": ["public/fonts/atkinson-hyperlegible-next/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/googlefonts/atkinson-hyperlegible-next (fonts/webfonts)",
+      "license_texts": ["licenses/texts/atkinson-hyperlegible-next-OFL.txt"],
+      "license_note": "Unmodified upstream files: variable woff2, roman and italic. Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Atkinson Hyperlegible Mono font googlefonts/atkinson-hyperlegible-next-mono @ 154d503620 (2024-11-20)",
+      "paths": ["public/fonts/atkinson-hyperlegible-mono/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono (fonts/webfonts)",
+      "license_texts": ["licenses/texts/atkinson-hyperlegible-mono-OFL.txt"],
+      "license_note": "Unmodified upstream files: variable woff2, roman and italic. Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "IBM Plex Mono font IBM/plex @ @ibm/plex-mono@2.5.0 (c71cbdbeb7)",
+      "paths": ["public/fonts/ibm-plex-mono/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/IBM/plex/releases/tag/%40ibm%2Fplex-mono%402.5.0 (ibm-plex-mono.zip, fonts/complete/woff2)",
+      "license_texts": ["licenses/texts/ibm-plex-mono-OFL.txt"],
+      "license_note": "Unmodified upstream files: Regular, Medium, Bold, Italic (woff2). Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Cascadia Mono font microsoft/cascadia-code v2407.24 (56bcca3f2c)",
+      "paths": ["public/fonts/cascadia-mono/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/microsoft/cascadia-code/releases/tag/v2407.24 (CascadiaCode-2407.24.zip, woff2/CascadiaMono.woff2 and CascadiaMonoItalic.woff2)",
+      "license_texts": ["licenses/texts/cascadia-mono-OFL.txt"],
+      "license_note": "Unmodified upstream files: variable woff2, roman and italic, the ligature-free Cascadia Mono. Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Source Code Pro font adobe-fonts/source-code-pro 2.042R-u/1.062R-i/1.026R-vf",
+      "paths": ["public/fonts/source-code-pro/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/adobe-fonts/source-code-pro/releases/tag/2.042R-u%2F1.062R-i%2F1.026R-vf (WOFF2/VF, SourceCodeVF-Upright.ttf.woff2 and SourceCodeVF-Italic.ttf.woff2)",
+      "license_texts": ["licenses/texts/source-code-pro-OFL.txt"],
+      "license_note": "Unmodified upstream files: variable woff2, upright and italic. Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Lexend font googlefonts/lexend @ 7894f02b2e (2023-03-02)",
+      "paths": ["public/fonts/lexend/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/googlefonts/lexend (fonts/lexend/webfonts)",
+      "license_texts": ["licenses/texts/lexend-OFL.txt"],
+      "license_note": "Unmodified upstream files: Regular, Medium, SemiBold, Bold (woff2). Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "OpenDyslexic font 0.910.12",
+      "paths": ["public/fonts/opendyslexic/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/antijingoist/opendyslexic (release v0.91.12)",
+      "license_texts": ["licenses/texts/opendyslexic-OFL.txt"],
+      "license_note": "Unmodified upstream files: Regular, Bold, Italic (woff2). Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Source Serif 4 font 4.005",
+      "paths": ["public/fonts/source-serif-4/*"],
+      "license": "OFL-1.1",
+      "source": "https://github.com/adobe-fonts/source-serif (release 4.005R)",
+      "license_texts": ["licenses/texts/source-serif-4-OFL.txt"],
+      "license_note": "Unmodified upstream files: variable woff2, roman and italic. Bundled so the interface never fetches a font from the network."
+    },
+    {
+      "name": "Python documentation and CPython (the interpreter the app bundles, and the documentation in the Python pack)",
+      "paths": [],
+      "license": "PSF-2.0",
+      "source": "https://docs.python.org/3/license.html (the Python pack, github.com/crystal-warden/Journeyman-pack-python)",
+      "license_texts": ["licenses/texts/cpython-PSF-LICENSE.txt"],
+      "license_note": "The Linux and Windows downloads bundle the CPython interpreter that runs the Python pack's examples, fetched at a pinned commit of the pack's tools/fetch-python.py. The documentation is installed from the Python pack. The Python Software Foundation license covers both."
+    },
+    {
+      "name": "Rust toolchain and The Rust Programming Language book (read in the Rust book pack)",
+      "paths": [],
+      "license": "MIT OR Apache-2.0",
+      "source": "https://www.rust-lang.org/policies/licenses (the Rust book pack, github.com/crystal-warden/Journeyman-pack-rust)",
+      "license_texts": ["licenses/texts/rust-MIT-LICENSE.txt", "licenses/texts/apache-2.0-LICENSE.txt"],
+      "license_note": "Installed from the Rust book pack, not built into the app. Used under either license."
+    },
+    {
+      "name": "AppImage launcher and runtime (AppImageKit AppRun and type 2 runtime), AppImage only",
+      "paths": [
+        "src-tauri/target/release/bundle/appimage/*.AppImage",
+        "src-tauri/target/*/release/bundle/appimage/*.AppImage"
+      ],
+      "license": "MIT",
+      "source": "https://github.com/AppImage/AppImageKit (taken by the Tauri bundler, never modified)",
+      "license_texts": ["licenses/texts/AppImageKit-LICENSE.txt"],
+      "license_note": "The system libraries an AppImage also carries (GTK, WebKitGTK and the rest) are listed with their versions, licences and full copyright files in /usr/share/doc/journeyman/APPIMAGE_THIRD_PARTY_NOTICES.txt inside the AppImage, written at build time by scripts/release/appimage_notices.py. The exact source of each LGPL or GPL one is attached to the release in journeyman-<target>-appimage-source-<n>.tar, listed in journeyman-<target>-appimage-sources.txt. The AppImage leaves out the TIFF image loader and libcanberra, with what only they need."
+    },
+    {
+      "name": "linuxdeploy GTK plugin hook (linuxdeploy-plugin-gtk.sh), AppImage only",
+      "paths": [
+        "src-tauri/target/release/bundle/appimage/*.AppImage",
+        "src-tauri/target/*/release/bundle/appimage/*.AppImage"
+      ],
+      "license": "MIT",
+      "source": "https://github.com/linuxdeploy/linuxdeploy-plugin-gtk (the AppImage's apprun-hooks/, never modified)",
+      "license_texts": ["licenses/texts/linuxdeploy-plugin-gtk-LICENSE.txt"]
+    }
+  ]
+}

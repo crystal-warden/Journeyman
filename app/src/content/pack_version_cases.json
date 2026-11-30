@@ -1,0 +1,277 @@
+{
+  "_note": "One set of cases for the pack version rule, read by src/content/packVersion.test.ts and by src-tauri/src/pack/version.rs, so the loader (TypeScript) and the installer (Rust) order versions and judge requires_app the same way. compare: a and b are versions and order is -1, 0 or 1, or null when either does not parse. requires_app: requires is the pack's minimum app version (null when it names none) and ok is whether an app at version app satisfies it. A number in a version must be digits only and no larger than 9007199254740991, and a core has one to three numbers.",
+  "compare": [
+    {
+      "a": "1.0.0",
+      "b": "0.9.0",
+      "order": 1
+    },
+    {
+      "a": "0.9.0",
+      "b": "1.0.0",
+      "order": -1
+    },
+    {
+      "a": "1.0.0",
+      "b": "1.0.0",
+      "order": 0
+    },
+    {
+      "a": "1.0.0",
+      "b": "1.0.0-alpha",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-beta",
+      "b": "1.0.0-alpha",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-alpha.2",
+      "b": "1.0.0-alpha.1",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-alpha.1",
+      "b": "1.0.0-alpha",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-alpha.10",
+      "b": "1.0.0-alpha.9",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-alpha",
+      "b": "1.0.0-1",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-rc.1",
+      "b": "1.0.0-beta.11",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-alpha",
+      "b": "1.0.0-alpha",
+      "order": 0
+    },
+    {
+      "a": "1.0.0",
+      "b": "1.0.0-",
+      "order": 1
+    },
+    {
+      "a": "1.0.0-9007199254740993",
+      "b": "1.0.0-9007199254740992",
+      "order": 1
+    },
+    {
+      "a": "0.9.0-alpha+20261017.c7171ba",
+      "b": "0.9.0-alpha+20261016.71e8fb7",
+      "order": 1
+    },
+    {
+      "a": "0.9.0-alpha+20261017.c7171ba",
+      "b": "0.9.0-alpha",
+      "order": 1
+    },
+    {
+      "a": "0.9.0-alpha+202611081530.9c9222b",
+      "b": "0.9.0-alpha+202611080910.a8bc02a",
+      "order": 1
+    },
+    {
+      "a": "0.9.0-alpha+202611080910.a8bc02a",
+      "b": "0.9.0-alpha+20261029.6dbd852",
+      "order": 1
+    },
+    {
+      "a": "0.9.1-alpha+20250101.aaaaaaa",
+      "b": "0.9.0-alpha+20261017.c7171ba",
+      "order": 1
+    },
+    {
+      "a": "1.0.0+abcdef",
+      "b": "1.0.0",
+      "order": 0
+    },
+    {
+      "a": "1.0.0+20261017.aaaaaaa",
+      "b": "1.0.0+abcdef",
+      "order": 1
+    },
+    {
+      "a": "1.0.0+20261017",
+      "b": "1.0.0+20261017.zzz",
+      "order": 0
+    },
+    {
+      "a": "1.0.0+1+2",
+      "b": "1.0.0",
+      "order": 0
+    },
+    {
+      "a": "1.0.0+99999999999999999999.x",
+      "b": "1.0.0",
+      "order": 0
+    },
+    {
+      "a": " v1.2.3 ",
+      "b": "1.2.3",
+      "order": 0
+    },
+    {
+      "a": "\t1.2.3\n",
+      "b": "1.2.3",
+      "order": 0
+    },
+    {
+      "a": "v1.2.3",
+      "b": "1.2.3",
+      "order": 0
+    },
+    {
+      "a": "vv1.2.3",
+      "b": "1.2.3",
+      "order": 0
+    },
+    {
+      "a": "1.2",
+      "b": "1.2.0",
+      "order": 0
+    },
+    {
+      "a": "2",
+      "b": "1.9.9",
+      "order": 1
+    },
+    {
+      "a": "1.2.3+meta",
+      "b": "1.2.3",
+      "order": 0
+    },
+    {
+      "a": "9007199254740991.0.0",
+      "b": "9007199254740990.0.0",
+      "order": 1
+    },
+    {
+      "a": "banana",
+      "b": "0.9.0",
+      "order": null
+    },
+    {
+      "a": "",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "1.x.0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "1.0.0.0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "1.2.3.4",
+      "b": "1.2.3",
+      "order": null
+    },
+    {
+      "a": "1..0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "-alpha",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "+x",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "1.+2.0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "1.0.0",
+      "b": "banana",
+      "order": null
+    },
+    {
+      "a": "１.0.0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "99999999999999999999.0.0",
+      "b": "1.0.0",
+      "order": null
+    },
+    {
+      "a": "9007199254740992.0.0",
+      "b": "1.0.0",
+      "order": null
+    }
+  ],
+  "requires_app": [
+    {
+      "requires": null,
+      "app": "0.1.0",
+      "ok": true
+    },
+    {
+      "requires": "",
+      "app": "0.1.0",
+      "ok": true
+    },
+    {
+      "requires": "   ",
+      "app": "0.0.1",
+      "ok": true
+    },
+    {
+      "requires": "0.1.0",
+      "app": "0.1.0",
+      "ok": true
+    },
+    {
+      "requires": "0.1",
+      "app": "0.1.3",
+      "ok": true
+    },
+    {
+      "requires": "1.2.0",
+      "app": "1.1.9",
+      "ok": false
+    },
+    {
+      "requires": "soon",
+      "app": "9.9.9",
+      "ok": false
+    },
+    {
+      "requires": "1.2.0",
+      "app": "1.2.0+20261101.abcdef0",
+      "ok": true
+    },
+    {
+      "requires": "1.2.0",
+      "app": "not-a-version",
+      "ok": false
+    },
+    {
+      "requires": "1.2.3.4",
+      "app": "9.9.9",
+      "ok": false
+    }
+  ]
+}

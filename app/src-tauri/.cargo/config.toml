@@ -1,0 +1,20 @@
+# candle's gemm-f16 dependency uses ARM NEON half-precision instructions whose inline assembly
+# requires the `fullfp16` feature. Without this the build fails on aarch64 with
+# "instruction requires: fullfp16".
+#
+# Scoped to aarch64 deliberately: it is irrelevant on x86_64, and it does raise the hardware floor
+# on ARM to ARMv8.2+. Both shipping ARM targets clear that comfortably — Apple Silicon (M1 and
+# later) and NVIDIA's GB10 — but it is a real constraint and belongs written down rather than discovered
+# by someone's build failing.
+[target.aarch64-unknown-linux-gnu]
+rustflags = ["-C", "target-feature=+fp16"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "target-feature=+fp16"]
+
+# WebKitGTK's DMA-BUF renderer fails on NVIDIA Linux (KMS/GBM permission errors → blank window).
+# Applies only to cargo-launched dev runs (`tauri dev`); a packaged app is launched by the OS and
+# never reads this file. Seen on an NVIDIA Linux machine — without it the shell window renders
+# nothing and the log fills with DRM_IOCTL_MODE_CREATE_DUMB failures.
+[env]
+WEBKIT_DISABLE_DMABUF_RENDERER = "1"

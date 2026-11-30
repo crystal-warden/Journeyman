@@ -1,0 +1,193 @@
+# Journeyman mentor capability manifest (v0, knowledge graph form)
+# =============================================================================
+# The mental model of the adaptive AI-mentor product as typed nodes + edges, so
+# it feeds BOTH the resolver (device -> enabled capabilities) and the compliance
+# posture. "Ship everything; the gate is the device."
+#
+# Decisions:
+#   posture: assistive   -> the tutor helps you learn; it makes NO consequential
+#                           decision (grade / credential / gate access). Keeps it
+#                           EU-AI-Act limited-risk + outside Colorado's trigger.
+#   design_to: superset  -> one build satisfies EU + California + Colorado + Texas.
+#
+# TWO ORTHOGONAL AXES:
+#   1. capabilities -> SCALE with the device (the ladder).
+#   2. obligations  -> ALWAYS ON, INDEPENDENT of hardware (the compliance floor).
+#
+# NOT LEGAL ADVICE. Engineering scaffold; every claim needs legal review before use.
+# =============================================================================
+
+meta:
+  version: 0
+  posture: assistive
+  design_to: [eu, us_ca, us_co, us_tx]
+  distribution: local_first
+
+invariants:
+  - id: inv.obligations_hw_independent
+    text: "Every obligation holds at every tier, including the 8GB floor. Weak hardware loses features, never compliance."
+  - id: inv.safety_is_deterministic
+    text: "Safety guardrails run at PrismPath tier P0 (deterministic filters), never the model's own judgment. The weakest device runs the weakest model = highest risk, so the guarantee must be strongest where the AI is weakest."
+  - id: inv.local_first_data
+    text: "Local-first makes DATA obligations near-free (no cloud copy to chase). It does not discharge disclosure/watermark, safety, or accessibility."
+  - id: inv.assistive_not_consequential
+    text: "LOCKED: the tutor is assistive, not consequential. Institutional credentialing would be a deliberate step into high-risk."
+
+# --- HARDWARE PROFILES (reference exemplars; the resolver probes the real device) ---
+# Capability = f(VRAM, RAM, CPU, unified) + a latency class. VRAM is the accelerator.
+hardware_profiles:
+  - {id: hw.floor_cpu, ram_gb: 8,   vram_gb: 0,  example: "budget ultrabook (N150)"}
+  - {id: hw.cpu_16,    ram_gb: 16,  vram_gb: 0,  example: "mainstream laptop, no dGPU"}
+  - {id: hw.gpu8_16,   ram_gb: 16,  vram_gb: 8,  example: "gaming laptop RTX 4060/4070"}
+  - {id: hw.gpu12_32,  ram_gb: 32,  vram_gb: 12, example: "RTX 4070 Ti desktop"}
+  - {id: hw.gpu16_32,  ram_gb: 32,  vram_gb: 16, example: "RTX 4080"}
+  - {id: hw.gpu24_64,  ram_gb: 64,  vram_gb: 24, example: "RTX 4090 workstation"}
+  - {id: hw.ceiling,   ram_gb: 128, vram_gb: 96, example: "GB10 / 128GB unified", unified: true}
+
+panels:
+  - {id: panel.reader,   label: "eReader (the book)"}
+  - {id: panel.chat,     label: "AI mentor chat"}
+  - {id: panel.terminal, label: "Terminal"}
+  - {id: panel.ide,      label: "IDE / editor"}
+
+# --- CAPABILITIES (hardware-gated). Each declares an envelope + a latency class. ---
+# latency: none | realtime (<2s) | interactive (<15s) | batch (>15s)
+capabilities:
+  - id: cap.book_reader
+    panel: reader
+    requires: {ram_gb: 2}
+    latency: none
+    routing_tier: P0
+    always_available: true
+  - id: cap.terminal
+    panel: terminal
+    requires: {ram_gb: 2}
+    latency: none
+    routing_tier: P0
+    always_available: true
+  - id: cap.ide_syntax
+    panel: ide
+    requires: {ram_gb: 4}
+    latency: none
+    routing_tier: P0
+    always_available: true
+  - id: cap.guided_path
+    panel: reader+chat
+    requires: {ram_gb: 4}
+    latency: none
+    routing_tier: P0-P1
+    always_available: true
+    note: "Deterministic curriculum walk + compile-check feedback. The floor product: real guided learning, no LLM."
+  - id: cap.book_qa
+    panel: chat
+    requires: {model_params: 3, latency: interactive}
+    routing_tier: P1-P2
+    note: "RAG Q&A grounded in the book (reuses the validated Rust-Book RAG work)."
+  - id: cap.fim_autocomplete
+    panel: ide
+    requires: {model_params: 1.5, latency: realtime}
+    routing_tier: P2
+    note: "Real-time requirement -> gated to VRAM devices OR a <=1.5B coder on a strong CPU."
+  - id: cap.chat_mentor_basic
+    panel: chat
+    requires: {model_params: 3, latency: interactive}
+    routing_tier: P2
+  - id: cap.chat_mentor_full
+    panel: chat
+    requires: {model_params: 8, latency: interactive}
+    routing_tier: P2
+  - id: cap.code_review
+    panel: chat+ide
+    requires: {model_params: 8, latency: interactive}
+    routing_tier: P2
+    note: "Mentor reads your code and explains problems."
+  - id: cap.agentic_mentor
+    panel: chat+ide+terminal
+    requires: {model_params: 14, latency: interactive}
+    routing_tier: P2
+    note: "Reads code + terminal output, runs/debugs (reuses the offline rust-sandbox grader)."
+
+# --- OBLIGATIONS (ALWAYS ON; hardware-independent; the compliance floor) ---
+obligations:
+  - id: ob.ai_disclosure
+    label: "Disclose AI interaction + mark AI-generated content"
+    always: true
+    routing_tier: P0
+    mandated_by: [reg.eu_ai_act, reg.ca_sb942, reg.tx_traiga]
+    implement: "Persistent 'AI-generated' label on every mentor turn; provenance watermark in generated text & code."
+  - id: ob.safety_guardrail
+    label: "Guardrails against harmful prompts and outputs"
+    always: true
+    routing_tier: P0
+    mandated_by: [reg.tx_traiga, reg.ca_sb243, reg.eu_ai_act]
+    tightened_by: [mode.minor]
+    implement: "Deterministic input/output filters (blocklist + small local classifier) as predicate nodes; run on every tier; never rely on the mentor model's own judgment."
+  - id: ob.data_deletion
+    label: "Complete, verifiable data removal on request"
+    always: true
+    mandated_by: [reg.gdpr, reg.ccpa_cpra, reg.co_cpa, reg.tx_tdpsa]
+    implement: "Local-first store; one-click purge deletes all learner data on-device; no cloud copy exists to chase."
+  - id: ob.accessibility
+    label: "WCAG 2.2 AA across all four panels"
+    always: true
+    mandated_by: [reg.ada, reg.section508, reg.eaa_en301549, reg.wcag22]
+    implement: "Keyboard nav; screen-reader labels; contrast + font scaling + dyslexia font; reduced-motion; captions for any TTS."
+  - id: ob.training_transparency
+    label: "Model / training-data provenance disclosure"
+    always: true
+    mandated_by: [reg.ca_ab2013, reg.eu_ai_act]
+    implement: "Ship a provenance sheet: which open models, licenses, and that no user data trains models."
+  - id: ob.non_discrimination
+    label: "Guard against biased or discriminatory guidance"
+    always: true
+    mandated_by: [reg.co_ai_act, reg.eu_ai_act]
+  - id: ob.age_assurance
+    label: "Age gate + minor-appropriate mode"
+    applies_when: "mode is minor"
+    mandated_by: [reg.coppa, reg.gdpr_art8, reg.ca_aadc, reg.uk_aadc]
+  - id: ob.risk_assessment
+    label: "Documented impact / risk assessment"
+    applies_when: "context is consequential or mode is minor"
+    mandated_by: [reg.co_ai_act, reg.eu_ai_act_highrisk, reg.ca_aadc]
+  - id: ob.human_oversight
+    label: "Human oversight + appeal of AI decisions"
+    applies_when: "context is consequential"
+    mandated_by: [reg.eu_ai_act_highrisk, reg.co_ai_act]
+
+# --- REGULATIONS (reference nodes) ---
+regulations:
+  - {id: reg.eu_ai_act,          jurisdiction: eu,    note: "Art.50 transparency (limited-risk): disclose AI + mark generated content."}
+  - {id: reg.eu_ai_act_highrisk, jurisdiction: eu,    note: "Annex III: AI in education that gates access / evaluates outcomes = high-risk."}
+  - {id: reg.gdpr,               jurisdiction: eu,    note: "Data rights incl. erasure; DPIA."}
+  - {id: reg.gdpr_art8,          jurisdiction: eu,    note: "Children: parental consent (default under-16)."}
+  - {id: reg.coppa,              jurisdiction: us,    note: "Under-13: verifiable parental consent, data minimization."}
+  - {id: reg.ca_aadc,            jurisdiction: us_ca, note: "CA Age-Appropriate Design Code: DPIA for kid-likely features."}
+  - {id: reg.uk_aadc,            jurisdiction: uk,    note: "Children's Code: high-privacy defaults."}
+  - {id: reg.ca_sb942,           jurisdiction: us_ca, note: "CA AI Transparency Act: AI-content disclosure / watermark."}
+  - {id: reg.ca_ab2013,          jurisdiction: us_ca, note: "Generative-AI training-data transparency (2026)."}
+  - {id: reg.ca_sb243,           jurisdiction: us_ca, note: "Companion-chatbot safeguards, esp. minors."}
+  - {id: reg.ccpa_cpra,          jurisdiction: us_ca, note: "Deletion + opt-out of profiling."}
+  - {id: reg.co_ai_act,          jurisdiction: us_co, note: "CO AI Act (SB24-205): high-risk consequential duties incl. education."}
+  - {id: reg.co_cpa,             jurisdiction: us_co, note: "Colorado Privacy Act: deletion, opt-out of profiling."}
+  - {id: reg.tx_traiga,          jurisdiction: us_tx, note: "TX Responsible AI Governance Act (HB149, 2026): AI-interaction disclosure; prohibited harmful uses."}
+  - {id: reg.tx_tdpsa,           jurisdiction: us_tx, note: "TX Data Privacy & Security Act: deletion rights."}
+  - {id: reg.ada,                jurisdiction: us,    note: "Accessibility (public accommodation)."}
+  - {id: reg.section508,         jurisdiction: us,    note: "Federal / education procurement accessibility."}
+  - {id: reg.eaa_en301549,       jurisdiction: eu,    note: "EU Accessibility Act + EN 301 549 (2025)."}
+  - {id: reg.wcag22,             jurisdiction: intl,  note: "WCAG 2.2 AA — the concrete target."}
+
+modes:
+  - {id: mode.adult, label: "Working professional (default)"}
+  - {id: mode.minor, label: "Children's variant", tightens: [ob.safety_guardrail], adds: [ob.age_assurance, ob.risk_assessment]}
+
+deployment_contexts:
+  - {id: ctx.individual,    label: "Self-directed learner", consequential: false}
+  - {id: ctx.institutional, label: "Bootcamp / university", consequential: maybe, note: "If it credentials/gates -> high-risk + BSL commercial tier."}
+
+edges:
+  - {from: "cap.*", rel: gated_by, to: "hw.*", via: "resolver: envelope + latency"}
+  - {from: "ob.*", rel: independent_of, to: hardware}
+  - {from: ob.safety_guardrail, rel: runs_at, to: P0}
+  - {from: mode.minor, rel: tightens, to: ob.safety_guardrail}
+  - {from: ctx.institutional, rel: may_trigger, to: reg.eu_ai_act_highrisk}
+  - {from: distribution.local_first, rel: satisfies_cheaply, to: ob.data_deletion}

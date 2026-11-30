@@ -1,0 +1,80 @@
+{
+  "seed": "62f66b14ee5fa7775494f254ede3035961e21b54d324cad0d7c68cc81efc6330",
+  "publicKey": "b3555fe6667f71cf05c987425a3fea14c58efb1bb8bd85f123a84bfe653f1ce1",
+  "records": [
+    {
+      "seq": 0,
+      "started": 1760000000000,
+      "ended": 1760000060000,
+      "chapterId": "rust-book@0.9.0-alpha/ch01-03",
+      "flowHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "events": [
+        {
+          "kind": "flow_step",
+          "t": 1760000000000,
+          "detail": "write",
+          "source": "reported"
+        },
+        {
+          "kind": "compile_ok",
+          "t": 1760000060000,
+          "detail": "test",
+          "source": "observed"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8d5905dce15b6d0547cb34ae3235cb566829556999198d6a0ec6893dd249c25a",
+      "contentId": "5983a37c493b12892671635bdeeac9f2668a2a38fb1dde067a1ff192a61a2550",
+      "lineageId": "5f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "deviceKey": "b3555fe6667f71cf05c987425a3fea14c58efb1bb8bd85f123a84bfe653f1ce1",
+      "deviceSig": "871637305e74f6097ac9e2f9b0609ee9b7f1718b191224e48849465fea0ec8971facaae4a7373e1c4e4faafacd52f3f9304ceea16886f2f2fef1b6e7ba208307"
+    },
+    {
+      "seq": 1,
+      "started": 1760000100000,
+      "ended": 1760000200500,
+      "chapterId": "rust-book@0.9.0-alpha/ch01-04",
+      "flowHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "events": [
+        {
+          "kind": "quiz_graded",
+          "t": 1760000150000,
+          "chapterId": "rust-book@0.9.0-alpha/ch01-04",
+          "detail": "right",
+          "source": "reported"
+        }
+      ],
+      "prevHash": "8d5905dce15b6d0547cb34ae3235cb566829556999198d6a0ec6893dd249c25a",
+      "hash": "0c113f70f23b145a9f3d4ff559d67af8a2482488d831e35c87b08cc74c5a7ad7",
+      "contentId": "0744454a6de2288b6c791d6b7d5b20e0ae56034449c3889a1abae521e716d79f",
+      "lineageId": "5f1e2d3c4b5a69788796a5b4c3d2e1f0"
+    },
+    {
+      "seq": 2,
+      "started": 1760000300000,
+      "ended": 1760000360000,
+      "chapterId": "rust-book@0.9.0-alpha/ch01-04",
+      "flowHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "events": [
+        {
+          "kind": "compile_failed",
+          "t": 1760000330000,
+          "detail": "test",
+          "source": "observed"
+        },
+        {
+          "kind": "compile_ok",
+          "t": 1760000360000,
+          "detail": "test",
+          "source": "observed"
+        }
+      ],
+      "prevHash": "0c113f70f23b145a9f3d4ff559d67af8a2482488d831e35c87b08cc74c5a7ad7",
+      "hash": "3b732e61d3d194342317f817049a021ee2342505bfee22509d810d4bb3390ccb",
+      "contentId": "1255c51f21d1fd421a97fa478963fe511b7f8dabb06a99cf8d87d1b1891975b1",
+      "lineageId": "5f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "deviceKey": "b3555fe6667f71cf05c987425a3fea14c58efb1bb8bd85f123a84bfe653f1ce1",
+      "deviceSig": "b32ec5c72d36f5478c6cb9d979b9641042b2c98d988352bdb23573e02d67a2fc7fa655d35424eb763126d1ac9402c4c863ac82e6aa1342ed7acceaf900ffd40f"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "_comment": "The pack id rule's one table: every copy of the rule (Rust valid_pack_id, TS and mjs validPackId, gen-pack-index.py, pack-id.sh) is run over it.",
+  "cases": [
+    {
+      "id": "python",
+      "valid": true,
+      "why": "a shipped pack"
+    },
+    {
+      "id": "example",
+      "valid": true,
+      "why": "a plain pack id"
+    },
+    {
+      "id": "rust-book",
+      "valid": true,
+      "why": "a shipped pack"
+    },
+    {
+      "id": "example-pack",
+      "valid": true,
+      "why": "a pack id with a hyphen"
+    },
+    {
+      "id": "prismpath",
+      "valid": true,
+      "why": "a shipped pack"
+    },
+    {
+      "id": "a",
+      "valid": true,
+      "why": "one character"
+    },
+    {
+      "id": "9lives",
+      "valid": true,
+      "why": "starts with a digit"
+    },
+    {
+      "id": "A1.b_c-d",
+      "valid": true,
+      "why": "every allowed character"
+    },
+    {
+      "id": "x..y",
+      "valid": true,
+      "why": "dots inside are a plain name, not a path"
+    },
+    {
+      "id": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "valid": true,
+      "why": "64 characters"
+    },
+    {
+      "id": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "valid": false,
+      "why": "65 characters"
+    },
+    {
+      "id": "",
+      "valid": false,
+      "why": "empty"
+    },
+    {
+      "id": ".",
+      "valid": false,
+      "why": "the current folder"
+    },
+    {
+      "id": "..",
+      "valid": false,
+      "why": "the parent folder"
+    },
+    {
+      "id": "../..",
+      "valid": false,
+      "why": "a path"
+    },
+    {
+      "id": "a/b",
+      "valid": false,
+      "why": "a slash"
+    },
+    {
+      "id": "a\\b",
+      "valid": false,
+      "why": "a backslash"
+    },
+    {
+      "id": "_shell",
+      "valid": false,
+      "why": "the app's own workspace"
+    },
+    {
+      "id": ".hidden",
+      "valid": false,
+      "why": "a hidden name"
+    },
+    {
+      "id": ".staging_extract_1",
+      "valid": false,
+      "why": "the installer's staging folder"
+    },
+    {
+      "id": "-rf",
+      "valid": false,
+      "why": "a flag"
+    },
+    {
+      "id": "a b",
+      "valid": false,
+      "why": "a space"
+    },
+    {
+      "id": "caf\u00e9",
+      "valid": false,
+      "why": "a letter outside ASCII"
+    },
+    {
+      "id": "a\n",
+      "valid": false,
+      "why": "a trailing newline"
+    },
+    {
+      "id": "a:b",
+      "valid": false,
+      "why": "a colon"
+    },
+    {
+      "id": "C:",
+      "valid": false,
+      "why": "a drive"
+    },
+    {
+      "id": "a*",
+      "valid": false,
+      "why": "a glob"
+    },
+    {
+      "id": "~",
+      "valid": false,
+      "why": "home"
+    }
+  ]
+}

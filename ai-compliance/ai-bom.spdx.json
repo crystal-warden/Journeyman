@@ -1,0 +1,592 @@
+{
+  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph": [
+    {
+      "type": "CreationInfo",
+      "@id": "_:creationinfo",
+      "specVersion": "3.0.1",
+      "created": "2026-11-28T00:00:00Z",
+      "createdBy": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-CrystalWardenLabs"
+      ],
+      "createdUsing": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Tool-ai_bom"
+      ],
+      "comment": "Our own assessment, not legal advice. Written from the app's model catalog by scripts/release/ai_bom.py."
+    },
+    {
+      "type": "SpdxDocument",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Document",
+      "creationInfo": "_:creationinfo",
+      "name": "Journeyman AI bill of materials",
+      "profileConformance": [
+        "core",
+        "software",
+        "ai",
+        "simpleLicensing"
+      ],
+      "rootElement": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman"
+      ],
+      "element": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-CrystalWardenLabs",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Tool-ai_bom",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-crystal-warden-labs",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-ggml-org",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-candle-transformers",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit-or-apache-2-0",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-google-deepmind",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-gemma-4-31b-it-qat-q4_0",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-allen-institute-for-ai-ai2",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-lm-studio",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-olmo-3-7b-instruct-q4km",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-qwen-team-at-alibaba-cloud",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-bartowski",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-qwen3-4b-instruct-2507-q4km",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-baai-beijing-academy-of-artificial-intelligence",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-bge-small-en-v1.5",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-01",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-02",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-03",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-04",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-05",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-06",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-07",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-08",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-09",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-10",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-11",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-12",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-13",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-14",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-15"
+      ],
+      "comment": "Our own assessment, not legal advice. Written by scripts/release/ai_bom.py from the app's model catalog."
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-CrystalWardenLabs",
+      "creationInfo": "_:creationinfo",
+      "name": "Crystal Warden Labs"
+    },
+    {
+      "type": "Tool",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Tool-ai_bom",
+      "creationInfo": "_:creationinfo",
+      "name": "scripts/release/ai_bom.py"
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-crystal-warden-labs",
+      "creationInfo": "_:creationinfo",
+      "name": "Crystal Warden Labs"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "creationInfo": "_:creationinfo",
+      "name": "Journeyman",
+      "software_packageVersion": "0.9.0",
+      "software_primaryPurpose": "application",
+      "summary": "An offline desktop app for learning to program, with an optional local AI mentor.",
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-crystal-warden-labs",
+      "software_downloadLocation": "https://github.com/crystal-warden/Journeyman"
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-ggml-org",
+      "creationInfo": "_:creationinfo",
+      "name": "ggml-org"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp",
+      "creationInfo": "_:creationinfo",
+      "name": "llama.cpp (llama-server)",
+      "software_packageVersion": "b10268",
+      "software_primaryPurpose": "application",
+      "summary": "Serves the mentor model on 127.0.0.1. Bundled in the app.",
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-ggml-org",
+      "software_packageUrl": "pkg:github/ggml-org/llama.cpp@b10268",
+      "software_downloadLocation": "https://github.com/ggml-org/llama.cpp/releases/tag/b10268",
+      "comment": "Verified at fetch time against the SHA-256 GitHub publishes for the release asset (app/scripts/fetch-sidecar.py). Not pinned in the repository."
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-candle-transformers",
+      "creationInfo": "_:creationinfo",
+      "name": "candle-transformers",
+      "software_packageVersion": "0.11.1",
+      "software_primaryPurpose": "library",
+      "summary": "The Rust runtime the embedding model runs in, inside the app's own process.",
+      "software_packageUrl": "pkg:cargo/candle-transformers@0.11.1"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "Apache-2.0"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit-or-apache-2-0",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT OR Apache-2.0"
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-google-deepmind",
+      "creationInfo": "_:creationinfo",
+      "name": "Google DeepMind"
+    },
+    {
+      "type": "ai_AIPackage",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-gemma-4-31b-it-qat-q4_0",
+      "creationInfo": "_:creationinfo",
+      "name": "Gemma 4 31B",
+      "software_packageVersion": "31B instruction-tuned, Q4_0 quantization-aware-trained build",
+      "software_primaryPurpose": "model",
+      "summary": "Offered on devices with 24 GB or more of dedicated graphics memory. Google's own quantization-aware-trained 4-bit GGUF build.",
+      "originatedBy": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-google-deepmind"
+      ],
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-google-deepmind",
+      "software_packageUrl": "pkg:huggingface/google/gemma-4-31B-it-qat-q4_0-gguf?file_name=gemma-4-31B_q4_0-it.gguf",
+      "software_downloadLocation": "https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf/resolve/59dde24573e7e61570dba08b18a2e1fe246955ed/gemma-4-31B_q4_0-it.gguf",
+      "software_additionalPurpose": [
+        "model"
+      ],
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "179cfb99212709597eae5929112cfca677e1bbf566178b479ae1da0c4772874b"
+        }
+      ],
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "altWebPage",
+          "locator": [
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ],
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "ExternalRef",
+          "externalRefType": "documentation",
+          "locator": [
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ],
+          "comment": "The maker's documentation of the training data."
+        }
+      ],
+      "ai_typeOfModel": [
+        "Large language model, decoder-only transformer, about 31 billion parameters, 4-bit quantized (GGUF)"
+      ],
+      "ai_domain": [
+        "education",
+        "programming instruction"
+      ],
+      "ai_autonomyType": "no",
+      "ai_limitation": "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does. Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason. The mentor does not remember earlier sessions. The chat is not kept between runs. Out of scope: Grading, scoring, admission, certification or any other decision about a person. Nothing in the app reads the model's answer as a result. Companionship, emotional support, or health, legal or mental-health advice. Conversation outside programming and the reading. The app's topic gate refuses it. Any use as a hosted service. The app runs the model on 127.0.0.1 only.",
+      "ai_informationAboutApplication": "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer. It is off by default, runs on the reader's computer only, is downloaded only when the reader asks, and is not offered on devices that cannot run it (the floor tier). The app discloses that it is an AI before the first question, labels every answer, and marks answers in machine-readable form.",
+      "ai_informationAboutTraining": "Training data is the publisher's. Google's model card describes the data by kind (web documents in over 140 languages, code, mathematics and images, to January 2025) and names no datasets. Journeyman did not train, fine-tune or change the model's weights.",
+      "ai_safetyRiskAssessment": "medium",
+      "ai_useSensitivePersonalInformation": "noAssertion",
+      "ai_standardCompliance": [
+        "EU AI Act, Regulation (EU) 2024/1689, Article 50 (assessed, not certified)",
+        "California AI Transparency Act, Bus. & Prof. Code 22757 and following (assessed, not certified)",
+        "California AB 2013, Civil Code 3110 and 3111 (assessed, not certified)",
+        "Texas Responsible AI Governance Act, HB 149 (assessed, not certified)",
+        "Colorado SB 26-189 and HB26-1263 (assessed, not certified)",
+        "Utah Code chapter 13-77 (assessed, not certified)"
+      ],
+      "comment": "ai_safetyRiskAssessment medium corresponds to the EU AI Act's limited-risk, transparency-only category. It is our own assessment, in ai-compliance/eu-ai-act.md, not a conformity assessment."
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-allen-institute-for-ai-ai2",
+      "creationInfo": "_:creationinfo",
+      "name": "the Allen Institute for AI (Ai2)"
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-lm-studio",
+      "creationInfo": "_:creationinfo",
+      "name": "LM Studio"
+    },
+    {
+      "type": "ai_AIPackage",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-olmo-3-7b-instruct-q4km",
+      "creationInfo": "_:creationinfo",
+      "name": "OLMo 3 7B Instruct",
+      "software_packageVersion": "7B Instruct, Q4_K_M quantization",
+      "software_primaryPurpose": "model",
+      "summary": "Offered as an alternative where a device has room for it, never the default. Converted to GGUF and quantized to Q4_K_M by LM Studio (lmstudio-community) from Ai2's released weights, a modified form under the same licence. Journeyman also ships Ai2's chat template for it with two edits that make it load in llama-server.",
+      "originatedBy": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-allen-institute-for-ai-ai2"
+      ],
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-lm-studio",
+      "software_packageUrl": "pkg:huggingface/lmstudio-community/Olmo-3-7B-Instruct-GGUF?file_name=Olmo-3-7B-Instruct-Q4_K_M.gguf",
+      "software_downloadLocation": "https://huggingface.co/lmstudio-community/Olmo-3-7B-Instruct-GGUF/resolve/893e8b40befaf8a27cadd1349c0a9cbbe529cffd/Olmo-3-7B-Instruct-Q4_K_M.gguf",
+      "software_additionalPurpose": [
+        "model"
+      ],
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "a87e10578f328b087f888ac7bd1018555e26028a1130980f20312b4de3a10d70"
+        }
+      ],
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "altWebPage",
+          "locator": [
+            "https://huggingface.co/allenai/Olmo-3-7B-Instruct"
+          ],
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "ExternalRef",
+          "externalRefType": "documentation",
+          "locator": [
+            "https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025-7B"
+          ],
+          "comment": "The maker's documentation of the training data."
+        }
+      ],
+      "ai_typeOfModel": [
+        "Large language model, decoder-only transformer, about 7 billion parameters, 4-bit quantized (GGUF)"
+      ],
+      "ai_domain": [
+        "education",
+        "programming instruction"
+      ],
+      "ai_autonomyType": "no",
+      "ai_limitation": "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does. Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason. The mentor does not remember earlier sessions. The chat is not kept between runs. Out of scope: Grading, scoring, admission, certification or any other decision about a person. Nothing in the app reads the model's answer as a result. Companionship, emotional support, or health, legal or mental-health advice. Conversation outside programming and the reading. The app's topic gate refuses it. Any use as a hosted service. The app runs the model on 127.0.0.1 only.",
+      "ai_informationAboutApplication": "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer. It is off by default, runs on the reader's computer only, is downloaded only when the reader asks, and is not offered on devices that cannot run it (the floor tier). The app discloses that it is an AI before the first question, labels every answer, and marks answers in machine-readable form.",
+      "ai_informationAboutTraining": "Training data is the publisher's. Fully published. Ai2 releases the data it pretrained on (Dolma 3) and the data it tuned on (Dolci), so anyone can read them. Journeyman did not train, fine-tune or change the model's weights.",
+      "ai_safetyRiskAssessment": "medium",
+      "ai_useSensitivePersonalInformation": "noAssertion",
+      "ai_standardCompliance": [
+        "EU AI Act, Regulation (EU) 2024/1689, Article 50 (assessed, not certified)",
+        "California AI Transparency Act, Bus. & Prof. Code 22757 and following (assessed, not certified)",
+        "California AB 2013, Civil Code 3110 and 3111 (assessed, not certified)",
+        "Texas Responsible AI Governance Act, HB 149 (assessed, not certified)",
+        "Colorado SB 26-189 and HB26-1263 (assessed, not certified)",
+        "Utah Code chapter 13-77 (assessed, not certified)"
+      ],
+      "comment": "ai_safetyRiskAssessment medium corresponds to the EU AI Act's limited-risk, transparency-only category. It is our own assessment, in ai-compliance/eu-ai-act.md, not a conformity assessment."
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-qwen-team-at-alibaba-cloud",
+      "creationInfo": "_:creationinfo",
+      "name": "the Qwen team at Alibaba Cloud"
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-bartowski",
+      "creationInfo": "_:creationinfo",
+      "name": "bartowski"
+    },
+    {
+      "type": "ai_AIPackage",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-qwen3-4b-instruct-2507-q4km",
+      "creationInfo": "_:creationinfo",
+      "name": "Qwen3-4B-Instruct-2507",
+      "software_packageVersion": "Instruct-2507, Q4_K_M quantization",
+      "software_primaryPurpose": "model",
+      "summary": "The model that serves the mentor on most computers (the recommended model of the middle and full device tiers). Converted to GGUF and quantized to Q4_K_M by bartowski from Qwen's released weights. A modified form of the released weights, under the same licence.",
+      "originatedBy": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-the-qwen-team-at-alibaba-cloud"
+      ],
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-bartowski",
+      "software_packageUrl": "pkg:huggingface/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF?file_name=Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "software_downloadLocation": "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "software_additionalPurpose": [
+        "model"
+      ],
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e"
+        }
+      ],
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "altWebPage",
+          "locator": [
+            "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+          ],
+          "comment": "The maker's model page."
+        },
+        {
+          "type": "ExternalRef",
+          "externalRefType": "documentation",
+          "locator": [
+            "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+          ],
+          "comment": "The maker's documentation of the training data."
+        }
+      ],
+      "ai_typeOfModel": [
+        "Large language model, decoder-only transformer, about 4 billion parameters, 4-bit quantized (GGUF)"
+      ],
+      "ai_domain": [
+        "education",
+        "programming instruction"
+      ],
+      "ai_autonomyType": "no",
+      "ai_limitation": "A small language model can be wrong. The app's first message says so and tells the reader to check answers against the text and what their code does. Without the app's checks a model of this size breaks some of the mentor's rules (it writes finished code, assigns work, claims a name or feelings). The app adds a topic gate and answer checks for that reason. The mentor does not remember earlier sessions. The chat is not kept between runs. Out of scope: Grading, scoring, admission, certification or any other decision about a person. Nothing in the app reads the model's answer as a result. Companionship, emotional support, or health, legal or mental-health advice. Conversation outside programming and the reading. The app's topic gate refuses it. Any use as a hosted service. The app runs the model on 127.0.0.1 only.",
+      "ai_informationAboutApplication": "Answers a reader's questions about the reading on screen, their own code and their terminal output, with hints and questions rather than finished solutions, on the reader's own computer. It is off by default, runs on the reader's computer only, is downloaded only when the reader asks, and is not offered on devices that cannot run it (the floor tier). The app discloses that it is an AI before the first question, labels every answer, and marks answers in machine-readable form.",
+      "ai_informationAboutTraining": "Training data is the publisher's. Not published. Alibaba names no datasets, and the model card says nothing about the training data. Journeyman did not train, fine-tune or change the model's weights.",
+      "ai_safetyRiskAssessment": "medium",
+      "ai_useSensitivePersonalInformation": "noAssertion",
+      "ai_standardCompliance": [
+        "EU AI Act, Regulation (EU) 2024/1689, Article 50 (assessed, not certified)",
+        "California AI Transparency Act, Bus. & Prof. Code 22757 and following (assessed, not certified)",
+        "California AB 2013, Civil Code 3110 and 3111 (assessed, not certified)",
+        "Texas Responsible AI Governance Act, HB 149 (assessed, not certified)",
+        "Colorado SB 26-189 and HB26-1263 (assessed, not certified)",
+        "Utah Code chapter 13-77 (assessed, not certified)"
+      ],
+      "comment": "ai_safetyRiskAssessment medium corresponds to the EU AI Act's limited-risk, transparency-only category. It is our own assessment, in ai-compliance/eu-ai-act.md, not a conformity assessment."
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-baai-beijing-academy-of-artificial-intelligence",
+      "creationInfo": "_:creationinfo",
+      "name": "BAAI (Beijing Academy of Artificial Intelligence)"
+    },
+    {
+      "type": "ai_AIPackage",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-bge-small-en-v1.5",
+      "creationInfo": "_:creationinfo",
+      "name": "bge-small-en-v1.5",
+      "software_packageVersion": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "software_primaryPurpose": "model",
+      "summary": "The embedding model that searches the pack's reading. Bundled in the app.",
+      "originatedBy": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-baai-beijing-academy-of-artificial-intelligence"
+      ],
+      "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-baai-beijing-academy-of-artificial-intelligence",
+      "software_packageUrl": "pkg:huggingface/BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "software_downloadLocation": "https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+          "comment": "model.safetensors. The tokenizer and config digests are pinned in app/scripts/fetch-embedder.py."
+        }
+      ],
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "altWebPage",
+          "locator": [
+            "https://huggingface.co/BAAI/bge-small-en-v1.5"
+          ],
+          "comment": "The maker's model page."
+        }
+      ],
+      "ai_typeOfModel": [
+        "Text embedding model, BERT encoder, 384-dimensional vectors, 32-bit floating point"
+      ],
+      "ai_domain": [
+        "education",
+        "information retrieval"
+      ],
+      "ai_autonomyType": "no",
+      "ai_limitation": "A match is a similarity score, not a fact. A displayed passage means the answer was drawn from it, not that the answer is correct. Input is cut at the model's 512-position limit. Run in 32-bit floating point, because the app's measured thresholds are defined against those vectors. Out of scope: Any decision about a person. Languages other than English (the model is English). Any use outside the app's retrieval and scope checks.",
+      "ai_informationAboutApplication": "Turns the pack's reading and a reader's question into vectors so the app can find the passage that matches the question and judge whether the question is about the reading. It writes no text.",
+      "ai_informationAboutTraining": "Training data is the publisher's (BAAI). Journeyman did not train, fine-tune or change the model.",
+      "ai_safetyRiskAssessment": "low",
+      "ai_useSensitivePersonalInformation": "noAssertion",
+      "ai_standardCompliance": [
+        "EU AI Act, Regulation (EU) 2024/1689, Article 50 (assessed, not certified)",
+        "California AI Transparency Act, Bus. & Prof. Code 22757 and following (assessed, not certified)",
+        "California AB 2013, Civil Code 3110 and 3111 (assessed, not certified)",
+        "Texas Responsible AI Governance Act, HB 149 (assessed, not certified)",
+        "Colorado SB 26-189 and HB26-1263 (assessed, not certified)",
+        "Utah Code chapter 13-77 (assessed, not certified)"
+      ],
+      "comment": "ai_safetyRiskAssessment low is our own assessment: the model writes no text and decides nothing about a person."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-01",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-02",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-03",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-candle-transformers",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit-or-apache-2-0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-04",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-gemma-4-31b-it-qat-q4_0",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-05",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-gemma-4-31b-it-qat-q4_0",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp"
+      ],
+      "comment": "The model is served by llama.cpp."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-06",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-gemma-4-31b-it-qat-q4_0"
+      ],
+      "comment": "Downloaded at the reader's request, not part of the app."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-07",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-olmo-3-7b-instruct-q4km",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-08",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-olmo-3-7b-instruct-q4km",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp"
+      ],
+      "comment": "The model is served by llama.cpp."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-09",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-olmo-3-7b-instruct-q4km"
+      ],
+      "comment": "Downloaded at the reader's request, not part of the app."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-10",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-qwen3-4b-instruct-2507-q4km",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-apache-2-0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-11",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-qwen3-4b-instruct-2507-q4km",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp"
+      ],
+      "comment": "The model is served by llama.cpp."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-12",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-qwen3-4b-instruct-2507-q4km"
+      ],
+      "comment": "Downloaded at the reader's request, not part of the app."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-13",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-bge-small-en-v1.5",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#License-mit"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-14",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "dependsOn",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-bge-small-en-v1.5",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-candle-transformers"
+      ],
+      "comment": "The model runs in candle, inside the app's own process."
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Rel-15",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "contains",
+      "from": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
+      "to": [
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Ai-bge-small-en-v1.5",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-llama.cpp",
+        "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-candle-transformers"
+      ],
+      "comment": "Bundled in the app."
+    }
+  ]
+}

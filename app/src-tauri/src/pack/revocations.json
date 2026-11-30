@@ -1,0 +1,6 @@
+{
+  "format": "journeyman-pack-revocations/1",
+  "revoked_keys": [],
+  "revoked_digests": [],
+  "min_pack_versions": {}
+}

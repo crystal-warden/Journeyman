@@ -1,0 +1,177 @@
+{
+  "_note": "The menu bar, as data. The Rust shell builds the native menus from this file (src-tauri/src/menu.rs, include_str!) and the webview reads it for Help > Keyboard Shortcuts and the command palette (src/menu/menuTable.ts), so a shortcut shown to the learner is the one the menu carries. Accelerators use Tauri's syntax; CmdOrCtrl is Command on macOS and Control elsewhere. An item marked native is handled in Rust (quit, full screen); directOnly items are left out of the Mac App Store build; updaterOnly items are left out of a build without the updater feature; a todo entry marks where an item will go and builds nothing.",
+  "menus": [
+    {
+      "id": "app",
+      "title": "Journeyman",
+      "items": [
+        { "predefined": "about" },
+        { "separator": true },
+        { "id": "app.settings", "label": "Settings…", "accelerator": "CmdOrCtrl+,", "toolbar": "options" },
+        { "id": "app.workOffline", "label": "Network Connection", "check": true, "toolbar": "options" },
+        { "id": "app.testMentor", "label": "Test This Computer for the Mentor…", "toolbar": "options" },
+        { "separator": true },
+        { "id": "app.quit", "label": "Quit Journeyman", "accelerator": "CmdOrCtrl+Q", "native": true }
+      ]
+    },
+    {
+      "id": "file",
+      "title": "File",
+      "items": [
+        { "id": "file.library", "label": "Open Library", "accelerator": "CmdOrCtrl+L", "toolbar": "options" },
+        { "id": "file.installPack", "label": "Install Pack from File…" },
+        { "separator": true },
+        { "id": "file.record", "label": "Practice Record…", "accelerator": "CmdOrCtrl+Shift+R" },
+        { "id": "file.commit", "label": "Commit Workspace to Practice Record…", "toolbar": "options" },
+        { "separator": true },
+        { "id": "file.exportProgress", "label": "Save Private Backup…", "toolbar": "options" },
+        { "id": "file.importProgress", "label": "Restore From Backup…", "toolbar": "options" }
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "Edit",
+      "items": [
+        { "predefined": "undo" },
+        { "predefined": "redo" },
+        { "separator": true },
+        { "predefined": "cut" },
+        { "predefined": "copy" },
+        { "predefined": "paste" },
+        { "predefined": "selectAll" },
+        { "separator": true },
+        { "id": "edit.find", "label": "Find and Replace", "accelerator": "CmdOrCtrl+F", "toolbar": "options" },
+        {
+          "todo": "Find in Book (CmdOrCtrl+Shift+F): the reader has no full-text search yet; the command palette finds chapters by title only."
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "title": "View",
+      "items": [
+        { "id": "view.reader", "label": "Reader", "accelerator": "CmdOrCtrl+1" },
+        { "id": "view.guided", "label": "Lesson", "accelerator": "CmdOrCtrl+2" },
+        { "separator": true },
+        {
+          "todo": "Side panel: Mentor Chat or Dock Board (CmdOrCtrl+Shift+M / CmdOrCtrl+Shift+D). The dock board is on hold, so the switch is not built."
+        },
+        { "id": "view.explorerLeft", "label": "Explorer in Place of the Reader", "check": true, "toolbar": "options" },
+        { "id": "view.explorerRight", "label": "Explorer in Place of the Mentor", "check": true, "toolbar": "options" },
+        {
+          "id": "view.helpColumn",
+          "label": "Show Help Column",
+          "accelerator": "CmdOrCtrl+Shift+H",
+          "check": true,
+          "toolbar": "options"
+        },
+        { "todo": "Show or hide the Terminal: the layout has no collapsed terminal yet, only the resizable divider." },
+        { "separator": true },
+        {
+          "submenu": "Theme",
+          "id": "view.theme",
+          "items": [
+            { "id": "view.theme.system", "label": "System", "check": true, "toolbar": "options" },
+            { "id": "view.theme.light", "label": "Light", "check": true, "toolbar": "options" },
+            { "id": "view.theme.dark", "label": "Dark", "check": true, "toolbar": "options" },
+            { "id": "view.theme.highContrast", "label": "High Contrast", "check": true, "toolbar": "options" },
+            { "id": "view.theme.basalt", "label": "Basalt", "check": true, "toolbar": "options" },
+            { "id": "view.theme.aurora", "label": "Aurora", "check": true, "toolbar": "options" },
+            { "id": "view.theme.nightshade", "label": "Nightshade", "check": true, "toolbar": "options" },
+            { "id": "view.theme.pastelPrism", "label": "Pastel Prism", "check": true, "toolbar": "options" },
+            { "id": "view.theme.tessera", "label": "Tessera", "check": true, "toolbar": "options" },
+            { "id": "view.theme.nishiki", "label": "Nishiki", "check": true, "toolbar": "options" }
+          ]
+        },
+        {
+          "submenu": "Text Size",
+          "id": "view.textSize",
+          "items": [
+            { "id": "view.text.larger", "label": "Larger", "accelerator": "CmdOrCtrl+=", "toolbar": "options" },
+            { "id": "view.text.smaller", "label": "Smaller", "accelerator": "CmdOrCtrl+-", "toolbar": "options" },
+            { "id": "view.text.actual", "label": "Actual Size", "accelerator": "CmdOrCtrl+0", "toolbar": "options" }
+          ]
+        },
+        { "id": "view.dyslexia", "label": "Dyslexia-Friendly Font", "check": true, "toolbar": "options" },
+        { "id": "view.reducedMotion", "label": "Reduce Motion", "check": true, "toolbar": "options" },
+        {
+          "submenu": "Story",
+          "id": "view.story",
+          "items": [
+            { "id": "view.story.full", "label": "Full", "check": true, "toolbar": "options" },
+            { "id": "view.story.brief", "label": "Brief", "check": true, "toolbar": "options" }
+          ]
+        },
+        { "separator": true },
+        {
+          "id": "view.fullscreen",
+          "label": "Enter Full Screen",
+          "accelerator": { "mac": "Ctrl+Super+F", "other": "F11" },
+          "native": true
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Go",
+      "items": [
+        { "id": "lesson.prev", "label": "Previous Section", "accelerator": "CmdOrCtrl+[" },
+        { "id": "lesson.next", "label": "Next Section", "accelerator": "CmdOrCtrl+]" },
+        { "id": "lesson.jump", "label": "Jump to Section…", "accelerator": "CmdOrCtrl+J" },
+        { "separator": true },
+        { "id": "lesson.restart", "label": "Restart Lesson" },
+        { "separator": true },
+        { "id": "lesson.conceptMap", "label": "Concept Map…", "toolbar": "help" }
+      ]
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "items": [
+        { "id": "run.run", "label": "Run", "accelerator": "CmdOrCtrl+R", "toolbar": "run" },
+        { "id": "run.check", "label": "Check", "accelerator": "CmdOrCtrl+B", "toolbar": "run" },
+        { "id": "run.test", "label": "Test", "accelerator": "CmdOrCtrl+U", "toolbar": "run" },
+        { "id": "run.debug", "label": "Debug", "toolbar": "run" },
+        {
+          "id": "run.toggleBreakpoint",
+          "label": "Toggle Breakpoint on This Line",
+          "accelerator": { "mac": "CmdOrCtrl+Shift+B", "other": "F9" }
+        },
+        { "separator": true },
+        { "id": "run.stop", "label": "Stop", "accelerator": "CmdOrCtrl+.", "toolbar": "run" },
+        { "id": "run.clear", "label": "Clear Terminal", "accelerator": "CmdOrCtrl+Shift+K" }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Help",
+      "items": [
+        {
+          "todo": "Glossary: the Python pack ships a glossary page in its reading (glossary); a menu item that opens it is not built."
+        },
+        { "id": "help.shortcuts", "label": "Keyboard Shortcuts", "toolbar": "help" },
+        { "id": "help.askMentor", "label": "Ask the Mentor about This Step", "toolbar": "help" },
+        { "id": "help.setup", "label": "Run Setup Again…", "toolbar": "help" },
+        { "separator": true },
+        {
+          "id": "help.checkUpdates",
+          "label": "Check for Updates…",
+          "toolbar": "help",
+          "directOnly": true,
+          "updaterOnly": true
+        },
+        { "id": "help.checkAiText", "label": "Check AI-Generated Text…", "toolbar": "help" },
+        { "id": "help.reportProblem", "label": "Report a Problem…", "toolbar": "help" },
+        { "id": "help.showLogs", "label": "Show Log Folder", "toolbar": "help" },
+        { "id": "help.uninstall", "label": "Uninstalling Journeyman", "toolbar": "help" },
+        { "separator": true },
+        { "id": "help.about", "label": "About and Legal Notices…", "toolbar": "help" }
+      ]
+    }
+  ],
+  "webviewShortcuts": [
+    { "label": "Command palette", "accelerator": "CmdOrCtrl+K" },
+    { "label": "Save the file (in the editor)", "accelerator": "CmdOrCtrl+S" },
+    { "label": "Check (in the editor)", "accelerator": "CmdOrCtrl+Enter" }
+  ]
+}

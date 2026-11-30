@@ -1,0 +1,437 @@
+/*
+ * High-contrast support, loaded after index.css so these rules win ties of equal specificity.
+ *
+ * Two different things are asked for under one name. `forced-colors: active` (Windows contrast
+ * themes, and the equivalent modes elsewhere) makes the browser replace every author colour with a
+ * small system palette and drop background images and box-shadows, so anything that said "selected"
+ * or "divider" with a background tint or a shadow turns invisible. `prefers-contrast: more` keeps the
+ * author's colours but asks for stronger ones. Each state below is therefore marked by something that
+ * survives both: a border, an outline, an underline, or a system colour that is not removed.
+ */
+
+@media (forced-colors: active) {
+  /* Focus: a system-coloured ring the palette cannot flatten. */
+  *:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -1px;
+  }
+  .filetree-item:focus-visible > .filetree-node {
+    outline: 3px solid Highlight;
+  }
+
+  /* The selected tab or row is underlined and drawn in the highlight colour, not only tinted. */
+  .reader-tab.active,
+  .workspace-mode-tab.active,
+  .ide-tab.active,
+  .terminal-tab-wrapper.active,
+  .filetree-node.active,
+  .debug-frame-select[aria-current="true"],
+  .cmdpal-option.selected {
+    color: Highlight;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .reader-tab.active,
+  .workspace-mode-tab.active,
+  .ide-tab.active,
+  .terminal-tab-wrapper.active,
+  .debug-frame-select[aria-current="true"] {
+    border-color: Highlight;
+  }
+  .cmdpal-option.selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Cards and the lesson step in progress carry a heavier border than their neighbours. */
+  .lesson-step-current {
+    border: 2px solid Highlight;
+    padding: 5px 7px;
+  }
+  .step-card.completed,
+  .library-card.is-current {
+    border-color: Highlight;
+  }
+  .library-card.is-current {
+    border-width: 2px;
+  }
+  .chat-message {
+    border: 1px solid CanvasText;
+  }
+
+  /* Badges and chips lose their tint, so they keep a visible edge. */
+  .badge,
+  .current-badge,
+  .codemap-certainty {
+    border: 1px solid CanvasText;
+  }
+
+  /* Dividers are drawn with background colour, which would vanish. */
+  .divider {
+    background-color: ButtonText;
+  }
+  .divider:hover,
+  .divider:focus-visible,
+  .divider.dragging {
+    background-color: Highlight;
+  }
+  .divider::after {
+    background-color: ButtonText;
+    opacity: 1;
+  }
+  .divider:hover::after,
+  .divider:focus-visible::after,
+  .divider.dragging::after {
+    background-color: Highlight;
+  }
+
+  /* Progress is a filled bar; give the track an edge and the fill a system colour. */
+  .dl-progress-bar,
+  .progress-bar-bg {
+    border: 1px solid CanvasText;
+  }
+  .dl-progress-fill,
+  .progress-bar-fill {
+    background: Highlight;
+  }
+
+  /* Links, disabled controls and the editor's selection and caret. */
+  .local-link {
+    color: LinkText;
+  }
+  button:disabled,
+  input:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .editor-wrapper .cm-cursor {
+    border-left-color: CanvasText;
+  }
+  .editor-wrapper .cm-selectionBackground {
+    background: Highlight !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-color: #8fa6c8;
+    --text-secondary: #dde6f0;
+    --text-muted: #c4d1e3;
+    --accent-border: #45a3ff;
+  }
+  :root.light-mode {
+    --border-color: #4d5a6e;
+    --text-secondary: #14243f;
+    --text-muted: #2e3a4d;
+    --accent-border: #2163aa;
+  }
+  *:focus-visible,
+  .filetree-item:focus-visible > .filetree-node {
+    outline-width: 4px;
+  }
+  a,
+  .local-link {
+    text-decoration: underline;
+  }
+  .editor-wrapper .cm-editor.cm-focused {
+    outline-width: 3px;
+  }
+}
+
+/*
+ * The app's own High Contrast theme (Settings > Display > Theme, View > Theme > High Contrast), for a learner whose
+ * system has no contrast mode or who wants one in this app only. Its palette is the `:root.high-contrast-mode` block
+ * in index.css, graded at 7:1 for text. These rules add what a palette alone cannot: an edge on every control and
+ * panel, and a mark other than colour for every state (selected, current, link, disabled). They use the theme's
+ * tokens, so a system contrast mode (`forced-colors`, above) still replaces them with its own colours.
+ *
+ * Basalt (View > Theme > Basalt, the `:root.basalt-mode` block) is held to the same standard in warm stone and gem
+ * colours, so every rule here names it beside High Contrast: its granite edges, citrine ring and citrine selection
+ * stand where High Contrast draws white, yellow and yellow.
+ *
+ * Aurora (View > Theme > Aurora, the `:root.aurora-mode` block) is the third theme held to this standard, a deep
+ * indigo night with aurora colours: its periwinkle edges, cyan ring and cyan selection stand in the same places.
+ * Nightshade (View > Theme > Nightshade, the `:root.nightshade-mode` block) is the fourth, a polar night-plum with
+ * boreal ribbons: its wisteria edges and boreal-cyan ring stand in the same places.
+ * Pastel Prism (`:root.pastel-prism-mode`) is a light theme among them: blue edges and a blue ink ring on
+ * lime and pink. Nishiki (`:root.nishiki-mode`) is the other light one, washi paper after the Japanese woodblock
+ * prints: its sumi-grey keyblock edges and Prussian-blue ring stand in the same places. * Tessera (View > Theme > Tessera, the `:root.tessera-mode` block) is the fifth, stained glass and Byzantine mosaic set
+ * in dark iron-lead cames: its pewter-lead edges and gold-leaf ring stand in the same places.
+ */
+:root.high-contrast-mode .panel-column,
+:root.nishiki-mode .panel-column,
+:root.high-contrast-mode .panel-header,
+:root.nishiki-mode .panel-header,
+:root.high-contrast-mode [role="dialog"],
+:root.nishiki-mode [role="dialog"],
+:root.high-contrast-mode .chat-message,
+:root.nishiki-mode .chat-message,
+:root.high-contrast-mode .step-card,
+:root.nishiki-mode .step-card,
+:root.high-contrast-mode .library-card,
+:root.nishiki-mode .library-card,
+:root.basalt-mode .panel-column,
+:root.basalt-mode .panel-header,
+:root.basalt-mode [role="dialog"],
+:root.basalt-mode .chat-message,
+:root.basalt-mode .step-card,
+:root.basalt-mode .library-card,
+:root.aurora-mode .panel-column,
+:root.aurora-mode .panel-header,
+:root.aurora-mode [role="dialog"],
+:root.aurora-mode .chat-message,
+:root.aurora-mode .step-card,
+:root.aurora-mode .library-card,
+:root.nightshade-mode .panel-column,
+:root.pastel-prism-mode .panel-column,
+:root.nightshade-mode .panel-header,
+:root.pastel-prism-mode .panel-header,
+:root.nightshade-mode [role="dialog"],
+:root.pastel-prism-mode [role="dialog"],
+:root.nightshade-mode .chat-message,
+:root.pastel-prism-mode .chat-message,
+:root.nightshade-mode .step-card,
+:root.pastel-prism-mode .step-card,
+:root.nightshade-mode .library-card,
+:root.pastel-prism-mode .library-card,
+:root.tessera-mode .panel-column,
+:root.tessera-mode .panel-header,
+:root.tessera-mode [role="dialog"],
+:root.tessera-mode .chat-message,
+:root.tessera-mode .step-card,
+:root.tessera-mode .library-card {
+  border: 1px solid var(--border-color);
+}
+:root.high-contrast-mode [role="dialog"],
+:root.nishiki-mode [role="dialog"],
+:root.basalt-mode [role="dialog"],
+:root.aurora-mode [role="dialog"],
+:root.nightshade-mode [role="dialog"],
+:root.pastel-prism-mode [role="dialog"],
+:root.tessera-mode [role="dialog"] {
+  border-width: 2px;
+}
+
+/* Every control has an edge, whether or not the other themes draw one. */
+:root.high-contrast-mode
+  :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.nishiki-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.basalt-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.aurora-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.nightshade-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.pastel-prism-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]),
+:root.tessera-mode :is(button, input, select, textarea, summary, [role="tab"], [role="button"], [role="menuitem"]) {
+  border: 1px solid var(--border-color);
+}
+:root.high-contrast-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.nishiki-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.basalt-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.aurora-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.nightshade-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.pastel-prism-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled),
+:root.tessera-mode :is(button, [role="tab"], [role="menuitem"]):hover:not(:disabled) {
+  border-color: var(--text-primary);
+}
+
+/* Focus: a yellow (in Basalt, citrine; in Nightshade, nightshade-cyan; in Tessera, gold-leaf) ring with a dark gap outside it, so it reads on every
+   ground, a yellow or cyan one included. */
+:root.high-contrast-mode *:focus-visible,
+:root.nishiki-mode *:focus-visible,
+:root.high-contrast-mode .filetree-item:focus-visible > .filetree-node,
+:root.nishiki-mode .filetree-item:focus-visible > .filetree-node,
+:root.basalt-mode *:focus-visible,
+:root.basalt-mode .filetree-item:focus-visible > .filetree-node,
+:root.aurora-mode *:focus-visible,
+:root.aurora-mode .filetree-item:focus-visible > .filetree-node,
+:root.nightshade-mode *:focus-visible,
+:root.pastel-prism-mode *:focus-visible,
+:root.nightshade-mode .filetree-item:focus-visible > .filetree-node,
+:root.pastel-prism-mode .filetree-item:focus-visible > .filetree-node,
+:root.tessera-mode *:focus-visible,
+:root.tessera-mode .filetree-item:focus-visible > .filetree-node {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--bg-panel);
+}
+:root.high-contrast-mode .editor-wrapper .cm-editor.cm-focused,
+:root.nishiki-mode .editor-wrapper .cm-editor.cm-focused,
+:root.basalt-mode .editor-wrapper .cm-editor.cm-focused,
+:root.aurora-mode .editor-wrapper .cm-editor.cm-focused,
+:root.nightshade-mode .editor-wrapper .cm-editor.cm-focused,
+:root.pastel-prism-mode .editor-wrapper .cm-editor.cm-focused,
+:root.tessera-mode .editor-wrapper .cm-editor.cm-focused {
+  outline: 3px solid var(--accent-color);
+}
+
+/* State is never colour alone: the selected tab, row or option is bold, underlined and edged in yellow. */
+:root.high-contrast-mode [role="tab"][aria-selected="true"],
+:root.nishiki-mode [role="tab"][aria-selected="true"],
+:root.high-contrast-mode .reader-tab.active,
+:root.nishiki-mode .reader-tab.active,
+:root.high-contrast-mode .ide-tab.active,
+:root.nishiki-mode .ide-tab.active,
+:root.high-contrast-mode .terminal-tab-wrapper.active,
+:root.nishiki-mode .terminal-tab-wrapper.active,
+:root.high-contrast-mode .workspace-mode-tab.active,
+:root.nishiki-mode .workspace-mode-tab.active,
+:root.high-contrast-mode .filetree-node.active,
+:root.nishiki-mode .filetree-node.active,
+:root.high-contrast-mode .debug-frame-select[aria-current="true"],
+:root.nishiki-mode .debug-frame-select[aria-current="true"],
+:root.high-contrast-mode .cmdpal-option.selected,
+:root.nishiki-mode .cmdpal-option.selected,
+:root.basalt-mode [role="tab"][aria-selected="true"],
+:root.basalt-mode .reader-tab.active,
+:root.basalt-mode .ide-tab.active,
+:root.basalt-mode .terminal-tab-wrapper.active,
+:root.basalt-mode .workspace-mode-tab.active,
+:root.basalt-mode .filetree-node.active,
+:root.basalt-mode .debug-frame-select[aria-current="true"],
+:root.basalt-mode .cmdpal-option.selected,
+:root.aurora-mode [role="tab"][aria-selected="true"],
+:root.aurora-mode .reader-tab.active,
+:root.aurora-mode .ide-tab.active,
+:root.aurora-mode .terminal-tab-wrapper.active,
+:root.aurora-mode .workspace-mode-tab.active,
+:root.aurora-mode .filetree-node.active,
+:root.aurora-mode .debug-frame-select[aria-current="true"],
+:root.aurora-mode .cmdpal-option.selected,
+:root.nightshade-mode [role="tab"][aria-selected="true"],
+:root.pastel-prism-mode [role="tab"][aria-selected="true"],
+:root.nightshade-mode .reader-tab.active,
+:root.pastel-prism-mode .reader-tab.active,
+:root.nightshade-mode .ide-tab.active,
+:root.pastel-prism-mode .ide-tab.active,
+:root.nightshade-mode .terminal-tab-wrapper.active,
+:root.pastel-prism-mode .terminal-tab-wrapper.active,
+:root.nightshade-mode .workspace-mode-tab.active,
+:root.pastel-prism-mode .workspace-mode-tab.active,
+:root.nightshade-mode .filetree-node.active,
+:root.pastel-prism-mode .filetree-node.active,
+:root.nightshade-mode .debug-frame-select[aria-current="true"],
+:root.pastel-prism-mode .debug-frame-select[aria-current="true"],
+:root.nightshade-mode .cmdpal-option.selected,
+:root.pastel-prism-mode .cmdpal-option.selected,
+:root.tessera-mode [role="tab"][aria-selected="true"],
+:root.tessera-mode .reader-tab.active,
+:root.tessera-mode .ide-tab.active,
+:root.tessera-mode .terminal-tab-wrapper.active,
+:root.tessera-mode .workspace-mode-tab.active,
+:root.tessera-mode .filetree-node.active,
+:root.tessera-mode .debug-frame-select[aria-current="true"],
+:root.tessera-mode .cmdpal-option.selected {
+  border: 2px solid var(--accent-color);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+:root.high-contrast-mode .lesson-step-current,
+:root.nishiki-mode .lesson-step-current,
+:root.basalt-mode .lesson-step-current,
+:root.aurora-mode .lesson-step-current,
+:root.nightshade-mode .lesson-step-current,
+:root.pastel-prism-mode .lesson-step-current,
+:root.tessera-mode .lesson-step-current {
+  border: 2px solid var(--accent-color);
+}
+:root.high-contrast-mode .step-card.completed,
+:root.nishiki-mode .step-card.completed,
+:root.high-contrast-mode .library-card.is-current,
+:root.nishiki-mode .library-card.is-current,
+:root.basalt-mode .step-card.completed,
+:root.basalt-mode .library-card.is-current,
+:root.aurora-mode .step-card.completed,
+:root.aurora-mode .library-card.is-current,
+:root.nightshade-mode .step-card.completed,
+:root.pastel-prism-mode .step-card.completed,
+:root.nightshade-mode .library-card.is-current,
+:root.pastel-prism-mode .library-card.is-current,
+:root.tessera-mode .step-card.completed,
+:root.tessera-mode .library-card.is-current {
+  border-width: 2px;
+}
+
+/* Links are underlined, not only yellow. */
+:root.high-contrast-mode a,
+:root.nishiki-mode a,
+:root.high-contrast-mode .local-link,
+:root.nishiki-mode .local-link,
+:root.basalt-mode a,
+:root.basalt-mode .local-link,
+:root.aurora-mode a,
+:root.aurora-mode .local-link,
+:root.nightshade-mode a,
+:root.pastel-prism-mode a,
+:root.nightshade-mode .local-link,
+:root.pastel-prism-mode .local-link,
+:root.tessera-mode a,
+:root.tessera-mode .local-link {
+  text-decoration: underline;
+}
+
+/* Badges and chips keep an edge in their own colour. */
+:root.high-contrast-mode .badge,
+:root.nishiki-mode .badge,
+:root.high-contrast-mode .current-badge,
+:root.nishiki-mode .current-badge,
+:root.high-contrast-mode .book-badge,
+:root.nishiki-mode .book-badge,
+:root.high-contrast-mode .codemap-certainty,
+:root.nishiki-mode .codemap-certainty,
+:root.basalt-mode .badge,
+:root.basalt-mode .current-badge,
+:root.basalt-mode .book-badge,
+:root.basalt-mode .codemap-certainty,
+:root.aurora-mode .badge,
+:root.aurora-mode .current-badge,
+:root.aurora-mode .book-badge,
+:root.aurora-mode .codemap-certainty,
+:root.nightshade-mode .badge,
+:root.pastel-prism-mode .badge,
+:root.nightshade-mode .current-badge,
+:root.pastel-prism-mode .current-badge,
+:root.nightshade-mode .book-badge,
+:root.pastel-prism-mode .book-badge,
+:root.nightshade-mode .codemap-certainty,
+:root.pastel-prism-mode .codemap-certainty,
+:root.tessera-mode .badge,
+:root.tessera-mode .current-badge,
+:root.tessera-mode .book-badge,
+:root.tessera-mode .codemap-certainty {
+  border: 1px solid currentColor;
+}
+
+/* A disabled control is not dimmed (dimming is a change of colour alone, and takes its text below the theme's
+   level): its edge turns dashed instead. */
+:root.high-contrast-mode :is(button, input, select, textarea, .btn):disabled,
+:root.nishiki-mode :is(button, input, select, textarea, .btn):disabled,
+:root.basalt-mode :is(button, input, select, textarea, .btn):disabled,
+:root.aurora-mode :is(button, input, select, textarea, .btn):disabled,
+:root.nightshade-mode :is(button, input, select, textarea, .btn):disabled,
+:root.pastel-prism-mode :is(button, input, select, textarea, .btn):disabled,
+:root.tessera-mode :is(button, input, select, textarea, .btn):disabled {
+  opacity: 1;
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+/* Progress keeps a visible track. */
+:root.high-contrast-mode .dl-progress-bar,
+:root.nishiki-mode .dl-progress-bar,
+:root.high-contrast-mode .progress-bar-bg,
+:root.nishiki-mode .progress-bar-bg,
+:root.basalt-mode .dl-progress-bar,
+:root.basalt-mode .progress-bar-bg,
+:root.aurora-mode .dl-progress-bar,
+:root.aurora-mode .progress-bar-bg,
+:root.nightshade-mode .dl-progress-bar,
+:root.pastel-prism-mode .dl-progress-bar,
+:root.nightshade-mode .progress-bar-bg,
+:root.pastel-prism-mode .progress-bar-bg,
+:root.tessera-mode .dl-progress-bar,
+:root.tessera-mode .progress-bar-bg {
+  border: 1px solid var(--border-color);
+}
