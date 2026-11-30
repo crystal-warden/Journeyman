@@ -321,6 +321,23 @@ def common_licences(copyright_text: str) -> list[str]:
     return sorted({n.rstrip(".") for n in names if n.rstrip(".")})
 
 
+COMMON_LICENSES = "/usr/share/common-licenses"
+
+
+def common_licence_path(name: str, root: str = COMMON_LICENSES) -> str | None:
+    """The file holding the text a copyright file names as /usr/share/common-licenses/<name>, or None. Some packages
+    write GPL-2.0 or GPL-3.0 where Debian and Ubuntu ship the same texts as GPL-2 and GPL-3, so a missing name that ends
+    in .0 falls back to the name without it."""
+    path = os.path.join(root, name)
+    if os.path.isfile(path):
+        return path
+    if name.endswith(".0"):
+        short = os.path.join(root, name[:-2])
+        if os.path.isfile(short):
+            return short
+    return None
+
+
 def doc_dir(pkg: str) -> str:
     name = pkg.split(":")[0]
     return os.path.join("/usr/share/doc", name)
@@ -453,11 +470,12 @@ def scan_root(root: str, own_bin: str | None, out: str, prefix: str) -> int:
                         "-" * 100, p["copyright"].rstrip()]
     notices += ["", "=" * 100, "Licence texts referred to above (/usr/share/common-licenses)", "=" * 100]
     for name in sorted(common):
-        path = os.path.join("/usr/share/common-licenses", name)
-        if os.path.isfile(path):
-            notices += ["", "-" * 100, name, "-" * 100, open(path, encoding="utf-8", errors="replace").read().rstrip()]
-        else:
-            problems.append(f"a copyright file refers to {path}, which is not on this machine")
+        path = common_licence_path(name)
+        if path is None:
+            problems.append(f"a copyright file refers to {os.path.join(COMMON_LICENSES, name)}, which is not on this machine")
+            continue
+        title = name if os.path.basename(path) == name else f"{name} (the text of {path})"
+        notices += ["", "-" * 100, title, "-" * 100, open(path, encoding="utf-8", errors="replace").read().rstrip()]
 
     sources = [
         "Journeyman AppImage: source for its LGPL and GPL libraries",
