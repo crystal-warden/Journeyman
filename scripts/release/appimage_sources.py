@@ -46,12 +46,18 @@ KEYRING = "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
 COMPONENTS = ("main", "restricted", "universe", "multiverse")
 LAUNCHPAD = "https://api.launchpad.net/1.0/ubuntu/+archive/primary"
 MAX_BYTES = 1_900_000_000
+# archive.ubuntu.com answers 403 to Python's default User-Agent, so every request names this tool.
+USER_AGENT = "journeyman-release (+https://github.com/crystal-warden/Journeyman)"
+
+
+def request(url: str) -> urllib.request.Request:
+    return urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
 
 
 def get(url: str, attempts: int = 4) -> bytes:
     for attempt in range(1, attempts + 1):
         try:
-            with urllib.request.urlopen(url, timeout=120) as r:
+            with urllib.request.urlopen(request(url), timeout=120) as r:
                 return r.read()
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             if isinstance(e, urllib.error.HTTPError) and e.code == 404:
@@ -65,7 +71,7 @@ def get(url: str, attempts: int = 4) -> bytes:
 def download(url: str, path: str) -> None:
     for attempt in range(1, 5):
         try:
-            with urllib.request.urlopen(url, timeout=300) as r, open(path, "wb") as f:
+            with urllib.request.urlopen(request(url), timeout=300) as r, open(path, "wb") as f:
                 while chunk := r.read(1 << 20):
                     f.write(chunk)
             return
