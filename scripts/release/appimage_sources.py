@@ -125,8 +125,16 @@ def verified_index(series: str, workdir: str) -> dict[tuple[str, str], dict]:
             name = f"{comp}/source/Sources.xz"
             if name not in sums:
                 continue
-            data = get(f"{ARCHIVE}/dists/{pocket}/{name}")
-            if hashlib.sha256(data).hexdigest() != sums[name][0]:
+            # The index is fetched by its hash, as apt does, so a mirror replacing the file during the run cannot hand
+            # back a different one than InRelease lists. A mirror without by-hash gets the plain path.
+            digest = sums[name][0]
+            try:
+                data = get(f"{ARCHIVE}/dists/{pocket}/{comp}/source/by-hash/SHA256/{digest}")
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                data = get(f"{ARCHIVE}/dists/{pocket}/{name}")
+            if hashlib.sha256(data).hexdigest() != digest:
                 raise SystemExit(f"[appimage-sources] {pocket}/{name} does not match its SHA-256 in InRelease")
             for para in lzma.decompress(data).decode("utf-8", "replace").split("\n\n"):
                 pkg = re.search(r"^Package:\s*(\S+)", para, re.M)
