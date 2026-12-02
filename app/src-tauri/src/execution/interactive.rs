@@ -42,8 +42,31 @@ pub enum InteractiveEvent {
   },
 }
 
+struct TrackedChild {
+  child: Child,
+  reaped: bool,
+}
+
+impl TrackedChild {
+  fn new(child: Child) -> Self {
+    Self { child, reaped: false }
+  }
+
+  /// Poll the leader for exit and kill its group before reaping it.
+  fn try_wait_and_kill_group(&mut self) -> std::io::Result<Option<std::process::ExitStatus>> {
+    if self.reaped {
+      return self.child.try_wait();
+    }
+    let polled = crate::sandbox::lifetime::try_wait_and_kill_group(&mut self.child)?;
+    if polled.is_some() {
+      self.reaped = true;
+    }
+    Ok(polled)
+  }
+}
+
 struct Session {
-  child: Arc<Mutex<Child>>,
+  child: Arc<Mutex<TrackedChild>>,
   /// Shared so a write happens outside the sessions lock: a program not reading its input fills the pipe, and a
   /// write blocked while holding the lock held up Stop and every other tab with it.
   stdin: Option<Arc<Mutex<ChildStdin>>>,
@@ -115,7 +138,7 @@ fn spawn_readers(
 #[allow(clippy::too_many_arguments)] // internal waiter wiring passes each channel and guard explicitly
 fn spawn_waiter(
   run_id: String,
-  child: Arc<Mutex<Child>>,
+  child: Arc<Mutex<TrackedChild>>,
   limits: &crate::sandbox::ResourceLimits,
   readers: Vec<std::thread::JoinHandle<()>>,
   captured: [Arc<Mutex<String>>; 2],
@@ -131,14 +154,9 @@ fn spawn_waiter(
     let mut over_budget = false;
     let status = loop {
       let polled = {
-        let mut child = waiter_child.lock().unwrap_or_else(|e| e.into_inner());
-        // The program has ended: end what it left running in its group before it is reaped, while its zombie keeps
-        // the group id ours. A background process that closed its output used to keep running after the session.
-        #[cfg(unix)]
-        if crate::sandbox::lifetime::leader_exited(&child) {
-          crate::sandbox::lifetime::kill_group(child.id());
-        }
-        child.try_wait()
+        let mut slot = waiter_child.lock().unwrap_or_else(|e| e.into_inner());
+        // Kill the process group before reaping the leader so a background process cannot outlive the session.
+        slot.try_wait_and_kill_group()
       };
       match polled {
         Ok(Some(status)) => break Some(status),
@@ -165,7 +183,7 @@ fn spawn_waiter(
     }
     if !readers.iter().all(|r| r.is_finished()) {
       #[cfg(unix)]
-      kill_leftovers(&waiter_child.lock().unwrap_or_else(|e| e.into_inner()));
+      kill_leftovers(&waiter_child.lock().unwrap_or_else(|e| e.into_inner()).child);
     }
     for r in readers {
       let _ = r.join();
@@ -173,7 +191,7 @@ fn spawn_waiter(
     SESSIONS.lock().unwrap_or_else(|e| e.into_inner()).remove(&run_id);
     // The session has ended: stop its cgroup scope promptly (CollectMode would also collect it once empty).
     #[cfg(target_os = "linux")]
-    crate::sandbox::cgroup::stop_run(waiter_child.lock().unwrap_or_else(|e| e.into_inner()).id());
+    crate::sandbox::cgroup::stop_run(waiter_child.lock().unwrap_or_else(|e| e.into_inner()).child.id());
     // The run has ended and its scope is stopped: now that nothing of it is writing, reclaim its over-budget output.
     if let Some(guard) = &disk_guard {
       if let Some(reclaimed) = guard.reclaim() {
@@ -283,7 +301,7 @@ pub fn start_with_id_guarded(
     "stderr",
     child.stderr.take().map(|s| Box::new(s) as Box<dyn Read + Send>),
   )];
-  let child = Arc::new(Mutex::new(child));
+  let child = Arc::new(Mutex::new(TrackedChild::new(child)));
   let captured: [Arc<Mutex<String>>; 2] = [Arc::new(Mutex::new(String::new())), Arc::new(Mutex::new(String::new()))];
 
   let budget = Arc::new(output_flow::RunBudget::new(output_flow::RUN_BUDGET));
@@ -380,20 +398,23 @@ const KILL: i32 = libc::SIGKILL;
 #[cfg(not(unix))]
 const KILL: i32 = 9;
 
-/// Signal the program's whole process group (it leads it, `process_group(0)`), only while the program has not been
-/// reaped. The caller holds the child's lock and every reaping `try_wait` takes that lock, so between the check and
-/// the signal the pid, and so the group id, cannot be freed and reused by an unrelated process.
-fn signal_group_if_running(child: &mut Child, signal: i32) {
-  if !matches!(child.try_wait(), Ok(None)) {
+/// Signal the program's whole process group while the leader is still running.
+///
+/// If the leader has already exited, `try_wait_and_kill_group` kills its group before reaping it.
+fn signal_group_if_running(slot: &mut TrackedChild, signal: i32) {
+  if slot.reaped {
+    return;
+  }
+  if !matches!(slot.try_wait_and_kill_group(), Ok(None)) {
     return;
   }
   #[cfg(unix)]
-  // SAFETY: kill takes integers and touches no memory of ours; the group is ours for the reason above. A pid fits i32.
+  // SAFETY: kill takes integers and touches no memory of ours. The leader is still running, so the group id is ours.
   unsafe {
-    libc::kill(-(child.id() as i32), signal);
+    libc::kill(-(slot.child.id() as i32), signal);
   }
   if signal == KILL {
-    let _ = child.kill();
+    let _ = slot.child.kill();
   }
 }
 

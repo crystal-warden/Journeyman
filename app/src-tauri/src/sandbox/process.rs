@@ -245,13 +245,8 @@ fn wait_for_child_exit(
   let start = std::time::Instant::now();
   let mut interrupted: Option<std::time::Instant> = None;
   loop {
-    // The command has ended: end what it left running in its group before reaping it (its zombie keeps the group id
-    // ours until then). A server or a sleeper a test started in the background used to outlive the run.
-    #[cfg(unix)]
-    if super::lifetime::leader_exited(child) {
-      super::lifetime::kill_group(child.id());
-    }
-    match child.try_wait() {
+    // Kill the process group before reaping the leader so a background process cannot outlive the run.
+    match super::lifetime::try_wait_and_kill_group(child) {
       Ok(Some(status)) => {
         let stopped = interrupted.is_some();
         let (stdout_bytes, stderr_bytes) = join_readers(child, stdout_thread, stderr_thread);

@@ -1,6 +1,6 @@
 # Accessibility
 
-This describes Journeyman 0.9.0, reviewed on 2026-11-30.
+This describes Journeyman 0.9.1, reviewed on 2026-11-30.
 
 We aim for WCAG 2.2 level AA. That is a goal, not a claim. Journeyman has not been assessed for conformance, and no
 one has yet tested it with a screen reader.

@@ -1004,6 +1004,50 @@ fn what_an_interactive_program_leaves_in_the_background_ends_with_it() {
   assert!(left.is_empty(), "a background process outlived its session: {left:?}");
 }
 
+/// Stopping an interactive session right as its leader exits must still kill its background process.
+#[cfg(unix)]
+#[test]
+fn stopping_a_session_as_its_leader_exits_still_kills_its_background_process() {
+  use crate::execution::interactive;
+  let _serial = interactive::TEST_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+  for round in 0..4 {
+    let ws = crate::test_support::unique_dir(&format!("contain_stop_race_{round}"));
+    let pids = ws.join("pids");
+    let exiting = ws.join("exiting");
+    let script = format!(
+      "sleep 300 </dev/null >/dev/null 2>&1 & echo $! >> {p}; sleep 0.55; echo done > {e}",
+      p = pids.display(),
+      e = exiting.display()
+    );
+    let cmd = wrap_sandboxed_command_in(Path::new("/bin/sh"), &["-c".into(), script], &ws, &[], &[], &ResourceLimits::default(), false, None);
+    let (tx, rx) = std::sync::mpsc::channel();
+    let tx = std::sync::Mutex::new(tx);
+    let emit: std::sync::Arc<dyn Fn(interactive::InteractiveEvent) + Send + Sync> = std::sync::Arc::new(move |e| {
+      let _ = tx.lock().unwrap().send(e);
+    });
+    interactive::start_with_id("contain-stop-race", cmd, &ResourceLimits { wall_secs: 60, ..Default::default() }, emit).unwrap();
+    let wait_ready = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    while !exiting.exists() && std::time::Instant::now() < wait_ready {
+      std::thread::sleep(std::time::Duration::from_millis(1));
+    }
+    // Give the leader a moment to exit while the waiter thread sleeps between 50 ms polls.
+    std::thread::sleep(std::time::Duration::from_millis(3));
+    let _ = interactive::stop_id(Some("contain-stop-race"));
+    loop {
+      match rx.recv_timeout(std::time::Duration::from_secs(20)).expect("the session ends") {
+        interactive::InteractiveEvent::Exit { .. } => break,
+        _ => continue,
+      }
+    }
+    let started = read_pids(&pids, 1);
+    let left = still_running_after(&started, 3);
+    kill_exact(&left);
+    let _ = std::fs::remove_dir_all(&ws);
+    assert_eq!(started.len(), 1);
+    assert!(left.is_empty(), "a background process outlived its session on round {round}: {left:?}");
+  }
+}
+
 /// The daemon-wedge finding: a program left a background process holding the terminal's output pipe open, so the tab
 /// stayed "running" and Stop could not free it. On this build the daemon cannot leave the run's process group (setsid
 /// is refused on Linux), so the Stop control's group-signal reaches it: the session ends promptly and the daemon dies.

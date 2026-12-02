@@ -229,14 +229,20 @@ pub fn unregister_pid(_pid: u32) {}
 #[cfg(unix)]
 fn spawn_reaper() -> std::io::Result<(i32, RawFd)> {
   let mut fds = [0 as RawFd; 2];
+  // On Linux the pair is close-on-exec from the moment it exists, so a child that another thread forks at the same
+  // time cannot carry either end past its exec. Other systems have no SOCK_CLOEXEC and set the flag just after.
+  #[cfg(any(target_os = "linux", target_os = "android"))]
+  let kind = libc::SOCK_STREAM | libc::SOCK_CLOEXEC;
+  #[cfg(not(any(target_os = "linux", target_os = "android")))]
+  let kind = libc::SOCK_STREAM;
   // SAFETY: socketpair writes two fds into the stack array it is given.
-  if unsafe { libc::socketpair(libc::AF_UNIX, libc::SOCK_STREAM, 0, fds.as_mut_ptr()) } < 0 {
+  if unsafe { libc::socketpair(libc::AF_UNIX, kind, 0, fds.as_mut_ptr()) } < 0 {
     return Err(std::io::Error::last_os_error());
   }
   let (app, reaper_end) = (fds[0], fds[1]);
   // The app's end must close when the app does, in every process: no child may inherit it past exec, or the reaper
-  // would never read end-of-file. (SOCK_CLOEXEC is Linux-only; between this and the fcntl no other thread can exec a
-  // child at start-up, and later restarts accept that tiny window.)
+  // would never read end-of-file. Where the pair could not be made close-on-exec at once, a child forked by another
+  // thread between the socketpair and this fcntl could still inherit an end. That window remains on macOS.
   // SAFETY: fcntl on fds we just created.
   unsafe {
     libc::fcntl(app, libc::F_SETFD, libc::FD_CLOEXEC);
@@ -517,16 +523,61 @@ pub fn bind_child_after_spawn(_pid: u32) {}
 
 // ------------------------------------------------------------------------------------------------ end of a run
 
+#[cfg(unix)]
+enum LeaderState {
+  Running,
+  Exited,
+  Unavailable,
+}
+
+/// Peek at whether `child` has exited without reaping it, retrying on EINTR.
+#[cfg(unix)]
+fn leader_state(child: &std::process::Child) -> LeaderState {
+  loop {
+    // SAFETY: waitid writes only the zeroed stack siginfo. WNOWAIT leaves the child unreaped and WNOHANG returns at once.
+    let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
+    let r = unsafe {
+      libc::waitid(libc::P_PID, child.id() as libc::id_t, &mut info, libc::WEXITED | libc::WNOHANG | libc::WNOWAIT)
+    };
+    if r == 0 {
+      // SAFETY: siginfo_t was zero-initialized and populated by waitid.
+      return if unsafe { info.si_pid() } != 0 { LeaderState::Exited } else { LeaderState::Running };
+    }
+    // SAFETY: errno is thread-local and valid after a failed syscall.
+    if unsafe { *errno() } == libc::EINTR {
+      continue;
+    }
+    return LeaderState::Unavailable;
+  }
+}
+
 /// Whether the run's leader has exited, without reaping it. While its zombie stands, its pid, and so the group id,
 /// cannot be handed to another process, so the group can still be signalled safely.
 #[cfg(unix)]
 pub fn leader_exited(child: &std::process::Child) -> bool {
-  // SAFETY: waitid writes the siginfo it is given (a zeroed stack value); WNOWAIT leaves the child to be reaped by its
-  // owner, WNOHANG returns at once.
-  unsafe {
-    let mut info: libc::siginfo_t = std::mem::zeroed();
-    let r = libc::waitid(libc::P_PID, child.id() as libc::id_t, &mut info, libc::WEXITED | libc::WNOHANG | libc::WNOWAIT);
-    r == 0 && info.si_pid() != 0
+  matches!(leader_state(child), LeaderState::Exited)
+}
+
+/// Poll `child` for exit and kill its process group before reaping it.
+///
+/// Checking `leader_exited` and then calling `try_wait` unconditionally leaves a race. If the leader exits between
+/// the two calls, `try_wait` reaps it without signalling its group, so a background process that closed its pipes
+/// outlives the run. Reaping only after `waitid(WNOWAIT)` sees the zombie closes that window.
+pub fn try_wait_and_kill_group(child: &mut std::process::Child) -> std::io::Result<Option<std::process::ExitStatus>> {
+  #[cfg(unix)]
+  {
+    match leader_state(child) {
+      LeaderState::Running => Ok(None),
+      LeaderState::Exited => {
+        kill_group(child.id());
+        child.try_wait()
+      }
+      LeaderState::Unavailable => child.try_wait(),
+    }
+  }
+  #[cfg(not(unix))]
+  {
+    child.try_wait()
   }
 }
 
@@ -775,6 +826,43 @@ mod tests {
     assert!(!send_record(app, OP_ADD_PID, 4242, None));
     // SAFETY: closing the descriptor this test owns.
     unsafe { libc::close(app) };
+  }
+
+  /// Polling for exit kills the group before reaping the leader, even when the background child closed its pipes.
+  #[test]
+  fn try_wait_and_kill_group_kills_background_child_before_reaping() {
+    let dir = crate::test_support::unique_dir("lifetime_try_wait");
+    let pid_file = dir.join("bg.pid");
+    let script = format!("sleep 300 </dev/null >/dev/null 2>&1 & echo $! > {}", pid_file.display());
+    let mut cmd = std::process::Command::new("/bin/sh");
+    cmd.args(["-c", &script]).process_group(0);
+    let mut child = cmd.spawn().expect("spawn shell");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    let status = loop {
+      if let Some(status) = try_wait_and_kill_group(&mut child).expect("poll child") {
+        break status;
+      }
+      assert!(std::time::Instant::now() < deadline, "leader should exit");
+      std::thread::sleep(std::time::Duration::from_millis(5));
+    };
+    assert!(status.success());
+    let bg_pid: i32 = std::fs::read_to_string(&pid_file).expect("bg pid file").trim().parse().expect("bg pid");
+    let gone_by = std::time::Instant::now() + std::time::Duration::from_secs(3);
+    let mut alive = true;
+    while std::time::Instant::now() < gone_by {
+      // SAFETY: signal 0 checks whether the process exists without sending a signal.
+      if unsafe { libc::kill(bg_pid, 0) } != 0 && unsafe { *errno() } == libc::ESRCH {
+        alive = false;
+        break;
+      }
+      std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    if alive {
+      // SAFETY: clean up the exact pid this test started.
+      unsafe { libc::kill(bg_pid, libc::SIGKILL) };
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(!alive, "background child {bg_pid} survived try_wait_and_kill_group");
   }
 
   /// macOS: both ends of the socket are marked, because the option belongs to the socket and a fork inherits it.

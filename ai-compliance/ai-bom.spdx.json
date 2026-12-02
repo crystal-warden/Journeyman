@@ -5,7 +5,7 @@
       "type": "CreationInfo",
       "@id": "_:creationinfo",
       "specVersion": "3.0.1",
-      "created": "2026-11-28T00:00:00Z",
+      "created": "2026-12-02T00:00:00Z",
       "createdBy": [
         "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-CrystalWardenLabs"
       ],
@@ -89,7 +89,7 @@
       "spdxId": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Pkg-journeyman",
       "creationInfo": "_:creationinfo",
       "name": "Journeyman",
-      "software_packageVersion": "0.9.0",
+      "software_packageVersion": "0.9.1",
       "software_primaryPurpose": "application",
       "summary": "An offline desktop app for learning to program, with an optional local AI mentor.",
       "suppliedBy": "https://github.com/crystal-warden/Journeyman/blob/main/ai-compliance/ai-bom.spdx.json#Org-crystal-warden-labs",

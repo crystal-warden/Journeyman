@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 (2026-12-02)
+
+A fix release.
+
+- A program's background processes end with its run or terminal session. Before, a program that exited at the wrong
+  moment could leave a background process running, still inside the sandbox, until Journeyman quit.
+
 ## 0.9.0 (2026-11-30)
 
 The first public release. It runs on Linux, macOS and Windows. Linux and Windows downloads are on the Releases page.

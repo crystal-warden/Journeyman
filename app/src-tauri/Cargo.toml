@@ -1,6 +1,6 @@
 [package]
 name = "app"
-version = "0.9.0"
+version = "0.9.1"
 # The crate's binary is the app (`src/main.rs`); its two helpers (src/bin) build only with their features (below).
 # `tauri dev` runs a bare `cargo run`, so pin the app as the default.
 default-run = "app"
